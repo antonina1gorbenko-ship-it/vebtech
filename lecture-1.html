@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Основи вебпрограмування</title>
+<meta name="description" content="Лекція 1 з дисципліни «Вебтехнології і вебдизайн»: предмет дисципліни, історія HTML і WWW, засоби створення вебсторінок, front-end і back-end, елементи HTML, структура HTML-документа">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14532D;
+    --ink:#052E16;
+    --ink-soft:#1E3D2A;
+    --ink-muted:#557063;
+    --paper:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F0FDF4;
+    --line:#D3EADB;
+    --accent:#15803D;
+    --accent-ink:#166534;
+    --accent-tint:#DCFCE7;
+    --task:#0D9488;
+    --task-ink:#0F766E;
+    --task-tint:#CCFBF1;
+    --test:#EAB308;
+    --test-ink:#A16207;
+    --test-tint:#FEF9C3;
+    --bad:#C0262D;
+    --hero-a:#052E16;
+    --hero-b:#15803D;
+    --shadow:0 1px 2px rgba(5,46,22,.05), 0 14px 32px -18px rgba(5,46,22,.35);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#ECFDF5;
+      --ink-soft:#C7E9D4;
+      --ink-muted:#8FB8A0;
+      --paper:#03170B;
+      --surface:#0A2615;
+      --surface-2:#0E301B;
+      --line:#1B4A2D;
+      --accent:#4ADE80;
+      --accent-ink:#86EFAC;
+      --accent-tint:#123A22;
+      --task:#2DD4BF;
+      --task-ink:#5EEAD4;
+      --task-tint:#0B3B36;
+      --test:#FACC15;
+      --test-ink:#FDE047;
+      --test-tint:#3A3208;
+      --bad:#FF6B6B;
+      --hero-a:#021A0C;
+      --hero-b:#166534;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#ECFDF5;
+    --ink-soft:#C7E9D4;
+    --ink-muted:#8FB8A0;
+    --paper:#03170B;
+    --surface:#0A2615;
+    --surface-2:#0E301B;
+    --line:#1B4A2D;
+    --accent:#4ADE80;
+    --accent-ink:#86EFAC;
+    --accent-tint:#123A22;
+    --task:#2DD4BF;
+    --task-ink:#5EEAD4;
+    --task-tint:#0B3B36;
+    --test:#FACC15;
+    --test-ink:#FDE047;
+    --test-tint:#3A3208;
+    --bad:#FF6B6B;
+    --hero-a:#021A0C;
+    --hero-b:#166534;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope',system-ui,'Segoe UI',sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Unbounded',system-ui,sans-serif;margin:0;text-wrap:balance;}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
+  a{color:var(--accent);}
+  ::selection{background:var(--test);color:#fff;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    background:
+      radial-gradient(circle at 88% 18%, rgba(234,179,8,.55) 0, rgba(234,179,8,0) 26%),
+      linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    padding:72px 24px 120px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:-5%; right:-5%; bottom:-1px;
+    height:90px;
+    background:var(--paper);
+    clip-path:polygon(0 70%, 30% 35%, 62% 72%, 100% 20%, 100% 100%, 0 100%);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    left:-5%; right:-5%; bottom:-1px;
+    height:110px;
+    background:var(--test);
+    clip-path:polygon(0 62%, 30% 27%, 62% 64%, 100% 12%, 100% 22%, 62% 74%, 30% 37%, 0 72%);
+    z-index:1;
+  }
+  .hero-net{
+    position:absolute;
+    right:-40px; top:10px;
+    width:min(560px,70vw);
+    height:auto;
+    opacity:.55;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:1000px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;
+    background:var(--test);
+    color:#fff;
+    padding:6px 14px;
+    border-radius:99px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;}
+  .hero h1{
+    font-size:clamp(32px,5.2vw,58px);
+    line-height:1.08;
+    font-weight:800;
+    max-width:14em;
+  }
+  .hero h1 .hl{
+    color:#FDE047;
+  }
+  .hero .theme{
+    margin:18px 0 0;
+    font-size:clamp(16px,2vw,19px);
+    color:rgba(255,255,255,.86);
+    max-width:36em;
+    font-weight:500;
+  }
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .meta-chip{
+    display:flex;align-items:center;gap:7px;
+    font-size:13.5px;
+    color:#fff;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:12px;
+    padding:7px 13px;
+    backdrop-filter:blur(4px);
+  }
+  .meta-chip b{color:#FDE047;font-family:'Unbounded',sans-serif;font-size:15px;}
+
+  /* ---------- sticky toc ---------- */
+  .toc-bar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .toc-inner{
+    max-width:1000px;margin:0 auto;padding:0 24px;
+    display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+  }
+  .toc-inner::-webkit-scrollbar{display:none;}
+  .toc-inner a{
+    flex:none;
+    font-size:13px;font-weight:700;
+    color:var(--ink-muted);
+    text-decoration:none;
+    padding:14px 12px 12px;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+  }
+  .toc-inner a:hover{color:var(--accent);}
+  .toc-inner a.active{color:var(--accent);border-bottom-color:var(--test);}
+  .toc-progress{
+    flex:none;margin-left:auto;
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--ink-muted);
+    padding:14px 0 12px 14px;white-space:nowrap;
+  }
+  .toc-progress b{color:var(--test);}
+  .progress-track{height:4px;background:var(--surface-2);}
+  .progress-track .fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--test));
+    border-radius:0 4px 4px 0;
+    transition:width .35s ease;
+  }
+
+  /* ---------- content ---------- */
+  main{max-width:1000px;margin:0 auto;padding:0 24px 40px;}
+
+  .goal{
+    position:relative;
+    margin:40px 0 0;
+    padding:26px 28px 24px 96px;
+    background:var(--accent-tint);
+    border-radius:var(--radius);
+  }
+  .goal::before{
+    content:"🎯";
+    position:absolute;left:24px;top:24px;
+    width:52px;height:52px;border-radius:16px;
+    background:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;
+    box-shadow:0 8px 18px -8px var(--accent);
+  }
+  .goal h2{font-size:15px;color:var(--accent-ink);margin-bottom:8px;letter-spacing:.02em;}
+  .goal p{margin:0;color:var(--ink-soft);font-size:16px;}
+
+  section.topic{margin-top:80px;scroll-margin-top:70px;}
+  .topic-head{
+    display:flex;align-items:center;gap:18px;
+    margin-bottom:26px;
+  }
+  .topic-num{
+    flex:none;
+    font-family:'Unbounded',sans-serif;
+    font-weight:800;
+    font-size:54px;
+    line-height:1;
+    color:transparent;
+    -webkit-text-stroke:2px #CA8A04;
+    letter-spacing:-.02em;
+  }
+  .topic h2{
+    font-size:clamp(22px,2.8vw,30px);
+    font-weight:700;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:10px;
+  }
+  .topic h2::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:64px;height:5px;border-radius:5px;
+    background:linear-gradient(90deg, var(--test), var(--accent));
+  }
+  .topic p{color:var(--ink-soft);font-size:16.5px;margin:0 0 16px;}
+  .topic p b,.topic li b{color:var(--ink);font-weight:800;}
+  .topic ul{margin:0 0 20px;padding-left:0;list-style:none;color:var(--ink-soft);font-size:16px;}
+  .topic ul li{position:relative;padding-left:26px;margin-bottom:10px;}
+  .topic ul li::before{
+    content:"";position:absolute;left:4px;top:.62em;
+    width:9px;height:9px;border-radius:3px;
+    background:var(--test);
+    transform:rotate(45deg);
+  }
+
+  .callout{
+    position:relative;
+    background:var(--surface-2);
+    border-radius:14px;
+    padding:16px 20px 16px 22px;
+    margin:0 0 20px;
+    font-size:15px;
+    color:var(--ink-soft);
+    border-left:5px solid var(--test);
+  }
+  .callout b{color:var(--accent-ink);}
+
+  .sub-h{font-size:19px;font-weight:700;color:var(--ink);margin:34px 0 14px;display:flex;align-items:center;gap:10px;}
+  .sub-h::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:5px 0 0 var(--test);margin-right:6px;}
+
+  /* ---------- diagrams ---------- */
+  figure.diagram{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 20px 16px;
+    margin:28px 0 30px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  figure.diagram::before{
+    content:"";position:absolute;left:24px;top:-1px;width:80px;height:4px;border-radius:0 0 4px 4px;
+    background:var(--test);
+  }
+  figure.diagram svg{display:block;width:100%;height:auto;}
+  figure.diagram figcaption{margin-top:14px;font-size:13.5px;color:var(--ink-muted);text-align:center;}
+  .svg-ink{fill:var(--ink);}
+  .svg-muted{fill:var(--ink-muted);}
+
+  /* ---------- tables ---------- */
+  .table-wrap{overflow-x:auto;}
+  .table-cap{font-size:14.5px;color:var(--ink-muted);margin:0 0 8px;}
+  .table-cap b{color:var(--test-ink);}
+  .data-table{
+    width:100%;border-collapse:separate;border-spacing:0;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+    font-size:14.5px;margin:6px 0 24px;
+  }
+  .data-table th{
+    text-align:left;
+    font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    color:#fff;background:var(--accent);
+    padding:11px 14px;
+  }
+  .data-table td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-soft);vertical-align:top;}
+  .data-table tr:nth-child(even) td{background:var(--surface-2);}
+  .data-table tr:last-child td{border-bottom:none;}
+  .data-table td.yr{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--test-ink);white-space:nowrap;}
+  details.more{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 26px;overflow:hidden;}
+  details.more summary{
+    cursor:pointer;list-style:none;
+    padding:13px 18px;font-weight:800;font-size:15px;color:var(--accent-ink);
+    display:flex;align-items:center;gap:10px;
+  }
+  details.more summary::-webkit-details-marker{display:none;}
+  details.more summary::before{
+    content:"+";flex:none;
+    width:24px;height:24px;border-radius:8px;background:var(--test);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+  }
+  details.more[open] summary::before{content:"−";}
+  details.more .data-table{margin:0;border:none;border-radius:0;}
+  .risk{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .risk::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--dot);flex:none;}
+  .risk.r1{--dot:var(--bad);}
+  .risk.r2{--dot:var(--test);}
+  .risk.r3{--dot:var(--accent);}
+  .risk.r4{--dot:var(--task);}
+
+  /* ---------- boxes ---------- */
+  .box{
+    position:relative;
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    margin:28px 0 32px;
+    box-shadow:var(--shadow);
+    background:var(--surface);
+    border:2px solid var(--line);
+  }
+  .box.test{border-color:var(--test);background:linear-gradient(180deg, var(--test-tint), var(--surface) 70%);}
+  .box.task{border-color:var(--accent);background:linear-gradient(180deg, var(--accent-tint), var(--surface) 80%);}
+  .box-title{
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;
+    margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .box.test .box-title{color:var(--test-ink);}
+  .box.task .box-title{color:var(--accent-ink);}
+  .box-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    padding:4px 10px;border-radius:8px;color:#fff;
+  }
+  .box.test .box-tag{background:var(--test);}
+  .box.task .box-tag{background:var(--accent);}
+  .box-check{display:none;font-size:13px;}
+  .box.done .box-check{display:inline;}
+  .box-progress{
+    margin-left:auto;
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;
+    padding:3px 10px;border-radius:99px;
+    background:var(--surface);color:var(--ink-muted);border:1px solid var(--line);
+    white-space:nowrap;
+  }
+  .box-progress:empty{display:none;}
+  .box.done .box-progress{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .box.test.done .box-progress{background:var(--test);border-color:var(--test);}
+  .box-close{
+    margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    font-size:14.5px;color:var(--ink-soft);
+  }
+
+  .box ol{margin:0;padding:0;list-style:none;}
+  .box ol li{margin-bottom:12px;font-size:15.5px;color:var(--ink-soft);}
+  .box ol li:last-child{margin-bottom:0;}
+  .box ol li b{color:var(--ink);}
+  .step{display:flex;gap:12px;align-items:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .step .num{
+    flex:none;width:28px;height:28px;border-radius:9px;
+    background:var(--surface);border:2px solid var(--accent);color:var(--accent);
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s,color .15s;
+  }
+  .chk{position:absolute;opacity:0;width:1px;height:1px;}
+  .step:has(.chk:checked) .num,.step.checked .num{background:var(--accent);color:#fff;}
+  .step:has(.chk:checked) .step-text,.step.checked .step-text{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--test);}
+  .chk:focus-visible ~ .num{outline:2px solid var(--test);outline-offset:2px;}
+  .step-text{flex:1;padding-top:2px;}
+
+  .test-q{font-weight:700;color:var(--ink);margin-bottom:14px;font-size:16px;}
+  .quiz{display:grid;gap:8px;}
+  .test-opt{
+    display:flex;width:100%;gap:12px;align-items:center;
+    font-size:15px;color:var(--ink-soft);
+    padding:11px 14px;margin:0;
+    border:2px solid var(--line);border-radius:12px;
+    background:var(--surface);
+    font-family:inherit;text-align:left;cursor:pointer;
+    transition:border-color .15s, transform .15s, background .15s;
+  }
+  .test-opt::before{
+    content:"";flex:none;width:18px;height:18px;border-radius:50%;
+    border:2px solid var(--test);background:var(--surface);
+  }
+  .test-opt:hover:not(:disabled){border-color:var(--test);transform:translateX(3px);}
+  .test-opt:disabled{cursor:default;}
+  .test-opt.is-correct{border-color:var(--accent);background:var(--accent-tint);color:var(--accent-ink);font-weight:800;}
+  .test-opt.is-correct::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--surface);}
+  .test-opt.is-wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 10%, var(--surface));}
+  .test-opt.is-wrong::before{background:var(--bad);border-color:var(--bad);box-shadow:inset 0 0 0 3px var(--surface);}
+  .test-feedback{margin-top:6px;font-size:14px;font-weight:800;display:none;}
+  .test-feedback.show{display:block;}
+  .test-feedback.correct{color:var(--accent-ink);}
+  .test-feedback.wrong{color:var(--bad);}
+  .box.done{box-shadow:var(--shadow), 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);}
+  .box.test.done{box-shadow:var(--shadow), 0 0 0 4px color-mix(in srgb, var(--test) 25%, transparent);}
+
+  /* ---------- prompt anatomy ---------- */
+  .prompt-demo{
+    background:var(--navy);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:24px 26px 20px;
+    margin:28px 0 32px;
+    box-shadow:var(--shadow);
+  }
+  :root[data-theme="dark"] .prompt-demo{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .prompt-demo{background:var(--surface-2);} }
+  .prompt-demo .box-title{color:#fff;}
+  .prompt-demo .box-tag{background:var(--test);}
+  .prompt-text{font-size:16px;line-height:2.05;color:rgba(255,255,255,.9);font-family:'JetBrains Mono',monospace;font-size:14.5px;}
+  .seg{border-radius:6px;padding:2px 4px;cursor:pointer;box-shadow:inset 0 -2px 0 var(--c);transition:background .15s;}
+  .seg:hover,.seg.on{background:var(--c);color:#fff;}
+  .seg-role{--c:#22C55E;}
+  .seg-task{--c:#2DD4BF;}
+  .seg-ctx{--c:#EAB308;}
+  .seg-fmt{--c:#FDE047;}
+  .seg-fmt.on,.seg-fmt:hover{color:var(--navy);}
+  .seg-lim{--c:#FF5A5F;}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.25);}
+  .legend button{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;
+    border:2px solid var(--c);color:#fff;background:transparent;
+    border-radius:99px;padding:5px 13px;cursor:pointer;
+  }
+  .legend button.on{background:var(--c);}
+  .legend button.seg-fmt.on{color:var(--navy);}
+  .legend-hint{font-size:13px;color:rgba(255,255,255,.65);margin:10px 0 0;}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 30px;}
+  .card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 18px;
+    box-shadow:var(--shadow);
+    transition:transform .2s, border-color .2s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--test);}
+  .card:nth-child(odd) .ic{background:var(--accent);}
+  .card:nth-child(even) .ic{background:var(--test);}
+  .card .ic{
+    width:44px;height:44px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:21px;margin-bottom:12px;
+  }
+  .card h3{font-family:'Manrope',sans-serif;font-size:16.5px;font-weight:800;margin-bottom:8px;color:var(--ink);}
+  .card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+
+  /* ---------- case ---------- */
+  .case{
+    background:var(--surface);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 26px 20px;margin:28px 0 32px;box-shadow:var(--shadow);
+  }
+  .case .box-title{color:var(--ink);}
+  .case .box-tag{background:var(--navy);}
+  :root[data-theme="dark"] .case .box-tag{background:var(--accent);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .case .box-tag{background:var(--accent);} }
+  .case-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .case-side{border-radius:14px;padding:16px 18px;font-size:15px;color:var(--ink-soft);}
+  .case-side h4{margin:0 0 8px;font-size:14px;font-family:'Unbounded',sans-serif;}
+  .case-side.plus{background:var(--accent-tint);border-top:4px solid var(--accent);}
+  .case-side.plus h4{color:var(--accent-ink);}
+  .case-side.minus{background:var(--test-tint);border-top:4px solid var(--test);}
+  .case-side.minus h4{color:var(--test-ink);}
+  .case-side p{margin:0;}
+  .case .box-close i{color:var(--test-ink);font-weight:800;font-style:normal;}
+
+  /* ---------- rules ---------- */
+  .topic ul.rules{counter-reset:r;display:grid;gap:10px;margin-bottom:26px;}
+  .topic ul.rules li{
+    counter-increment:r;
+    margin:0;padding:14px 16px 14px 62px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+  .topic ul.rules li::before{
+    content:counter(r);
+    transform:none;
+    left:14px;top:50%;margin-top:-17px;
+    width:34px;height:34px;border-radius:11px;
+    background:var(--accent);
+    color:#fff;font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .topic ul.rules li:nth-child(even)::before{background:var(--test);}
+
+  /* ---------- glossary & questions ---------- */
+  .glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 28px;}
+  .term{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 16px;}
+  .term:nth-child(4n+2),.term:nth-child(4n+3){border-left-color:var(--test);}
+  .term dt{font-weight:800;color:var(--ink);font-size:15.5px;margin-bottom:4px;}
+  .term dd{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .questions{counter-reset:q;list-style:none;padding:0;margin:0 0 10px;}
+  .questions li{
+    counter-increment:q;
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px solid var(--line);
+    color:var(--ink-soft);font-size:16px;
+  }
+  .questions li:last-child{border-bottom:none;}
+  .questions li::before{
+    content:counter(q, decimal-leading-zero);
+    flex:none;font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;
+    color:var(--test);min-width:30px;
+  }
+
+  /* ---------- literature (end) ---------- */
+  .lit{
+    margin:80px 0 0;
+    background:var(--navy);
+    color:#fff;
+    border-radius:24px;
+    padding:34px 34px 30px;
+    position:relative;overflow:hidden;
+    scroll-margin-top:70px;
+  }
+  :root[data-theme="dark"] .lit{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .lit{background:var(--surface-2);} }
+  .lit::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle, rgba(234,179,8,.55), rgba(234,179,8,0) 70%);
+  }
+  .lit h2{font-size:22px;margin-bottom:20px;position:relative;z-index:1;}
+  .lit h2 span{color:#FDE047;}
+  .lit ol{counter-reset:l;list-style:none;margin:0;padding:0;position:relative;z-index:1;}
+  .lit li{
+    counter-increment:l;
+    position:relative;
+    padding:0 0 12px 46px;margin-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    font-size:14.5px;color:rgba(255,255,255,.85);
+  }
+  .lit li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .lit li::before{
+    content:counter(l);
+    position:absolute;left:0;top:0;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--test);color:#fff;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .lit a{color:#BBF7D0;word-break:break-all;}
+  .lit i{color:#fff;}
+
+  footer{
+    max-width:1000px;margin:0 auto;padding:30px 24px 56px;
+    color:var(--ink-muted);font-size:13.5px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .reset-btn{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--accent);background:var(--surface);
+    border:2px solid var(--accent);border-radius:10px;
+    padding:7px 14px;cursor:pointer;font-weight:700;
+  }
+  .reset-btn:hover{background:var(--accent);color:#fff;}
+
+  @media (max-width:860px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:640px){
+    .hero{padding:52px 16px 100px;}
+    .toc-inner,main,footer{padding-left:16px;padding-right:16px;}
+    .goal{padding:84px 20px 20px;}
+    .goal::before{top:18px;left:20px;}
+    .topic-num{font-size:40px;}
+    .box,.prompt-demo,.case{padding:20px 16px 16px;}
+    .cards,.glossary,.case-cols{grid-template-columns:1fr;}
+    .lit{padding:26px 20px 22px;}
+  }
+
+  /* ---------- lecture 9 additions ---------- */
+  .example{
+    background:var(--navy);color:#fff;border-radius:var(--radius);
+    padding:24px 26px 20px;margin:28px 0 32px;box-shadow:var(--shadow);
+  }
+  :root[data-theme="dark"] .example{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .example{background:var(--surface-2);} }
+  .example .box-title{color:#fff;}
+  .example .box-tag{background:var(--test);}
+  .levels{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px;}
+  .levels span{
+    position:relative;flex:1 1 120px;text-align:center;
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;
+    padding:10px 14px;border-radius:10px;
+    background:rgba(255,255,255,.12);color:#fff;
+  }
+  .levels span:nth-child(2){background:rgba(255,255,255,.2);}
+  .levels span:nth-child(3){background:rgba(234,179,8,.55);}
+  .levels span:nth-child(4){background:var(--test);}
+  .topic ul.ex-list{color:rgba(255,255,255,.9);font-size:15.5px;margin:0;}
+  .topic ul.ex-list li b{color:#FDE047;}
+  .steps6{list-style:none;padding:0;margin:8px 0 26px;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .steps6 li{
+    counter-increment:s;position:relative;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:52px 18px 16px;box-shadow:var(--shadow);
+  }
+  .steps6 li::before{
+    content:counter(s);position:absolute;left:18px;top:14px;
+    width:30px;height:30px;border-radius:10px;
+    background:var(--accent);color:#fff;
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps6 li:nth-child(even)::before{background:var(--test);}
+  .steps6 li b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;}
+  .steps6 li span{display:block;color:var(--ink-soft);font-size:14.5px;}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 26px;}
+  .stat{background:var(--accent-tint);border-radius:var(--radius);padding:18px 20px;}
+  .stat:nth-child(2){background:var(--test-tint);}
+  .stat b{display:block;font-family:'Unbounded',sans-serif;font-size:36px;line-height:1.1;color:var(--accent);}
+  .stat:nth-child(2) b{color:var(--test-ink);}
+  .stat span{display:block;margin-top:6px;font-size:14.5px;color:var(--ink-soft);}
+  .card .ic{color:#fff;}
+  .quiz-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 18px;border-radius:12px;
+    background:var(--test);color:#fff;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 8px 18px -10px var(--test);}
+  .quiz-link:hover{background:var(--accent);}
+  @media (max-width:860px){ .steps6{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:640px){ .hero-net{display:none;} .steps6,.stats{grid-template-columns:1fr;} .example{padding:20px 16px 16px;} }
+
+  .levels span:nth-child(5){background:#C2500C;}
+  .cards.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  @media (max-width:640px){ .cards.two{grid-template-columns:1fr;} }
+
+  /* ---------- lecture 4 additions: code, anatomy, sandbox ---------- */
+  .code{
+    position:relative;
+    background:var(--navy);color:#EEF2FF;
+    border-radius:var(--radius);
+    padding:46px 22px 20px;margin:22px 0 30px;
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;line-height:1.75;
+    overflow-x:auto;box-shadow:var(--shadow);white-space:pre;
+  }
+  :root[data-theme="dark"] .code{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .code{background:var(--surface-2);} }
+  .code::before{
+    content:attr(data-file);
+    position:absolute;left:18px;top:12px;
+    font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    background:var(--test);color:#fff;padding:3px 10px;border-radius:8px;
+  }
+  .code::after{
+    content:"";position:absolute;right:18px;top:18px;width:9px;height:9px;border-radius:50%;
+    background:#FF5A5F;box-shadow:-16px 0 0 #FDE047,-32px 0 0 #4ADE80;
+  }
+  .code .t{color:#86EFAC;}
+  .code .a{color:#FDE047;}
+  .code .v{color:#FDBA74;}
+  .code .c{color:#9CC7AE;font-style:italic;}
+  code.inl{
+    font-family:'JetBrains Mono',monospace;font-size:.9em;
+    background:var(--accent-tint);color:var(--accent-ink);
+    padding:1px 6px;border-radius:6px;white-space:nowrap;
+  }
+  .data-table code.inl{font-size:.88em;}
+  .topic .prompt-demo .anatomy-hint{min-height:2.6em;color:rgba(255,255,255,.88);font-size:14.5px;margin:12px 0 0;}
+  .topic .prompt-demo .anatomy-hint b{color:#FDE047;}
+
+  .sandbox{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:2px solid var(--accent);border-radius:var(--radius);overflow:hidden;
+    margin:12px 0 10px;background:var(--surface);box-shadow:var(--shadow);
+  }
+  .sandbox-pane{display:flex;flex-direction:column;min-height:320px;}
+  .sandbox-label{
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.06em;
+    padding:8px 14px;color:#fff;background:var(--accent);
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+  }
+  .sandbox-pane:last-child .sandbox-label{background:var(--test);}
+  .sandbox textarea{
+    flex:1;resize:vertical;border:0;outline:0;
+    background:var(--navy);color:#EEF2FF;
+    font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.6;
+    padding:14px 16px;min-height:290px;tab-size:2;
+  }
+  .sandbox iframe{flex:1;border:0;background:#fff;width:100%;min-height:290px;}
+  .sandbox-btn{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
+    background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);
+    border-radius:8px;padding:2px 10px;cursor:pointer;
+  }
+  .sandbox-btn:hover{background:#fff;color:var(--accent);}
+  .sandbox-note{font-size:14px;color:var(--ink-muted);margin:0 0 26px;}
+  @media (max-width:760px){ .sandbox{grid-template-columns:1fr;} }
+
+  /* ---------- emerald & lemon: dark text on lemon ---------- */
+  .eyebrow,.box.test .box-tag,.prompt-demo .box-tag,.example .box-tag,.code::before,.quiz-link,
+  .sandbox-pane:last-child .sandbox-label,details.more summary::before,.lit li::before,
+  .topic ul.rules li:nth-child(even)::before,.steps6 li:nth-child(even)::before,
+  .box.test.done .box-progress{color:#052E16;}
+  .eyebrow::before{background:#052E16;}
+  .seg-ctx.on,.seg-ctx:hover,.legend button.seg-ctx.on{color:#052E16;}
+  ::selection{color:#052E16;}
+  .sandbox-pane:last-child .sandbox-label .sandbox-btn{color:#052E16;border-color:#052E16;}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <svg class="hero-net" viewBox="0 0 570 420" aria-hidden="true">
+    <circle cx="300" cy="170" r="118" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <ellipse cx="300" cy="170" rx="54" ry="118" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <path d="M182 170 H418 M196 112 H404 M196 228 H404" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
+    <g fill="#FDE047"><circle cx="246" cy="86" r="11"/><circle cx="380" cy="132" r="11"/><circle cx="214" cy="214" r="11"/><circle cx="348" cy="258" r="11"/><circle cx="300" cy="170" r="13"/></g>
+    <g stroke="#FDE047" stroke-width="3" stroke-dasharray="6 5" fill="none"><path d="M246 86 L300 170 L380 132 M214 214 L300 170 L348 258"/></g>
+    <rect x="420" y="190" width="140" height="96" rx="12" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-width="3"/>
+    <rect x="420" y="190" width="140" height="22" rx="10" fill="#fff" fill-opacity=".35"/>
+    <text x="490" y="258" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="30" font-weight="800" fill="#FDE047">&lt;/&gt;</text>
+    <g font-family="JetBrains Mono, monospace" font-weight="800" font-size="14" text-anchor="middle">
+      <rect x="190" y="300" width="96" height="30" rx="8" fill="#EAB308"/><text x="238" y="320" fill="#052E16">HTML</text>
+      <rect x="300" y="300" width="96" height="30" rx="8" fill="#fff" fill-opacity=".2" stroke="#fff"/><text x="348" y="320" fill="#fff">URL</text>
+      <rect x="410" y="300" width="96" height="30" rx="8" fill="#fff" fill-opacity=".2" stroke="#fff"/><text x="458" y="320" fill="#fff">HTTP</text>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <a href="index.html" style="display:inline-block;margin:0 10px 10px 0;color:#fff;font-weight:700;font-size:13px;text-decoration:none;border:2px solid rgba(255,255,255,.65);padding:6px 12px;border-radius:999px">← Зміст посібника</a><span class="eyebrow">Лекція 1 · Тема 1</span>
+    <h1>Основи <span class="hl">вебпрограмування</span></h1>
+    <p class="theme">Як з’явилися HTML і Всесвітня павутина, чим займаються front-end і back-end розробники, з яких елементів складається вебсторінка і як виглядає «каркас» будь-якого HTML-документа.</p>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#subject" data-toc="subject">1. Предмет дисципліни</a>
+    <a href="#history" data-toc="history">2. HTML і WWW</a>
+    <a href="#tools" data-toc="tools">3. Засоби створення</a>
+    <a href="#stack" data-toc="stack">4. Front-end і back-end</a>
+    <a href="#elements" data-toc="elements">5. Елементи HTML</a>
+    <a href="#structure" data-toc="structure">6. Структура документа</a>
+    <a href="#summary" data-toc="summary">Підсумок</a>
+    <a href="#literature" data-toc="literature">Література</a>
+    <span class="toc-progress" id="tocProgress">прогрес: <b>0%</b></span>
+  </div>
+  <div class="progress-track"><div class="fill" id="progressFill"></div></div>
+</nav>
+
+<main>
+
+  <div class="goal">
+    <h2>Мета лекції</h2>
+    <p>Сформувати системне уявлення про архітектуру сучасного вебу, історію появи мови HTML і Всесвітньої павутини; розкрити відмінності між front-end і back-end розробкою; ознайомити з інструментами створення вебсторінок, елементами HTML і загальноприйнятою структурою HTML-документа; навчити створювати найпростіші вебсторінки та перевіряти їх валідатором.</p>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <section class="topic" id="subject">
+    <div class="topic-head"><span class="topic-num">01</span><h2>Предмет і задачі дисципліни</h2></div>
+
+    <p>Дисципліна вивчає теоретичні засади побудови вебсторінок і вебзастосунків, мову розмітки гіпертексту <b>HTML</b>, а також загальні принципи взаємодії клієнтської й серверної частин сучасного вебпродукту. Вона є базовою для подальшого опанування каскадних таблиць стилів <b>CSS</b>, мови програмування <b>JavaScript</b> і серверних технологій.</p>
+    <p><b>Мета дисципліни</b> — сформувати системне уявлення про архітектуру сучасного вебу та практичні навички створення структурованих вебсторінок засобами HTML.</p>
+
+    <h3 class="sub-h">Основні завдання дисципліни</h3>
+    <ul>
+      <li>ознайомити зі структурою мережі Інтернет і принципами функціонування Всесвітньої павутини WWW;</li>
+      <li>сформувати навички розмітки текстового та мультимедійного контенту засобами HTML;</li>
+      <li>розкрити відмінності між front-end і back-end розробкою та роль кожного напряму у створенні вебпродукту;</li>
+      <li>підготувати підґрунтя для вивчення CSS, JavaScript і серверних мов програмування;</li>
+      <li>сформувати вміння створювати й публікувати найпростіші вебсторінки за допомогою сучасних інструментів розробки.</li>
+    </ul>
+
+    <div class="cards">
+      <div class="card"><div class="ic">💻</div><h3>Інформаційні системи та технології</h3><p>Основа професії: від сторінки-візитки до інтерфейсу інформаційної системи, адмін-панелі чи службового порталу.</p></div>
+      <div class="card"><div class="ic">⚖️</div><h3>Право</h3><p>Сайт юридичної клініки, публікація відкритих даних, розуміння, як працюють електронні послуги й де зберігаються персональні дані.</p></div>
+      <div class="card"><div class="ic">📣</div><h3>Маркетинг</h3><p>Лендинг акції, вебаналітика, SEO: маркетолог, який розуміє HTML, говорить з розробником однією мовою.</p></div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>6 млрд</b><span>людей користуються Інтернетом — 74% населення Землі (ITU, 2025)</span></div>
+      <div class="stat"><b>1,49 млрд</b><span>сайтів (хостів) нарахував Netcraft у червні 2026 року</span></div>
+      <div class="stat"><b>58,3%</b><span>розробників використовують HTML/CSS (Stack Overflow, 2026)</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="topic" id="history">
+    <div class="topic-head"><span class="topic-num">02</span><h2>Історія HTML і Всесвітня павутина</h2></div>
+
+    <p>Історія мови розмітки гіпертексту нерозривно пов’язана з винаходом Всесвітньої павутини. У березні 1989 року науковець Європейської організації ядерних досліджень (CERN) <b>Тім Бернерс-Лі</b> підготував пропозицію «Information Management: A Proposal» — систему обміну документами між дослідниками. Упродовж 1990 року він розробив три фундаментальні технології — <b>HTML</b>, <b>URI</b> (адресація ресурсів) і <b>HTTP</b> (протокол передавання даних), а також перший браузер і вебсервер на комп’ютері NeXT. Перша вебсторінка запрацювала наприкінці 1990 року, а в 1991 році CERN відкрив доступ до технології для зовнішніх користувачів.</p>
+
+    <div class="callout"><b>Інтернет і WWW — не синоніми.</b> Інтернет — глобальна інфраструктура фізично з’єднаних мереж, що існує з кінця 1960-х років (проєкт ARPANET). Всесвітня павутина — інформаційна служба, що працює поверх Інтернету й дає доступ до документів, пов’язаних гіперпосиланнями. Електронна пошта чи месенджери теж працюють через Інтернет, але до WWW не належать.</div>
+
+    <p>Перша версія мови без офіційного номера охоплювала близько двадцяти тегів і була описана Бернерсом-Лі в документі «HTML Tags». Вирішальним для поширення павутини став 1993 рік: CERN оголосив вебтехнології загальнодоступними й безоплатними, а браузер <b>Mosaic</b> уперше показав зображення поряд із текстом. Далі були Netscape Navigator (1994), Internet Explorer (1995), а згодом — Chrome, Firefox, Safari й Edge. У 1994 році Бернерс-Лі заснував консорціум <b>W3C</b>, який і донині розробляє відкриті стандарти вебу.</p>
+
+    <p class="table-cap"><b>Таблиця 1.</b> Етапи розвитку HTML і WWW</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Рік</th><th>Подія</th><th>Що змінилося</th></tr></thead>
+        <tbody>
+          <tr><td class="yr">1989</td><td><b>Пропозиція Т. Бернерса-Лі</b></td><td>Ідея системи пов’язаних документів для науковців CERN</td></tr>
+          <tr><td class="yr">1991</td><td><b>Перший сайт info.cern.ch</b></td><td>Вебтехнології стають доступними поза CERN; близько 20 тегів</td></tr>
+          <tr><td class="yr">1993</td><td><b>Браузер Mosaic</b></td><td>Зображення поряд із текстом; CERN робить веб безоплатним для всіх</td></tr>
+          <tr><td class="yr">1995</td><td><b>HTML 2.0 (IETF)</b></td><td>Перша офіційно стандартизована версія мови</td></tr>
+          <tr><td class="yr">1997</td><td><b>HTML 3.2 (W3C)</b></td><td>Перша рекомендація W3C; таблиці й аплети</td></tr>
+          <tr><td class="yr">1999–2000</td><td><b>HTML 4.01 і XHTML 1.0</b></td><td>Відокремлення структури від оформлення; суворі правила XML</td></tr>
+          <tr><td class="yr">2014</td><td><b>HTML5 — рекомендація W3C</b></td><td>Семантичні елементи, аудіо й відео без плагінів (розробка з 2004 року у WHATWG)</td></tr>
+          <tr><td class="yr">2019 — нині</td><td><b>HTML Living Standard</b></td><td>«Живий» стандарт WHATWG, що постійно оновлюється</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>В основу WWW покладено три технології Бернерса-Лі, які працюють разом під час кожного відкриття сторінки:</p>
+    <div class="cards">
+      <div class="card"><div class="ic">📄</div><h3>HTML</h3><p>Мова розмітки, якою описано структуровані гіпертекстові документи.</p></div>
+      <div class="card"><div class="ic">📍</div><h3>URI / URL</h3><p>Уніфікована адреса ресурсу: <code class="inl">https://osvita.diia.gov.ua/courses</code>.</p></div>
+      <div class="card"><div class="ic">🔁</div><h3>HTTP</h3><p>Протокол «запит — відповідь» між браузером (клієнтом) і сервером; захищений варіант — HTTPS.</p></div>
+    </div>
+
+    <div class="box test" id="test-1">
+      <div class="box-title"><span class="box-tag">ТЕСТ 1</span> Історія мови HTML<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">У якому році специфікація HTML5 набула статусу рекомендації W3C?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button">1997</button>
+        <button class="test-opt" type="button">2004</button>
+        <button class="test-opt" type="button">2014</button>
+        <button class="test-opt" type="button">2020</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="topic" id="tools">
+    <div class="topic-head"><span class="topic-num">03</span><h2>Засоби створення вебсторінок</h2></div>
+
+    <p>Для розробки вебсторінок застосовують інструменти різного рівня — від простого текстового редактора до повноцінного середовища розробки. Вибір залежить від задачі: навчальну сторінку зручно писати в редакторі коду, блог — зібрати в CMS, а великий застосунок — розробляти в IDE з командою.</p>
+
+    <p class="table-cap"><b>Таблиця 2.</b> Інструменти веброзробника</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Група</th><th>Приклади</th><th>Коли обирати</th></tr></thead>
+        <tbody>
+          <tr><td><b>Редактори коду</b></td><td>Visual Studio Code, Sublime Text, Notepad++</td><td>Навчання й більшість реальних проєктів</td></tr>
+          <tr><td><b>IDE</b></td><td>WebStorm, PhpStorm</td><td>Великі проєкти з налагодженням і рефакторингом</td></tr>
+          <tr><td><b>Онлайн-пісочниці</b></td><td>CodePen, JSFiddle, Replit</td><td>Швидкі експерименти без встановлення</td></tr>
+          <tr><td><b>CMS</b></td><td>WordPress, Joomla, Drupal</td><td>Сайти з контентом, який часто оновлюють</td></tr>
+          <tr><td><b>Конструктори (no-code)</b></td><td>Wix, Tilda</td><td>Швидкий лендинг без програмування</td></tr>
+          <tr><td><b>DevTools браузера</b></td><td>Chrome, Firefox, Edge (клавіша F12)</td><td>Перегляд і налагодження коду просто на сторінці</td></tr>
+          <tr><td><b>Контроль версій</b></td><td>Git, GitHub</td><td>Історія змін і командна робота; публікація через GitHub Pages</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><b>Рекомендований інструмент — Visual Studio Code.</b> Він безкоштовний, кросплатформовий і має розширення Live Server для миттєвого перегляду результату. Порада: увімкніть автозбереження (File → Auto Save) — і жодна зміна не загубиться, навіть якщо ноутбук вирішить відпочити раніше за вас.</div>
+
+    <div class="box test" id="test-2">
+      <div class="box-title"><span class="box-tag">ТЕСТ 2</span> Інструменти розробника<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Який інструмент дає змогу переглянути й налагодити код просто на відкритій сторінці?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button">CMS WordPress</button>
+        <button class="test-opt" type="button">конструктор Wix</button>
+        <button class="test-opt" type="button">DevTools браузера (F12)</button>
+        <button class="test-opt" type="button">система контролю версій Git</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="topic" id="stack">
+    <div class="topic-head"><span class="topic-num">04</span><h2>Front-end і back-end розробка</h2></div>
+
+    <p><b>Front-end</b> (клієнтська частина) — те, що користувач бачить і з чим взаємодіє у вікні браузера: структура, вигляд і поведінка сторінки. <b>Back-end</b> (серверна частина) — логіка, що працює на сервері й лишається невидимою: опрацювання запитів, робота з базами даних, перевірка прав доступу, формування відповіді. Фахівця, який однаково впевнено працює з обома частинами, називають <b>full-stack-розробником</b>.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Схема клієнт-сервер: браузер надсилає HTTP-запит на вебсервер, сервер звертається до бази даних і повертає HTML, CSS і JavaScript у відповідь">
+        <g font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">
+          <rect x="30" y="50" width="250" height="200" rx="18" style="fill:var(--accent-tint);stroke:var(--accent)" stroke-width="3"/>
+          <text x="155" y="85" font-size="17" style="fill:var(--accent-ink)">Браузер (клієнт)</text>
+          <rect x="60" y="105" width="190" height="34" rx="8" style="fill:var(--test)"/><text x="155" y="128" font-size="14" fill="#052E16">HTML — структура</text>
+          <rect x="60" y="149" width="190" height="34" rx="8" style="fill:var(--accent)"/><text x="155" y="172" font-size="14" fill="#fff">CSS — вигляд</text>
+          <rect x="60" y="193" width="190" height="34" rx="8" style="fill:var(--navy)"/><text x="155" y="216" font-size="14" fill="#fff">JS — поведінка</text>
+          <rect x="540" y="50" width="330" height="200" rx="18" style="fill:var(--surface-2);stroke:var(--line)" stroke-width="3"/>
+          <text x="705" y="85" font-size="17" style="fill:var(--ink)">Сервер</text>
+          <rect x="565" y="110" width="140" height="60" rx="10" style="fill:var(--navy)"/><text x="635" y="136" font-size="13" fill="#fff">Вебсервер</text><text x="635" y="156" font-size="12" fill="#FDE047">Nginx, Apache</text>
+          <rect x="720" y="110" width="130" height="60" rx="10" style="fill:var(--accent)"/><text x="785" y="136" font-size="13" fill="#fff">Логіка</text><text x="785" y="156" font-size="12" fill="#FDE047">PHP, Python</text>
+          <ellipse cx="705" cy="210" rx="70" ry="16" style="fill:var(--test)"/><text x="705" y="215" font-size="13" fill="#052E16">База даних</text>
+          <g stroke-width="4" fill="none"><path d="M285 115 H530" style="stroke:var(--accent)" marker-end="url(#arr1)"/><path d="M535 185 H292" style="stroke:var(--gold, #CA8A04)" marker-end="url(#arr1b)"/></g>
+          <text x="410" y="105" font-size="14" style="fill:var(--accent-ink)">HTTP-запит: GET /index.html</text>
+          <text x="410" y="210" font-size="14" style="fill:var(--test-ink)">відповідь: HTML, CSS, JS</text>
+          <text x="155" y="285" font-size="14" style="fill:var(--ink-muted)">front-end</text>
+          <text x="705" y="285" font-size="14" style="fill:var(--ink-muted)">back-end</text>
+        </g>
+        <defs>
+          <marker id="arr1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--accent)"/></marker>
+          <marker id="arr1b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#CA8A04"/></marker>
+        </defs>
+      </svg>
+      <figcaption>Браузер просить сторінку, сервер готує відповідь — так працює кожен клік по посиланню.</figcaption>
+    </figure>
+
+    <p class="table-cap"><b>Таблиця 3.</b> Порівняння front-end і back-end</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Ознака</th><th>Front-end</th><th>Back-end</th></tr></thead>
+        <tbody>
+          <tr><td><b>Де працює</b></td><td>У браузері користувача</td><td>На сервері</td></tr>
+          <tr><td><b>Мови</b></td><td>HTML, CSS, JavaScript</td><td>PHP, Python, JavaScript (Node.js), Java, C#</td></tr>
+          <tr><td><b>Фреймворки</b></td><td>React, Vue.js, Angular</td><td>Laravel, Django, Express.js, ASP.NET</td></tr>
+          <tr><td><b>Дані</b></td><td>Показує й надсилає дані форм</td><td>Бази даних MySQL, PostgreSQL, MongoDB; REST API, GraphQL</td></tr>
+          <tr><td><b>Відповідає за</b></td><td>Адаптивну верстку, сумісність із браузерами, швидкість, доступність</td><td>Безпеку, права доступу, збереження й обробку даних</td></tr>
+          <tr><td><b>Приклад у житті</b></td><td>Форма запису на консультацію</td><td>Збереження заявки й лист-підтвердження</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box test" id="test-3">
+      <div class="box-title"><span class="box-tag">ТЕСТ 3</span> Front-end технології<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Яка з технологій відповідає за інтерактивну поведінку вебсторінки?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button">HTML</button>
+        <button class="test-opt" type="button">CSS</button>
+        <button class="test-opt" type="button">JavaScript</button>
+        <button class="test-opt" type="button">HTTP</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="topic" id="elements">
+    <div class="topic-head"><span class="topic-num">05</span><h2>Елементи HTML</h2></div>
+
+    <p>Основна одиниця мови HTML — <b>елемент</b>. Типовий елемент складається з відкривального тегу, вмісту й закривального тегу: <code class="inl">&lt;p&gt;Текст абзацу&lt;/p&gt;</code>. Усередині відкривального тегу можуть бути <b>атрибути</b> — пари «назва = значення», що надають елементу додаткових властивостей: <code class="inl">class</code>, <code class="inl">id</code>, <code class="inl">src</code>, <code class="inl">href</code>, <code class="inl">alt</code>.</p>
+
+    <div class="prompt-demo" id="anatomy">
+      <div class="box-title"><span class="box-tag">АНАТОМІЯ</span> Розберіть елемент на частини</div>
+      <div class="prompt-text"><span class="seg seg-role" data-part="role">&lt;p</span> <span class="seg seg-task" data-part="task">class</span>=<span class="seg seg-fmt" data-part="fmt">"intro"</span>&gt;<span class="seg seg-ctx" data-part="ctx">Привіт, вебе!</span><span class="seg seg-lim" data-part="lim">&lt;/p&gt;</span></div>
+      <div class="legend">
+        <button type="button" class="seg-role" data-part="role">відкривальний тег</button>
+        <button type="button" class="seg-task" data-part="task">назва атрибута</button>
+        <button type="button" class="seg-fmt" data-part="fmt">значення атрибута</button>
+        <button type="button" class="seg-ctx" data-part="ctx">вміст</button>
+        <button type="button" class="seg-lim" data-part="lim">закривальний тег</button>
+      </div>
+      <p class="legend-hint anatomy-hint" id="anatomyHint">Натисніть кнопку або наведіть на частину коду — побачите, що вона означає.</p>
+    </div>
+
+    <p class="table-cap"><b>Таблиця 4.</b> Класифікація елементів HTML</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Вид</th><th>Особливість</th><th>Приклади</th></tr></thead>
+        <tbody>
+          <tr><td><b>Парні</b></td><td>Мають вміст і окремий закривальний тег</td><td><code class="inl">&lt;p&gt;&lt;/p&gt;</code>, <code class="inl">&lt;div&gt;&lt;/div&gt;</code>, <code class="inl">&lt;a&gt;&lt;/a&gt;</code></td></tr>
+          <tr><td><b>Порожні</b> (самозакривні)</td><td>Не мають вмісту й закривального тегу</td><td><code class="inl">&lt;img&gt;</code>, <code class="inl">&lt;br&gt;</code>, <code class="inl">&lt;hr&gt;</code>, <code class="inl">&lt;input&gt;</code>, <code class="inl">&lt;meta&gt;</code>, <code class="inl">&lt;link&gt;</code></td></tr>
+          <tr><td><b>Блокові</b></td><td>Починаються з нового рядка й займають усю ширину</td><td><code class="inl">&lt;div&gt;</code>, <code class="inl">&lt;p&gt;</code>, <code class="inl">&lt;h1&gt;</code>–<code class="inl">&lt;h6&gt;</code>, <code class="inl">&lt;ul&gt;</code></td></tr>
+          <tr><td><b>Рядкові</b> (inline)</td><td>Розташовуються в межах поточного рядка</td><td><code class="inl">&lt;span&gt;</code>, <code class="inl">&lt;a&gt;</code>, <code class="inl">&lt;strong&gt;</code>, <code class="inl">&lt;em&gt;</code></td></tr>
+          <tr><td><b>Семантичні</b> (HTML5)</td><td>Називають роль блоку на сторінці</td><td><code class="inl">&lt;header&gt;</code>, <code class="inl">&lt;nav&gt;</code>, <code class="inl">&lt;main&gt;</code>, <code class="inl">&lt;footer&gt;</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">Семантичні елементи HTML5</h3>
+    <ul>
+      <li><code class="inl">&lt;header&gt;</code> — шапка сторінки або розділу; <code class="inl">&lt;nav&gt;</code> — блок навігаційних посилань;</li>
+      <li><code class="inl">&lt;main&gt;</code> — основний унікальний вміст сторінки (один на сторінку);</li>
+      <li><code class="inl">&lt;article&gt;</code> — самостійний змістовий блок; <code class="inl">&lt;section&gt;</code> — тематичний розділ;</li>
+      <li><code class="inl">&lt;aside&gt;</code> — додатковий вміст (бічна панель); <code class="inl">&lt;footer&gt;</code> — підвал сторінки або розділу.</li>
+    </ul>
+
+    <div class="callout"><b>Правило вкладеності.</b> Кожен елемент закривають у порядку, зворотному до відкриття: <code class="inl">&lt;p&gt;&lt;strong&gt;важливо&lt;/strong&gt;&lt;/p&gt;</code> — правильно, <code class="inl">&lt;p&gt;&lt;strong&gt;важливо&lt;/p&gt;&lt;/strong&gt;</code> — помилка. Як матрьошки: меншу ховають у більшу, а не навпаки.</div>
+
+    <div class="box test" id="test-4">
+      <div class="box-title"><span class="box-tag">ТЕСТ 4</span> Види елементів<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Який із наведених елементів є порожнім (самозакривним)?</div>
+      <div class="quiz" data-correct="3">
+        <button class="test-opt" type="button">&lt;p&gt;</button>
+        <button class="test-opt" type="button">&lt;span&gt;</button>
+        <button class="test-opt" type="button">&lt;footer&gt;</button>
+        <button class="test-opt" type="button">&lt;img&gt;</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="topic" id="structure">
+    <div class="topic-head"><span class="topic-num">06</span><h2>Структура HTML-документа</h2></div>
+
+    <p>Кожен HTML-документ має усталену структуру — «каркас», який браузер очікує побачити. Його варто запам’ятати так само, як структуру ділового листа: спочатку службові відомості, потім зміст.</p>
+
+<pre class="code" data-file="index.html"><span class="t">&lt;!DOCTYPE html&gt;</span>
+<span class="t">&lt;html</span> <span class="a">lang</span>=<span class="v">"uk"</span><span class="t">&gt;</span>
+<span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="v">"UTF-8"</span><span class="t">&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">name</span>=<span class="v">"viewport"</span> <span class="a">content</span>=<span class="v">"width=device-width, initial-scale=1.0"</span><span class="t">&gt;</span>
+  <span class="t">&lt;title&gt;</span>Назва сторінки<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;link</span> <span class="a">rel</span>=<span class="v">"stylesheet"</span> <span class="a">href</span>=<span class="v">"style.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+<span class="t">&lt;body&gt;</span>
+  <span class="t">&lt;h1&gt;</span>Заголовок сторінки<span class="t">&lt;/h1&gt;</span>
+  <span class="t">&lt;p&gt;</span>Основний вміст сторінки.<span class="t">&lt;/p&gt;</span>
+  <span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"script.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+<span class="t">&lt;/body&gt;</span>
+<span class="t">&lt;/html&gt;</span></pre>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 270" role="img" aria-label="Дерево HTML-документа: html містить head і body; у head — meta, title, link; у body — h1, p, script">
+        <g font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">
+          <g stroke-width="3" fill="none" style="stroke:var(--line)">
+            <path d="M450 72 V95 H230 V120 M450 95 H670 V120"/>
+            <path d="M230 165 V185 H110 V205 M230 185 V205 M230 185 H350 V205"/>
+            <path d="M670 165 V185 H550 V205 M670 185 V205 M670 185 H790 V205"/>
+          </g>
+          <rect x="385" y="28" width="130" height="44" rx="12" style="fill:var(--navy)"/><text x="450" y="56" font-size="17" fill="#fff">html</text>
+          <rect x="150" y="120" width="160" height="45" rx="12" style="fill:var(--accent-tint);stroke:var(--accent)" stroke-width="2"/><text x="230" y="140" font-size="16" style="fill:var(--accent-ink)">head</text><text x="230" y="158" font-size="11" style="fill:var(--ink-muted)" font-family="Manrope, sans-serif">службова частина</text>
+          <rect x="590" y="120" width="160" height="45" rx="12" style="fill:var(--test)"/><text x="670" y="140" font-size="16" fill="#052E16">body</text><text x="670" y="158" font-size="11" fill="#052E16" font-family="Manrope, sans-serif">видима частина</text>
+          <g font-size="13">
+            <rect x="60" y="205" width="100" height="32" rx="8" style="fill:var(--accent)"/><text x="110" y="226" fill="#fff">meta</text>
+            <rect x="180" y="205" width="100" height="32" rx="8" style="fill:var(--accent)"/><text x="230" y="226" fill="#fff">title</text>
+            <rect x="300" y="205" width="100" height="32" rx="8" style="fill:var(--accent)"/><text x="350" y="226" fill="#fff">link</text>
+            <rect x="500" y="205" width="100" height="32" rx="8" style="fill:var(--navy)"/><text x="550" y="226" fill="#fff">h1</text>
+            <rect x="620" y="205" width="100" height="32" rx="8" style="fill:var(--navy)"/><text x="670" y="226" fill="#fff">p</text>
+            <rect x="740" y="205" width="100" height="32" rx="8" style="fill:var(--navy)"/><text x="790" y="226" fill="#fff">script</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>HTML-документ — дерево: службова голова й видиме тіло.</figcaption>
+    </figure>
+
+    <p class="table-cap"><b>Таблиця 5.</b> Призначення частин документа</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Частина</th><th>Призначення</th><th>Що буде без неї</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inl">&lt;!DOCTYPE html&gt;</code></td><td>Повідомляє, що документ створено за HTML5; вмикає стандартний режим відображення</td><td>Браузер перейде в «режим сумісності» з помилками верстки</td></tr>
+          <tr><td><code class="inl">&lt;html lang="uk"&gt;</code></td><td>Кореневий елемент; атрибут <code class="inl">lang</code> задає мову вмісту</td><td>Екранний читач прочитає український текст з англійською вимовою</td></tr>
+          <tr><td><code class="inl">&lt;meta charset="UTF-8"&gt;</code></td><td>Кодування символів</td><td>Замість кирилиці — «кракозябри»</td></tr>
+          <tr><td><code class="inl">&lt;meta name="viewport"&gt;</code></td><td>Масштабування на мобільних пристроях</td><td>На смартфоні — дрібна «настільна» сторінка</td></tr>
+          <tr><td><code class="inl">&lt;title&gt;</code></td><td>Заголовок вкладки й результату в пошуку</td><td>У вкладці — назва файлу замість назви сторінки</td></tr>
+          <tr><td><code class="inl">&lt;body&gt;</code></td><td>Увесь видимий вміст; скрипти підключають наприкінці або з <code class="inl">defer</code></td><td>Нічого показати користувачу</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">Спробуйте самі: перша сторінка</h3>
+    <div class="sandbox">
+      <div class="sandbox-pane">
+        <div class="sandbox-label"><span>HTML</span><button class="sandbox-btn" id="sandboxReset" type="button">↺ початковий код</button></div>
+        <textarea id="sandboxCode" spellcheck="false" aria-label="HTML-код для редагування"></textarea>
+      </div>
+      <div class="sandbox-pane">
+        <div class="sandbox-label"><span>РЕЗУЛЬТАТ У БРАУЗЕРІ</span></div>
+        <iframe id="sandboxView" title="Результат відображення коду" sandbox></iframe>
+      </div>
+    </div>
+    <p class="sandbox-note">Змініть заголовок, додайте пункт до списку чи посилання — результат з’явиться праворуч. Спробуйте «забути» закривальний тег і подивіться, що станеться. Код ніде не зберігається.</p>
+
+    <div class="case">
+      <div class="box-title"><span class="box-tag">КЕЙС</span> «Кракозябри на головній»</div>
+      <div class="case-cols">
+        <div class="case-side minus">
+          <h4>📝 Студент А</h4>
+          <p>Набрав сторінку в «Блокноті», пропустив <code class="inl">&lt;!DOCTYPE&gt;</code> і <code class="inl">meta charset</code>, а теги закривав «як вийде». На ноутбуці все виглядало пристойно, але на проєкторі в аудиторії замість українського тексту з’явилися дивні символи, а на смартфоні сторінка стала дрібною, як дрібний шрифт у договорі.</p>
+        </div>
+        <div class="case-side plus">
+          <h4>🧭 Студентка Б</h4>
+          <p>Почала з шаблону: <code class="inl">DOCTYPE</code>, <code class="inl">lang="uk"</code>, <code class="inl">UTF-8</code>, <code class="inl">viewport</code>, семантичні <code class="inl">header</code>, <code class="inl">main</code>, <code class="inl">footer</code>. Перевірила сторінку валідатором W3C і в режимі смартфона DevTools — і на показі сторінка однаково охайно виглядала на всіх пристроях.</p>
+        </div>
+      </div>
+      <div class="box-close"><i>Висновок для розробника:</i> правильний «каркас» документа — це не формальність, а гарантія того, що сторінку однаково побачать усі: на проєкторі, смартфоні й в екранному читачі.</div>
+    </div>
+
+    <h3 class="sub-h">Принципи якісної розмітки</h3>
+    <ul class="rules">
+      <li>Починай із повного шаблону документа.</li>
+      <li>Завжди вказуй lang="uk" і кодування UTF-8.</li>
+      <li>Обирай семантичні елементи замість безлічі div.</li>
+      <li>Закривай теги у зворотному порядку.</li>
+      <li>Перевіряй сторінку валідатором і на смартфоні.</li>
+    </ul>
+
+    <div class="box test" id="test-5">
+      <div class="box-title"><span class="box-tag">ТЕСТ 5</span> Структура документа<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Який рядок потрібен, щоб кирилиця на сторінці відображалася коректно?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button">&lt;html lang="uk"&gt;</button>
+        <button class="test-opt" type="button">&lt;meta charset="UTF-8"&gt;</button>
+        <button class="test-opt" type="button">&lt;meta name="viewport"&gt;</button>
+        <button class="test-opt" type="button">&lt;!DOCTYPE html&gt;</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section class="topic" id="summary">
+    <div class="topic-head"><span class="topic-num">✓</span><h2>Ключові поняття та самоперевірка</h2></div>
+    <h3 class="sub-h" style="margin-top:0">Ключові поняття</h3>
+    <dl class="glossary">
+      <div class="term"><dt>Інтернет</dt><dd>глобальна інфраструктура з’єднаних комп’ютерних мереж.</dd></div>
+      <div class="term"><dt>WWW</dt><dd>Всесвітня павутина — служба доступу до документів, пов’язаних гіперпосиланнями.</dd></div>
+      <div class="term"><dt>HTML</dt><dd>мова розмітки гіпертексту, що описує структуру вебсторінки.</dd></div>
+      <div class="term"><dt>URL</dt><dd>уніфікована адреса ресурсу в мережі.</dd></div>
+      <div class="term"><dt>HTTP</dt><dd>протокол передавання даних між браузером і сервером за схемою «запит — відповідь».</dd></div>
+      <div class="term"><dt>Front-end</dt><dd>клієнтська частина вебпродукту: структура, вигляд і поведінка сторінки в браузері.</dd></div>
+      <div class="term"><dt>Back-end</dt><dd>серверна частина: логіка, бази даних, обробка запитів.</dd></div>
+      <div class="term"><dt>Елемент</dt><dd>одиниця HTML: відкривальний тег, вміст і закривальний тег.</dd></div>
+      <div class="term"><dt>Атрибут</dt><dd>пара «назва = значення» у відкривальному тегу, що уточнює властивості елемента.</dd></div>
+      <div class="term"><dt>Семантичний елемент</dt><dd>елемент, що називає роль блоку: header, nav, main, footer.</dd></div>
+    </dl>
+    <h3 class="sub-h">Питання для самоперевірки</h3>
+    <ol class="questions">
+      <li>Що вивчає дисципліна і які її основні завдання?</li>
+      <li>Хто й коли створив HTML, URL і HTTP?</li>
+      <li>Чим Інтернет відрізняється від Всесвітньої павутини?</li>
+      <li>Які інструменти використовують для створення вебсторінок?</li>
+      <li>Чим відрізняються front-end і back-end розробка?</li>
+      <li>З яких частин складається елемент HTML?</li>
+      <li>Чим блокові елементи відрізняються від рядкових?</li>
+      <li>Яка загальноприйнята структура HTML-документа?</li>
+    </ol>
+  </section>
+
+  <section class="lit" id="literature">
+    <h2>Література <span>до теми</span></h2>
+    <ol>
+      <li>Вебдоступність : онлайн-курс / Дія.Освіта. URL: <a href="https://osvita.diia.gov.ua/courses/vebdostupnist" target="_blank" rel="noopener">https://osvita.diia.gov.ua/courses/vebdostupnist</a> (дата звернення: 07.12.2026).</li>
+      <li>Трофименко О. Г., Козін О. Б., Задерейко О. В., Плачінда О. Є. Веб-технології та веб-дизайн : навч. посібник. Одеса : Фенікс, 2019. 284 с.</li>
+      <li>History of the Web / World Wide Web Foundation. URL: <a href="https://webfoundation.org/about/vision/history-of-the-web/" target="_blank" rel="noopener">https://webfoundation.org/about/vision/history-of-the-web/</a> (дата звернення: 01.09.2026).</li>
+      <li>HTML Living Standard / WHATWG. URL: <a href="https://html.spec.whatwg.org/" target="_blank" rel="noopener">https://html.spec.whatwg.org/</a> (дата звернення: 07.12.2026).</li>
+      <li>HTML: HyperText Markup Language / MDN Web Docs. URL: <a href="https://developer.mozilla.org/uk/docs/Web/HTML" target="_blank" rel="noopener">https://developer.mozilla.org/uk/docs/Web/HTML</a> (дата звернення: 01.09.2026).</li>
+      <li>ITU. Measuring digital development: Facts and Figures 2025. URL: <a href="https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/" target="_blank" rel="noopener">https://www.itu.int/itu-d/reports/statistics/facts-figures-2025/</a> (дата звернення: 07.12.2026).</li>
+      <li>Learn HTML / web.dev. URL: <a href="https://web.dev/learn/html" target="_blank" rel="noopener">https://web.dev/learn/html</a> (дата звернення: 07.12.2026).</li>
+      <li>Netcraft. June 2026 Web Server Survey. URL: <a href="https://www.netcraft.com/blog/june-2026-web-server-survey" target="_blank" rel="noopener">https://www.netcraft.com/blog/june-2026-web-server-survey</a> (дата звернення: 07.12.2026).</li>
+      <li>Stack Overflow Developer Survey 2026. URL: <a href="https://survey.stackoverflow.co/2026/" target="_blank" rel="noopener">https://survey.stackoverflow.co/2026/</a> (дата звернення: 07.12.2026).</li>
+      <li>The birth of the Web / CERN. URL: <a href="https://home.cern/science/computing/birth-web" target="_blank" rel="noopener">https://home.cern/science/computing/birth-web</a> (дата звернення: 07.12.2026).</li>
+      <li>The W3C Markup Validation Service. URL: <a href="https://validator.w3.org/" target="_blank" rel="noopener">https://validator.w3.org/</a> (дата звернення: 07.12.2026).</li>
+      <li>Visual Studio Code : Documentation. URL: <a href="https://code.visualstudio.com/docs" target="_blank" rel="noopener">https://code.visualstudio.com/docs</a> (дата звернення: 07.12.2026).</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <span>Лекція 1 · Тема 1 · Дисципліна «Вебтехнології і вебдизайн» · <a href="index.html" style="color:inherit">Зміст посібника</a></span>
+  <button class="reset-btn" id="resetBtn" type="button">↺ скинути прогрес</button>
+  <span class="mono">оновлено: 07.12.2026</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = 'lecture1-web-progress-v1';
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var state = loadState(); // { "task-1": [true,false,...], "test-1": 0 (chosen index) }
+
+  /* ---------- task checklists ---------- */
+  var taskBoxes = Array.prototype.slice.call(document.querySelectorAll('.box.task'));
+
+  function renderTaskBox(box){
+    var id = box.id;
+    var items = state[id] || [];
+    var lis = box.querySelectorAll('ol > li');
+    var doneCount = 0;
+    lis.forEach(function(li, i){
+      var checked = !!items[i];
+      if (checked) doneCount++;
+      var chk = li.querySelector('.chk');
+      if (chk){
+        chk.checked = checked;
+        li.querySelector('.step').classList.toggle('checked', checked);
+      }
+    });
+    var pill = box.querySelector('[data-progress]');
+    if (pill) pill.textContent = doneCount + ' / ' + lis.length + ' виконано';
+    box.classList.toggle('done', lis.length > 0 && doneCount === lis.length);
+    return { done: doneCount, total: lis.length };
+  }
+
+  taskBoxes.forEach(function(box){
+    var id = box.id;
+    var lis = Array.prototype.slice.call(box.querySelectorAll('ol > li'));
+    lis.forEach(function(li, i){
+      var step = document.createElement('label');
+      step.className = 'step';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (i + 1);
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'chk';
+      chk.setAttribute('aria-label', 'Крок ' + (i + 1) + ' виконано');
+      var textSpan = document.createElement('span');
+      textSpan.className = 'step-text';
+      while (li.firstChild) textSpan.appendChild(li.firstChild);
+      step.appendChild(chk);
+      step.appendChild(num);
+      step.appendChild(textSpan);
+      li.appendChild(step);
+      chk.addEventListener('change', function(){
+        if (!state[id]) state[id] = [];
+        state[id][i] = chk.checked;
+        saveState(state);
+        renderTaskBox(box);
+        updateOverall();
+      });
+    });
+    renderTaskBox(box);
+  });
+
+  /* ---------- quiz boxes ---------- */
+  var quizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz'));
+  quizzes.forEach(function(quiz){
+    var box = quiz.closest('.box');
+    var boxId = box.id;
+    var correct = parseInt(quiz.getAttribute('data-correct'), 10);
+    var buttons = Array.prototype.slice.call(quiz.querySelectorAll('.test-opt'));
+    var feedback = quiz.querySelector('.test-feedback');
+
+    function applyAnswer(chosenIdx, silent){
+      buttons.forEach(function(btn, i){
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('is-correct');
+        if (i === chosenIdx && chosenIdx !== correct) btn.classList.add('is-wrong');
+      });
+      feedback.classList.add('show');
+      if (chosenIdx === correct){
+        feedback.textContent = '✓ Правильно!';
+        feedback.classList.add('correct');
+      } else {
+        feedback.textContent = '✗ Неправильно. Правильна відповідь виділена зеленим.';
+        feedback.classList.add('wrong');
+      }
+      var pill = box.querySelector('[data-progress]');
+      if (pill) pill.textContent = 'пройдено';
+      box.classList.add('done');
+    }
+
+    buttons.forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        state[boxId] = i;
+        saveState(state);
+        applyAnswer(i);
+        updateOverall();
+      });
+    });
+
+    if (typeof state[boxId] === 'number'){
+      applyAnswer(state[boxId], true);
+    }
+  });
+
+  /* ---------- overall progress ---------- */
+  function updateOverall(){
+    var totalSteps = 0, doneSteps = 0;
+    taskBoxes.forEach(function(box){
+      var r = renderTaskBox(box);
+      totalSteps += r.total;
+      doneSteps += r.done;
+    });
+    quizzes.forEach(function(quiz){
+      totalSteps += 1;
+      var box = quiz.closest('.box');
+      if (box.classList.contains('done')) doneSteps += 1;
+    });
+    var pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    var fill = document.getElementById('progressFill');
+    var label = document.getElementById('tocProgress');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.innerHTML = 'прогрес: <b>' + pct + '%</b>';
+  }
+  updateOverall();
+
+  /* ---------- reset ---------- */
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn){
+    resetBtn.addEventListener('click', function(){
+      try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+      location.reload();
+    });
+  }
+
+
+  /* ---------- anatomy of an element ---------- */
+  var HINTS = {"role": "<b>Відкривальний тег</b> — назва елемента в кутових дужках: <b>&lt;p&gt;</b> — абзац. Атрибути пишуть усередині нього.", "task": "<b>Назва атрибута</b> — що саме уточнюємо: class, id, href, src, alt. Між тегом і атрибутом — пробіл.", "fmt": "<b>Значення атрибута</b> — у лапках після знака «=». Клас <b>intro</b> пізніше оформимо в CSS.", "ctx": "<b>Вміст</b> — те, що користувач побачить на сторінці. Може містити текст та інші (вкладені) елементи.", "lim": "<b>Закривальний тег</b> — та сама назва з косою рискою: <b>&lt;/p&gt;</b>. Порожні елементи, як &lt;img&gt;, його не мають."};
+  var anatomy = document.getElementById('anatomy');
+  if (anatomy){
+    var segs = Array.prototype.slice.call(anatomy.querySelectorAll('.seg'));
+    var legendBtns = Array.prototype.slice.call(anatomy.querySelectorAll('.legend button'));
+    var hint = document.getElementById('anatomyHint');
+    var current = null;
+    function show(part){
+      current = part;
+      segs.forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-part') === part); });
+      legendBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-part') === part); });
+      if (hint) hint.innerHTML = part ? HINTS[part] : "Натисніть кнопку або наведіть на частину коду — побачите, що вона означає.";
+    }
+    legendBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var p = b.getAttribute('data-part');
+        show(current === p ? null : p);
+      });
+    });
+    segs.forEach(function(s){
+      s.addEventListener('mouseenter', function(){ show(s.getAttribute('data-part')); });
+      s.addEventListener('click', function(){ show(s.getAttribute('data-part')); });
+    });
+  }
+
+  /* ---------- live sandbox ---------- */
+  var START_CODE = "<!DOCTYPE html>\n<html lang=\"uk\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Юридична клініка коледжу<\/title>\n<\/head>\n<body>\n  <header>\n    <h1>Юридична клініка коледжу<\/h1>\n  <\/header>\n  <main>\n    <p class=\"intro\">Безоплатні <strong>консультації<\/strong> для мешканців громади.<\/p>\n    <h2>Наші послуги<\/h2>\n    <ul>\n      <li>Консультації з трудового права<\/li>\n      <li>Допомога зі складанням заяв<\/li>\n      <li>Захист прав споживачів<\/li>\n    <\/ul>\n    <p>Детальніше — на <a href=\"https://osvita.diia.gov.ua\">Дія.Освіті<\/a>.<\/p>\n  <\/main>\n  <footer>\n    <p>© 2026, студентський проєкт<\/p>\n  <\/footer>\n<\/body>\n<\/html>";
+  var sbCode = document.getElementById('sandboxCode');
+  var sbView = document.getElementById('sandboxView');
+  var sbReset = document.getElementById('sandboxReset');
+  if (sbCode && sbView){
+    var timer = null;
+    function render(){ sbView.srcdoc = sbCode.value; }
+    sbCode.value = START_CODE;
+    render();
+    sbCode.addEventListener('input', function(){
+      clearTimeout(timer);
+      timer = setTimeout(render, 250);
+    });
+    if (sbReset) sbReset.addEventListener('click', function(){ sbCode.value = START_CODE; render(); });
+  }
+
+  /* ---------- scrollspy ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic[id], section.lit[id]'));
+  var tocLinks = {};
+  Array.prototype.slice.call(document.querySelectorAll('.toc-inner a[data-toc]')).forEach(function(a){
+    tocLinks[a.getAttribute('data-toc')] = a;
+  });
+  if ('IntersectionObserver' in window && sections.length){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = tocLinks[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting){
+          Object.keys(tocLinks).forEach(function(k){ tocLinks[k].classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>

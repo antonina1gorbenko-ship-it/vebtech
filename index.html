@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вебтехнології і вебдизайн — електронний посібник</title>
+<meta name="description" content="Електронний посібник з дисципліни «Вебтехнології і вебдизайн»: 8 інтерактивних лекцій з тестами, пісочницями коду, текстами лекцій і презентаціями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14532D; --ink:#052E16; --ink-muted:#557063; --paper:#FFFFFF; --surface:#FFFFFF; --surface-2:#F0FDF4;
+    --line:#D3EADB; --accent:#15803D; --accent-ink:#166534; --accent-tint:#DCFCE7; --test:#EAB308; --test-ink:#A16207; --test-tint:#FEF9C3;
+    --teal:#0D9488; --hero-a:#052E16; --hero-b:#15803D;
+    --shadow:0 1px 2px rgba(5,46,22,.05), 0 14px 32px -18px rgba(5,46,22,.35); --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#ECFDF5; --ink-muted:#8FB8A0; --paper:#03170B; --surface:#0A2615; --surface-2:#0E301B; --line:#1B4A2D;
+      --accent:#4ADE80; --accent-ink:#86EFAC; --accent-tint:#123A22; --test:#FACC15; --test-ink:#FDE047; --test-tint:#3A3208;
+      --hero-a:#021A0C; --hero-b:#166534; --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.7); }
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Manrope',system-ui,'Segoe UI',sans-serif;font-size:17px;line-height:1.6;}
+  h1,h2,h3{font-family:'Unbounded',system-ui,sans-serif;margin:0;text-wrap:balance;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--test);outline-offset:3px;border-radius:6px;}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--test);color:#052E16;padding:8px 14px;border-radius:8px;font-weight:800;z-index:10;}
+  .skip:focus{left:12px;}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 420px at 85% -10%, rgba(234,179,8,.55), transparent 60%),linear-gradient(135deg,var(--hero-a),var(--hero-b));padding:64px 0 96px;}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:70px;background:var(--paper);clip-path:polygon(0 70%,28% 25%,63% 95%,100% 35%,100% 100%,0 100%);}
+  .hero::before{content:"";position:absolute;left:0;right:0;bottom:30px;height:14px;background:#EAB308;clip-path:polygon(0 35%,28% 0,63% 70%,100% 10%,100% 40%,63% 100%,28% 30%,0 65%);z-index:1;}
+  .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center;}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;background:#EAB308;color:#052E16;font:800 12px/1 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:999px;}
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#052E16;}
+  .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:20px 0 16px;}
+  .hero h1 .hl{color:#FDE047;}
+  .hero p.lead{font-size:18px;max-width:600px;color:#E7F8EC;margin:0 0 26px;}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:12px;border:2px solid transparent;transition:transform .15s;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-main{background:#EAB308;color:#052E16;}
+  .btn-ghost{border-color:rgba(255,255,255,.7);color:#fff;}
+  .hero-art{width:100%;max-width:420px;justify-self:end;}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:-20px auto 0;position:relative;z-index:3;}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;}
+  .stat b{display:block;font:800 30px/1.1 'Unbounded',sans-serif;color:var(--accent);}
+  .stat:nth-child(even) b{color:var(--test-ink);}
+  .stat span{font-size:14px;color:var(--ink-muted);}
+
+  section{padding:56px 0 8px;}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;}
+  .sec-head h2{font-size:28px;position:relative;padding-bottom:10px;}
+  .sec-head h2::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--test));}
+  .sec-head p{margin:0;color:var(--ink-muted);max-width:560px;}
+
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s;}
+  .step{background:var(--surface-2);border-radius:var(--radius);padding:20px;position:relative;}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font:800 16px 'Unbounded',sans-serif;margin-bottom:12px;}
+  .step:nth-child(even)::before{background:var(--test);color:#052E16;}
+  .step h3{font-size:16px;margin-bottom:6px;}
+  .step p{margin:0;font-size:15px;color:var(--ink-muted);}
+
+  /* toolbar */
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .search{position:relative;}
+  .search input{font:inherit;font-size:16px;padding:11px 14px 11px 40px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);min-width:280px;}
+  .search input:focus{border-color:var(--accent);outline:none;}
+  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);}
+  .chip-btn{font:700 14px 'Manrope',sans-serif;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;}
+  .chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+  /* modules */
+  .module{margin-top:30px;}
+  .module-title{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .module-title .tag{font:800 12px 'JetBrains Mono',monospace;letter-spacing:.06em;background:var(--navy);color:#FDE047;padding:6px 10px;border-radius:8px;}
+  .module-title h3{font-size:19px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .15s, box-shadow .15s;}
+  .card:hover{transform:translateY(-3px);}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+  .num{font:800 34px/1 'Unbounded',sans-serif;color:transparent;-webkit-text-stroke:2px var(--test);}
+  .badge{font:700 12px 'JetBrains Mono',monospace;padding:5px 10px;border-radius:999px;background:var(--accent-tint);color:var(--accent-ink);}
+  .badge.done{background:var(--test);color:#052E16;}
+  .card h4{font:700 19px/1.25 'Unbounded',sans-serif;margin:0;}
+  .card p{margin:0;font-size:15px;color:var(--ink-muted);}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .chips span{font:600 12px 'JetBrains Mono',monospace;background:var(--surface-2);color:var(--accent-ink);border:1px solid var(--line);padding:3px 8px;border-radius:6px;}
+  .bar{height:8px;border-radius:4px;background:var(--surface-2);overflow:hidden;}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--test));transition:width .4s;}
+  .card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;}
+  .card-actions a{font-weight:800;font-size:14px;text-decoration:none;padding:9px 14px;border-radius:10px;}
+  .read{background:var(--accent);color:#fff;}
+  .file{border:2px solid var(--line);color:var(--ink);}
+  .file:hover{border-color:var(--accent);}
+  .empty{display:none;padding:24px;border-radius:var(--radius);background:var(--surface-2);text-align:center;color:var(--ink-muted);}
+
+  /* features */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .feature{border-left:5px solid var(--test);background:var(--surface-2);border-radius:0 var(--radius) var(--radius) 0;padding:18px 20px;}
+  .feature:nth-child(odd){border-color:var(--accent);}
+  .feature h3{font-size:16px;margin-bottom:6px;}
+  .feature p{margin:0;font-size:15px;color:var(--ink-muted);}
+
+  footer{margin-top:64px;background:var(--navy);color:#DCFCE7;padding:28px 0;font-size:14px;}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;}
+  footer button{font:700 14px 'Manrope',sans-serif;background:transparent;color:#FDE047;border:2px solid #FDE047;border-radius:10px;padding:8px 14px;cursor:pointer;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;} .hero-art{display:none;}
+    .stats{grid-template-columns:repeat(2,1fr);margin-top:12px;} .steps{grid-template-columns:repeat(2,1fr);} .features{grid-template-columns:1fr;}
+  }
+  @media (max-width:520px){ .steps{grid-template-columns:1fr;} .search input{min-width:0;width:100%;} .search{width:100%;} }
+  @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important;} }
+</style>
+</head>
+<body>
+<a class="skip" href="#lectures">Перейти до лекцій</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Електронний посібник</span>
+      <h1>Вебтехнології <span class="hl">і вебдизайн</span></h1>
+      <p class="lead">Вісім інтерактивних лекцій — від першого тегу HTML і принципів дизайну до JavaScript і роботи з DOM. У кожній лекції — тести з поясненнями, пісочниця коду, текст для друку та презентація.</p>
+      <div class="btns">
+        <a class="btn btn-main" id="continueBtn" href="lecture-1.html">Почати з лекції 1 →</a>
+        <a class="btn btn-ghost" href="#lectures">Зміст посібника</a>
+      </div>
+    </div>
+    <svg class="hero-art" viewBox="0 0 420 340" aria-hidden="true">
+      <rect x="40" y="30" width="340" height="230" rx="18" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width="3"/>
+      <rect x="40" y="30" width="340" height="34" rx="16" fill="#fff" fill-opacity=".25"/>
+      <circle cx="66" cy="47" r="6" fill="#FF7A7A"/><circle cx="86" cy="47" r="6" fill="#FDE047"/><circle cx="106" cy="47" r="6" fill="#fff"/>
+      <g font-family="JetBrains Mono, monospace" font-weight="700" font-size="17">
+        <text x="66" y="104" fill="#FDE047">&lt;html&gt;</text>
+        <text x="90" y="134" fill="#fff">.card { color: …; }</text>
+        <text x="90" y="164" fill="#BBF7D0">const lesson = 8;</text>
+        <text x="90" y="194" fill="#fff">btn.addEventListener()</text>
+        <text x="66" y="224" fill="#FDE047">&lt;/html&gt;</text>
+      </g>
+      <circle cx="350" cy="262" r="50" fill="#EAB308"/>
+      <path d="M327 262 L344 279 L374 247" stroke="#052E16" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#FDE047"><circle cx="30" cy="290" r="8"/><circle cx="70" cy="312" r="5"/><circle cx="400" cy="120" r="6"/></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="stats" aria-label="Посібник у цифрах">
+      <div class="stat"><b>8</b><span>інтерактивних лекцій</span></div>
+      <div class="stat"><b>40</b><span>тестів із поясненнями</span></div>
+      <div class="stat"><b>8</b><span>пісочниць для коду</span></div>
+      <div class="stat"><b id="statDone">0 / 8</b><span>лекцій пройдено вами</span></div>
+    </div>
+
+    <section id="how" aria-labelledby="howTitle">
+      <div class="sec-head"><h2 id="howTitle">Як працювати з посібником</h2><p>Лекції йдуть від простого до складного: кожна наступна спирається на попередню.</p></div>
+      <div class="steps">
+        <div class="step"><h3>Прочитайте лекцію</h3><p>Матеріал поділено на шість розділів із таблицями, схемами й прикладами.</p></div>
+        <div class="step"><h3>Спробуйте код</h3><p>Змінюйте приклади в пісочниці — результат з’являється одразу.</p></div>
+        <div class="step"><h3>Пройдіть тести</h3><p>П’ять запитань у кожній лекції з поясненням до кожної відповіді.</p></div>
+        <div class="step"><h3>Перевірте себе</h3><p>Ключові поняття й питання для самоперевірки — наприкінці лекції.</p></div>
+      </div>
+    </section>
+
+    <section id="lectures" aria-labelledby="lecTitle">
+      <div class="sec-head">
+        <h2 id="lecTitle">Зміст посібника</h2>
+        <div class="toolbar">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="q" type="search" placeholder="Пошук: Figma, форми, DOM…" aria-label="Пошук лекції за темою">
+          </label>
+          <button class="chip-btn" type="button" data-filter="all" aria-pressed="true">Усі</button>
+          <button class="chip-btn" type="button" data-filter="todo" aria-pressed="false">Не завершені</button>
+        </div>
+      </div>
+
+      <div class="module" data-module>
+        <div class="module-title"><span class="tag">МОДУЛЬ 1</span><h3>Основи вебу й дизайну</h3></div>
+        <div class="grid">
+          <article class="card" data-n="1" data-key="lecture1-web-progress-v1" data-tags="html www http інтернет front-end back-end елементи структура документа історія vs code">
+            <div class="card-top"><span class="num">01</span><span class="badge" data-badge>не розпочато</span></div>
+            <h4>Основи вебпрограмування</h4>
+            <p>Історія HTML і Всесвітньої павутини, front-end і back-end, елементи та структура HTML-документа.</p>
+            <div class="chips"><span>WWW</span><span>HTTP</span><span>front-end</span><span>&lt;html&gt;</span></div>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="card-actions"><a class="read" href="lecture-1.html">Читати лекцію</a><a class="file" href="materials/lecture-1.docx" download>DOCX</a><a class="file" href="materials/presentation-1.pptx" download>PPTX</a></div>
+          </article>
+          <article class="card" data-n="2" data-key="lecture2-design-progress-v1" data-tags="вебдизайн дизайн crap контраст колір шрифт типографіка сітка ux ui figma тенденції помилки">
+            <div class="card-top"><span class="num">02</span><span class="badge" data-badge>не розпочато</span></div>
+            <h4>Вебдизайн</h4>
+            <p>Елементи й принципи CRAP, історія й тенденції, колір, шрифт і сітка, UX/UI та перший макет у Figma.</p>
+            <div class="chips"><span>CRAP</span><span>колір</span><span>UX/UI</span><span>Figma</span></div>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="card-actions"><a class="read" href="lecture-2.html">Читати лекцію</a><a class="file" href="materials/lecture-2.docx" download>DOCX</a><a class="file" href="materials/presentation-2.pptx" download>PPTX</a></div>
+          </article>
+          <article class="card" data-n="3" data-key="lecture3-zeroui-progress-v1" data-tags="zero ui голос жест чат-бот ші штучний інтелект stitch figma v0 промпт етика">
+            <div class="card-top"><span class="num">03</span><span class="badge" data-badge>не розпочато</span></div>
+            <h4>Zero UI у вебдизайні</h4>
+            <p>Голос, жест, діалог і передбачення; ШІ-інструменти «текст-у-інтерфейс», їхні межі та етика.</p>
+            <div class="chips"><span>голос</span><span>чат-бот</span><span>ШІ</span><span>промпт</span></div>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="card-actions"><a class="read" href="lecture-3.html">Читати лекцію</a><a class="file" href="materials/lecture-3.docx" download>DOCX</a><a class="file" href="materials/presentation-3.pptx" download>PPTX</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="module" data-module>
+        <div class="module-title"><span class="tag">МОДУЛЬ 2</span><h3>Розмітка й стилі</h3></div>
+        <div class="grid">
+          <article class="card" data-n="4" data-key="lecture4-html-progress-v1" data-tags="html теги атрибути текст списки посилання зображення семантика валідатор доступність">
+            <div class="card-top"><span class="num">04</span><span class="badge" data-badge>не розпочато</span></div>
+            <h4>Основи створення вебсторінок мовою HTML</h4>
+            <p>Теги й атрибути, текст, списки, посилання, зображення, семантична й валідна сторінка.</p>
+            <div class="chips"><span>теги</span><span>атрибути</span><span>семантика</span><span>alt</span></div>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="card-actions"><a class="read" href="lecture-4.html">Читати лекцію</a><a class="file" href="materials/lecture-4.docx" download>DOCX</a><a class="file" href="materials/presentation-4.pptx" download>PPTX</a></div>
+          </article>
+          <article class="card" data-n="5" data-key="lecture5-markup-progress-v1" data-tags="таблиці форми мультимедіа відео аудіо метадані open graph розмітка документа">
+            <div class="card-top"><span class="num">05</span><span class="badge" data-badge>не розпочато</span></div>
+            <h4>Розмітка вебдокумента</h4>
+            <p>Таблиці, форми, мультимедіа й метадані: від сторінки-візитки до повноцінного вебдокумента.</p>
+            <div class="chips"><span>&lt;table&gt;</span><span>&lt;form&gt;</span><span>&lt;video&gt;</span><span>meta</span></div>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="card-actions"><a class="read" href="lecture-5.html">Читати лекцію</a><a class="file" href="materials/lecture-5.docx" download>DOCX</a><a class="file" href="materials/presentation-5.pptx" download>PPTX</a></div>
+          </article>
+          <article class="card" data-n="6" data-key="lecture6-css-progress-v1" data-tags="css стилі селектори каскад специфічність кольори одиниці rem блокова модель адаптивність медіазапити змінні">
+            <div class="card-top"><span class="num">06</span><span class="badge" data-badge>не розпочато</span></div>
+            <h4>Каскадні таблиці стилів CSS</h4>
+            <p>Селектори, каскад і специфічність, кольори й одиниці, блокова модель, адаптивність і змінні.</p>
+            <div class="chips"><span>селектори</span><span>каскад</span><span>rem</span><span>@media</span></div>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="card-actions"><a class="read" href="lecture-6.html">Читати лекцію</a><a class="file" href="materials/lecture-6.docx" download>DOCX</a><a class="file" href="materials/presentation-6.pptx" download>PPTX</a></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="module" data-module>
+        <div class="module-title"><span class="tag">МОДУЛЬ 3</span><h3>Програмування поведінки</h3></div>
+        <div class="grid">
+          <article class="card" data-n="7" data-key="lecture7-js-progress-v1" data-tags="javascript js змінні типи даних умови цикли функції масиви об’єкти консоль налагодження ecmascript">
+            <div class="card-top"><span class="num">07</span><span class="badge" data-badge>не розпочато</span></div>
+            <h4>Основи JavaScript</h4>
+            <p>Змінні й типи даних, умови, цикли, функції, масиви й об’єкти, консоль і налагодження.</p>
+            <div class="chips"><span>const</span><span>if</span><span>function</span><span>console</span></div>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="card-actions"><a class="read" href="lecture-7.html">Читати лекцію</a><a class="file" href="materials/lecture-7.docx" download>DOCX</a><a class="file" href="materials/presentation-7.pptx" download>PPTX</a></div>
+          </article>
+          <article class="card" data-n="8" data-key="lecture8-dom-progress-v1" data-tags="dom події обробники querySelector textContent classList делегування спливання компоненти">
+            <div class="card-top"><span class="num">08</span><span class="badge" data-badge>не розпочато</span></div>
+            <h4>Робота з DOM та подіями</h4>
+            <p>Пошук і зміна елементів, події й обробники, спливання, делегування та доступні компоненти.</p>
+            <div class="chips"><span>DOM</span><span>click</span><span>classList</span><span>делегування</span></div>
+            <div class="bar" aria-hidden="true"><i></i></div>
+            <div class="card-actions"><a class="read" href="lecture-8.html">Читати лекцію</a><a class="file" href="materials/lecture-8.docx" download>DOCX</a><a class="file" href="materials/presentation-8.pptx" download>PPTX</a></div>
+          </article>
+        </div>
+      </div>
+      <p class="empty" id="empty">За цим запитом лекцій не знайдено. Спробуйте інше слово, наприклад «форми» чи «CSS».</p>
+    </section>
+
+    <section aria-labelledby="featTitle">
+      <div class="sec-head"><h2 id="featTitle">Що є в кожній лекції</h2></div>
+      <div class="features">
+        <div class="feature"><h3>Пісочниця коду</h3><p>Редагуйте HTML, CSS чи JavaScript і бачте результат поруч — нічого не треба встановлювати.</p></div>
+        <div class="feature"><h3>Тести з поясненнями</h3><p>П’ять запитань: правильна відповідь і пояснення з’являються одразу.</p></div>
+        <div class="feature"><h3>Кейс і принципи</h3><p>Два підходи до однієї задачі та короткі правила якісної роботи.</p></div>
+        <div class="feature"><h3>Анатомія коду</h3><p>Інтерактивний розбір рядка коду чи запиту на частини з підказками.</p></div>
+        <div class="feature"><h3>Текст і презентація</h3><p>Лекцію можна завантажити у Word для друку та в PowerPoint для заняття.</p></div>
+        <div class="feature"><h3>Актуальні джерела</h3><p>Свіжі дані досліджень і список літератури з датами звернення.</p></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Дисципліна «Вебтехнології і вебдизайн» · Електронний посібник</span>
+    <button type="button" id="resetAll">↺ скинути весь прогрес</button>
+    <span class="mono">оновлено: 08.12.2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var TESTS = 5;
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function answered(key){
+    try{
+      var st = JSON.parse(localStorage.getItem(key) || '{}');
+      return Object.keys(st).filter(function(k){ return /^test-\d+$/.test(k) && st[k] !== null && st[k] !== undefined; }).length;
+    }catch(e){ return 0; }
+  }
+  function render(){
+    var done = 0, next = null;
+    cards.forEach(function(c){
+      var n = Math.min(answered(c.dataset.key), TESTS);
+      var badge = c.querySelector('[data-badge]');
+      c.querySelector('.bar i').style.width = (n / TESTS * 100) + '%';
+      c.dataset.complete = n >= TESTS ? '1' : '0';
+      if (n >= TESTS){ done++; badge.textContent = '✓ пройдено'; badge.classList.add('done'); }
+      else { badge.classList.remove('done'); badge.textContent = n ? ('тести: ' + n + ' / ' + TESTS) : 'не розпочато'; if (!next) next = c; }
+    });
+    document.getElementById('statDone').textContent = done + ' / ' + cards.length;
+    var btn = document.getElementById('continueBtn');
+    if (!next){ btn.textContent = 'Усі лекції пройдено ✓'; btn.href = '#lectures'; }
+    else if (done > 0 || answered(next.dataset.key) > 0){ btn.textContent = 'Продовжити: лекція ' + next.dataset.n + ' →'; btn.href = 'lecture-' + next.dataset.n + '.html'; }
+  }
+
+  var q = document.getElementById('q'), filter = 'all';
+  function apply(){
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    cards.forEach(function(c){
+      var text = (c.textContent + ' ' + c.dataset.tags).toLowerCase();
+      var ok = (!term || text.indexOf(term) !== -1) && (filter === 'all' || c.dataset.complete !== '1');
+      c.hidden = !ok; if (ok) shown++;
+    });
+    document.querySelectorAll('[data-module]').forEach(function(m){
+      m.hidden = !m.querySelector('.card:not([hidden])');
+    });
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  }
+  q.addEventListener('input', apply);
+  document.querySelectorAll('[data-filter]').forEach(function(b){
+    b.addEventListener('click', function(){
+      filter = b.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(function(x){ x.setAttribute('aria-pressed', String(x === b)); });
+      apply();
+    });
+  });
+  document.getElementById('resetAll').addEventListener('click', function(){
+    cards.forEach(function(c){ try{ localStorage.removeItem(c.dataset.key); }catch(e){} });
+    render(); apply();
+  });
+  window.addEventListener('pageshow', function(){ render(); apply(); });
+  render(); apply();
+})();
+</script>
+</body>
+</html>

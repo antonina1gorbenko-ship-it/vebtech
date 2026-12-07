@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Основи JavaScript</title>
+<meta name="description" content="Лекція 7 з дисципліни «Вебтехнології і вебдизайн»: JavaScript і ECMAScript, підключення скриптів, змінні, типи даних, оператори, умови, цикли, функції, масиви, об’єкти, налагодження">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14532D;
+    --ink:#052E16;
+    --ink-soft:#1E3D2A;
+    --ink-muted:#557063;
+    --paper:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F0FDF4;
+    --line:#D3EADB;
+    --accent:#15803D;
+    --accent-ink:#166534;
+    --accent-tint:#DCFCE7;
+    --task:#0D9488;
+    --task-ink:#0F766E;
+    --task-tint:#CCFBF1;
+    --test:#EAB308;
+    --test-ink:#A16207;
+    --test-tint:#FEF9C3;
+    --bad:#C0262D;
+    --hero-a:#052E16;
+    --hero-b:#15803D;
+    --shadow:0 1px 2px rgba(5,46,22,.05), 0 14px 32px -18px rgba(5,46,22,.35);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#ECFDF5;
+      --ink-soft:#C7E9D4;
+      --ink-muted:#8FB8A0;
+      --paper:#03170B;
+      --surface:#0A2615;
+      --surface-2:#0E301B;
+      --line:#1B4A2D;
+      --accent:#4ADE80;
+      --accent-ink:#86EFAC;
+      --accent-tint:#123A22;
+      --task:#2DD4BF;
+      --task-ink:#5EEAD4;
+      --task-tint:#0B3B36;
+      --test:#FACC15;
+      --test-ink:#FDE047;
+      --test-tint:#3A3208;
+      --bad:#FF6B6B;
+      --hero-a:#021A0C;
+      --hero-b:#166534;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#ECFDF5;
+    --ink-soft:#C7E9D4;
+    --ink-muted:#8FB8A0;
+    --paper:#03170B;
+    --surface:#0A2615;
+    --surface-2:#0E301B;
+    --line:#1B4A2D;
+    --accent:#4ADE80;
+    --accent-ink:#86EFAC;
+    --accent-tint:#123A22;
+    --task:#2DD4BF;
+    --task-ink:#5EEAD4;
+    --task-tint:#0B3B36;
+    --test:#FACC15;
+    --test-ink:#FDE047;
+    --test-tint:#3A3208;
+    --bad:#FF6B6B;
+    --hero-a:#021A0C;
+    --hero-b:#166534;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope',system-ui,'Segoe UI',sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Unbounded',system-ui,sans-serif;margin:0;text-wrap:balance;}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
+  a{color:var(--accent);}
+  ::selection{background:var(--test);color:#fff;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    background:
+      radial-gradient(circle at 88% 18%, rgba(234,179,8,.55) 0, rgba(234,179,8,0) 26%),
+      linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    padding:72px 24px 120px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:-5%; right:-5%; bottom:-1px;
+    height:90px;
+    background:var(--paper);
+    clip-path:polygon(0 70%, 30% 35%, 62% 72%, 100% 20%, 100% 100%, 0 100%);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    left:-5%; right:-5%; bottom:-1px;
+    height:110px;
+    background:var(--test);
+    clip-path:polygon(0 62%, 30% 27%, 62% 64%, 100% 12%, 100% 22%, 62% 74%, 30% 37%, 0 72%);
+    z-index:1;
+  }
+  .hero-net{
+    position:absolute;
+    right:-40px; top:10px;
+    width:min(560px,70vw);
+    height:auto;
+    opacity:.55;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:1000px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;
+    background:var(--test);
+    color:#fff;
+    padding:6px 14px;
+    border-radius:99px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;}
+  .hero h1{
+    font-size:clamp(32px,5.2vw,58px);
+    line-height:1.08;
+    font-weight:800;
+    max-width:14em;
+  }
+  .hero h1 .hl{
+    color:#FDE047;
+  }
+  .hero .theme{
+    margin:18px 0 0;
+    font-size:clamp(16px,2vw,19px);
+    color:rgba(255,255,255,.86);
+    max-width:36em;
+    font-weight:500;
+  }
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .meta-chip{
+    display:flex;align-items:center;gap:7px;
+    font-size:13.5px;
+    color:#fff;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:12px;
+    padding:7px 13px;
+    backdrop-filter:blur(4px);
+  }
+  .meta-chip b{color:#FDE047;font-family:'Unbounded',sans-serif;font-size:15px;}
+
+  /* ---------- sticky toc ---------- */
+  .toc-bar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .toc-inner{
+    max-width:1000px;margin:0 auto;padding:0 24px;
+    display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+  }
+  .toc-inner::-webkit-scrollbar{display:none;}
+  .toc-inner a{
+    flex:none;
+    font-size:13px;font-weight:700;
+    color:var(--ink-muted);
+    text-decoration:none;
+    padding:14px 12px 12px;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+  }
+  .toc-inner a:hover{color:var(--accent);}
+  .toc-inner a.active{color:var(--accent);border-bottom-color:var(--test);}
+  .toc-progress{
+    flex:none;margin-left:auto;
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--ink-muted);
+    padding:14px 0 12px 14px;white-space:nowrap;
+  }
+  .toc-progress b{color:var(--test);}
+  .progress-track{height:4px;background:var(--surface-2);}
+  .progress-track .fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--test));
+    border-radius:0 4px 4px 0;
+    transition:width .35s ease;
+  }
+
+  /* ---------- content ---------- */
+  main{max-width:1000px;margin:0 auto;padding:0 24px 40px;}
+
+  .goal{
+    position:relative;
+    margin:40px 0 0;
+    padding:26px 28px 24px 96px;
+    background:var(--accent-tint);
+    border-radius:var(--radius);
+  }
+  .goal::before{
+    content:"🎯";
+    position:absolute;left:24px;top:24px;
+    width:52px;height:52px;border-radius:16px;
+    background:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;
+    box-shadow:0 8px 18px -8px var(--accent);
+  }
+  .goal h2{font-size:15px;color:var(--accent-ink);margin-bottom:8px;letter-spacing:.02em;}
+  .goal p{margin:0;color:var(--ink-soft);font-size:16px;}
+
+  section.topic{margin-top:80px;scroll-margin-top:70px;}
+  .topic-head{
+    display:flex;align-items:center;gap:18px;
+    margin-bottom:26px;
+  }
+  .topic-num{
+    flex:none;
+    font-family:'Unbounded',sans-serif;
+    font-weight:800;
+    font-size:54px;
+    line-height:1;
+    color:transparent;
+    -webkit-text-stroke:2px #CA8A04;
+    letter-spacing:-.02em;
+  }
+  .topic h2{
+    font-size:clamp(22px,2.8vw,30px);
+    font-weight:700;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:10px;
+  }
+  .topic h2::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:64px;height:5px;border-radius:5px;
+    background:linear-gradient(90deg, var(--test), var(--accent));
+  }
+  .topic p{color:var(--ink-soft);font-size:16.5px;margin:0 0 16px;}
+  .topic p b,.topic li b{color:var(--ink);font-weight:800;}
+  .topic ul{margin:0 0 20px;padding-left:0;list-style:none;color:var(--ink-soft);font-size:16px;}
+  .topic ul li{position:relative;padding-left:26px;margin-bottom:10px;}
+  .topic ul li::before{
+    content:"";position:absolute;left:4px;top:.62em;
+    width:9px;height:9px;border-radius:3px;
+    background:var(--test);
+    transform:rotate(45deg);
+  }
+
+  .callout{
+    position:relative;
+    background:var(--surface-2);
+    border-radius:14px;
+    padding:16px 20px 16px 22px;
+    margin:0 0 20px;
+    font-size:15px;
+    color:var(--ink-soft);
+    border-left:5px solid var(--test);
+  }
+  .callout b{color:var(--accent-ink);}
+
+  .sub-h{font-size:19px;font-weight:700;color:var(--ink);margin:34px 0 14px;display:flex;align-items:center;gap:10px;}
+  .sub-h::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:5px 0 0 var(--test);margin-right:6px;}
+
+  /* ---------- diagrams ---------- */
+  figure.diagram{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 20px 16px;
+    margin:28px 0 30px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  figure.diagram::before{
+    content:"";position:absolute;left:24px;top:-1px;width:80px;height:4px;border-radius:0 0 4px 4px;
+    background:var(--test);
+  }
+  figure.diagram svg{display:block;width:100%;height:auto;}
+  figure.diagram figcaption{margin-top:14px;font-size:13.5px;color:var(--ink-muted);text-align:center;}
+  .svg-ink{fill:var(--ink);}
+  .svg-muted{fill:var(--ink-muted);}
+
+  /* ---------- tables ---------- */
+  .table-wrap{overflow-x:auto;}
+  .table-cap{font-size:14.5px;color:var(--ink-muted);margin:0 0 8px;}
+  .table-cap b{color:var(--test-ink);}
+  .data-table{
+    width:100%;border-collapse:separate;border-spacing:0;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+    font-size:14.5px;margin:6px 0 24px;
+  }
+  .data-table th{
+    text-align:left;
+    font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    color:#fff;background:var(--accent);
+    padding:11px 14px;
+  }
+  .data-table td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-soft);vertical-align:top;}
+  .data-table tr:nth-child(even) td{background:var(--surface-2);}
+  .data-table tr:last-child td{border-bottom:none;}
+  .data-table td.yr{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--test-ink);white-space:nowrap;}
+  details.more{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 26px;overflow:hidden;}
+  details.more summary{
+    cursor:pointer;list-style:none;
+    padding:13px 18px;font-weight:800;font-size:15px;color:var(--accent-ink);
+    display:flex;align-items:center;gap:10px;
+  }
+  details.more summary::-webkit-details-marker{display:none;}
+  details.more summary::before{
+    content:"+";flex:none;
+    width:24px;height:24px;border-radius:8px;background:var(--test);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+  }
+  details.more[open] summary::before{content:"−";}
+  details.more .data-table{margin:0;border:none;border-radius:0;}
+  .risk{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .risk::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--dot);flex:none;}
+  .risk.r1{--dot:var(--bad);}
+  .risk.r2{--dot:var(--test);}
+  .risk.r3{--dot:var(--accent);}
+  .risk.r4{--dot:var(--task);}
+
+  /* ---------- boxes ---------- */
+  .box{
+    position:relative;
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    margin:28px 0 32px;
+    box-shadow:var(--shadow);
+    background:var(--surface);
+    border:2px solid var(--line);
+  }
+  .box.test{border-color:var(--test);background:linear-gradient(180deg, var(--test-tint), var(--surface) 70%);}
+  .box.task{border-color:var(--accent);background:linear-gradient(180deg, var(--accent-tint), var(--surface) 80%);}
+  .box-title{
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;
+    margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .box.test .box-title{color:var(--test-ink);}
+  .box.task .box-title{color:var(--accent-ink);}
+  .box-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    padding:4px 10px;border-radius:8px;color:#fff;
+  }
+  .box.test .box-tag{background:var(--test);}
+  .box.task .box-tag{background:var(--accent);}
+  .box-check{display:none;font-size:13px;}
+  .box.done .box-check{display:inline;}
+  .box-progress{
+    margin-left:auto;
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;
+    padding:3px 10px;border-radius:99px;
+    background:var(--surface);color:var(--ink-muted);border:1px solid var(--line);
+    white-space:nowrap;
+  }
+  .box-progress:empty{display:none;}
+  .box.done .box-progress{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .box.test.done .box-progress{background:var(--test);border-color:var(--test);}
+  .box-close{
+    margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    font-size:14.5px;color:var(--ink-soft);
+  }
+
+  .box ol{margin:0;padding:0;list-style:none;}
+  .box ol li{margin-bottom:12px;font-size:15.5px;color:var(--ink-soft);}
+  .box ol li:last-child{margin-bottom:0;}
+  .box ol li b{color:var(--ink);}
+  .step{display:flex;gap:12px;align-items:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .step .num{
+    flex:none;width:28px;height:28px;border-radius:9px;
+    background:var(--surface);border:2px solid var(--accent);color:var(--accent);
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s,color .15s;
+  }
+  .chk{position:absolute;opacity:0;width:1px;height:1px;}
+  .step:has(.chk:checked) .num,.step.checked .num{background:var(--accent);color:#fff;}
+  .step:has(.chk:checked) .step-text,.step.checked .step-text{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--test);}
+  .chk:focus-visible ~ .num{outline:2px solid var(--test);outline-offset:2px;}
+  .step-text{flex:1;padding-top:2px;}
+
+  .test-q{font-weight:700;color:var(--ink);margin-bottom:14px;font-size:16px;}
+  .quiz{display:grid;gap:8px;}
+  .test-opt{
+    display:flex;width:100%;gap:12px;align-items:center;
+    font-size:15px;color:var(--ink-soft);
+    padding:11px 14px;margin:0;
+    border:2px solid var(--line);border-radius:12px;
+    background:var(--surface);
+    font-family:inherit;text-align:left;cursor:pointer;
+    transition:border-color .15s, transform .15s, background .15s;
+  }
+  .test-opt::before{
+    content:"";flex:none;width:18px;height:18px;border-radius:50%;
+    border:2px solid var(--test);background:var(--surface);
+  }
+  .test-opt:hover:not(:disabled){border-color:var(--test);transform:translateX(3px);}
+  .test-opt:disabled{cursor:default;}
+  .test-opt.is-correct{border-color:var(--accent);background:var(--accent-tint);color:var(--accent-ink);font-weight:800;}
+  .test-opt.is-correct::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--surface);}
+  .test-opt.is-wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 10%, var(--surface));}
+  .test-opt.is-wrong::before{background:var(--bad);border-color:var(--bad);box-shadow:inset 0 0 0 3px var(--surface);}
+  .test-feedback{margin-top:6px;font-size:14px;font-weight:800;display:none;}
+  .test-feedback.show{display:block;}
+  .test-feedback.correct{color:var(--accent-ink);}
+  .test-feedback.wrong{color:var(--bad);}
+  .box.done{box-shadow:var(--shadow), 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);}
+  .box.test.done{box-shadow:var(--shadow), 0 0 0 4px color-mix(in srgb, var(--test) 25%, transparent);}
+
+  /* ---------- prompt anatomy ---------- */
+  .prompt-demo{
+    background:var(--navy);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:24px 26px 20px;
+    margin:28px 0 32px;
+    box-shadow:var(--shadow);
+  }
+  :root[data-theme="dark"] .prompt-demo{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .prompt-demo{background:var(--surface-2);} }
+  .prompt-demo .box-title{color:#fff;}
+  .prompt-demo .box-tag{background:var(--test);}
+  .prompt-text{font-size:16px;line-height:2.05;color:rgba(255,255,255,.9);font-family:'JetBrains Mono',monospace;font-size:14.5px;}
+  .seg{border-radius:6px;padding:2px 4px;cursor:pointer;box-shadow:inset 0 -2px 0 var(--c);transition:background .15s;}
+  .seg:hover,.seg.on{background:var(--c);color:#fff;}
+  .seg-role{--c:#22C55E;}
+  .seg-task{--c:#2DD4BF;}
+  .seg-ctx{--c:#EAB308;}
+  .seg-fmt{--c:#FDE047;}
+  .seg-fmt.on,.seg-fmt:hover{color:var(--navy);}
+  .seg-lim{--c:#FF5A5F;}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.25);}
+  .legend button{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;
+    border:2px solid var(--c);color:#fff;background:transparent;
+    border-radius:99px;padding:5px 13px;cursor:pointer;
+  }
+  .legend button.on{background:var(--c);}
+  .legend button.seg-fmt.on{color:var(--navy);}
+  .legend-hint{font-size:13px;color:rgba(255,255,255,.65);margin:10px 0 0;}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 30px;}
+  .card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 18px;
+    box-shadow:var(--shadow);
+    transition:transform .2s, border-color .2s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--test);}
+  .card:nth-child(odd) .ic{background:var(--accent);}
+  .card:nth-child(even) .ic{background:var(--test);}
+  .card .ic{
+    width:44px;height:44px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:21px;margin-bottom:12px;
+  }
+  .card h3{font-family:'Manrope',sans-serif;font-size:16.5px;font-weight:800;margin-bottom:8px;color:var(--ink);}
+  .card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+
+  /* ---------- case ---------- */
+  .case{
+    background:var(--surface);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 26px 20px;margin:28px 0 32px;box-shadow:var(--shadow);
+  }
+  .case .box-title{color:var(--ink);}
+  .case .box-tag{background:var(--navy);}
+  :root[data-theme="dark"] .case .box-tag{background:var(--accent);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .case .box-tag{background:var(--accent);} }
+  .case-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .case-side{border-radius:14px;padding:16px 18px;font-size:15px;color:var(--ink-soft);}
+  .case-side h4{margin:0 0 8px;font-size:14px;font-family:'Unbounded',sans-serif;}
+  .case-side.plus{background:var(--accent-tint);border-top:4px solid var(--accent);}
+  .case-side.plus h4{color:var(--accent-ink);}
+  .case-side.minus{background:var(--test-tint);border-top:4px solid var(--test);}
+  .case-side.minus h4{color:var(--test-ink);}
+  .case-side p{margin:0;}
+  .case .box-close i{color:var(--test-ink);font-weight:800;font-style:normal;}
+
+  /* ---------- rules ---------- */
+  .topic ul.rules{counter-reset:r;display:grid;gap:10px;margin-bottom:26px;}
+  .topic ul.rules li{
+    counter-increment:r;
+    margin:0;padding:14px 16px 14px 62px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+  .topic ul.rules li::before{
+    content:counter(r);
+    transform:none;
+    left:14px;top:50%;margin-top:-17px;
+    width:34px;height:34px;border-radius:11px;
+    background:var(--accent);
+    color:#fff;font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .topic ul.rules li:nth-child(even)::before{background:var(--test);}
+
+  /* ---------- glossary & questions ---------- */
+  .glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 28px;}
+  .term{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 16px;}
+  .term:nth-child(4n+2),.term:nth-child(4n+3){border-left-color:var(--test);}
+  .term dt{font-weight:800;color:var(--ink);font-size:15.5px;margin-bottom:4px;}
+  .term dd{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .questions{counter-reset:q;list-style:none;padding:0;margin:0 0 10px;}
+  .questions li{
+    counter-increment:q;
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px solid var(--line);
+    color:var(--ink-soft);font-size:16px;
+  }
+  .questions li:last-child{border-bottom:none;}
+  .questions li::before{
+    content:counter(q, decimal-leading-zero);
+    flex:none;font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;
+    color:var(--test);min-width:30px;
+  }
+
+  /* ---------- literature (end) ---------- */
+  .lit{
+    margin:80px 0 0;
+    background:var(--navy);
+    color:#fff;
+    border-radius:24px;
+    padding:34px 34px 30px;
+    position:relative;overflow:hidden;
+    scroll-margin-top:70px;
+  }
+  :root[data-theme="dark"] .lit{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .lit{background:var(--surface-2);} }
+  .lit::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle, rgba(234,179,8,.55), rgba(234,179,8,0) 70%);
+  }
+  .lit h2{font-size:22px;margin-bottom:20px;position:relative;z-index:1;}
+  .lit h2 span{color:#FDE047;}
+  .lit ol{counter-reset:l;list-style:none;margin:0;padding:0;position:relative;z-index:1;}
+  .lit li{
+    counter-increment:l;
+    position:relative;
+    padding:0 0 12px 46px;margin-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    font-size:14.5px;color:rgba(255,255,255,.85);
+  }
+  .lit li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .lit li::before{
+    content:counter(l);
+    position:absolute;left:0;top:0;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--test);color:#fff;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .lit a{color:#BBF7D0;word-break:break-all;}
+  .lit i{color:#fff;}
+
+  footer{
+    max-width:1000px;margin:0 auto;padding:30px 24px 56px;
+    color:var(--ink-muted);font-size:13.5px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .reset-btn{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--accent);background:var(--surface);
+    border:2px solid var(--accent);border-radius:10px;
+    padding:7px 14px;cursor:pointer;font-weight:700;
+  }
+  .reset-btn:hover{background:var(--accent);color:#fff;}
+
+  @media (max-width:860px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:640px){
+    .hero{padding:52px 16px 100px;}
+    .toc-inner,main,footer{padding-left:16px;padding-right:16px;}
+    .goal{padding:84px 20px 20px;}
+    .goal::before{top:18px;left:20px;}
+    .topic-num{font-size:40px;}
+    .box,.prompt-demo,.case{padding:20px 16px 16px;}
+    .cards,.glossary,.case-cols{grid-template-columns:1fr;}
+    .lit{padding:26px 20px 22px;}
+  }
+
+  /* ---------- lecture 9 additions ---------- */
+  .example{
+    background:var(--navy);color:#fff;border-radius:var(--radius);
+    padding:24px 26px 20px;margin:28px 0 32px;box-shadow:var(--shadow);
+  }
+  :root[data-theme="dark"] .example{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .example{background:var(--surface-2);} }
+  .example .box-title{color:#fff;}
+  .example .box-tag{background:var(--test);}
+  .levels{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px;}
+  .levels span{
+    position:relative;flex:1 1 120px;text-align:center;
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;
+    padding:10px 14px;border-radius:10px;
+    background:rgba(255,255,255,.12);color:#fff;
+  }
+  .levels span:nth-child(2){background:rgba(255,255,255,.2);}
+  .levels span:nth-child(3){background:rgba(234,179,8,.55);}
+  .levels span:nth-child(4){background:var(--test);}
+  .topic ul.ex-list{color:rgba(255,255,255,.9);font-size:15.5px;margin:0;}
+  .topic ul.ex-list li b{color:#FDE047;}
+  .steps6{list-style:none;padding:0;margin:8px 0 26px;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .steps6 li{
+    counter-increment:s;position:relative;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:52px 18px 16px;box-shadow:var(--shadow);
+  }
+  .steps6 li::before{
+    content:counter(s);position:absolute;left:18px;top:14px;
+    width:30px;height:30px;border-radius:10px;
+    background:var(--accent);color:#fff;
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps6 li:nth-child(even)::before{background:var(--test);}
+  .steps6 li b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;}
+  .steps6 li span{display:block;color:var(--ink-soft);font-size:14.5px;}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 26px;}
+  .stat{background:var(--accent-tint);border-radius:var(--radius);padding:18px 20px;}
+  .stat:nth-child(2){background:var(--test-tint);}
+  .stat b{display:block;font-family:'Unbounded',sans-serif;font-size:36px;line-height:1.1;color:var(--accent);}
+  .stat:nth-child(2) b{color:var(--test-ink);}
+  .stat span{display:block;margin-top:6px;font-size:14.5px;color:var(--ink-soft);}
+  .card .ic{color:#fff;}
+  .quiz-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 18px;border-radius:12px;
+    background:var(--test);color:#fff;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 8px 18px -10px var(--test);}
+  .quiz-link:hover{background:var(--accent);}
+  @media (max-width:860px){ .steps6{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:640px){ .hero-net{display:none;} .steps6,.stats{grid-template-columns:1fr;} .example{padding:20px 16px 16px;} }
+
+  .levels span:nth-child(5){background:#C2500C;}
+  .cards.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  @media (max-width:640px){ .cards.two{grid-template-columns:1fr;} }
+
+  /* ---------- lecture 4 additions: code, anatomy, sandbox ---------- */
+  .code{
+    position:relative;
+    background:var(--navy);color:#EEF2FF;
+    border-radius:var(--radius);
+    padding:46px 22px 20px;margin:22px 0 30px;
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;line-height:1.75;
+    overflow-x:auto;box-shadow:var(--shadow);white-space:pre;
+  }
+  :root[data-theme="dark"] .code{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .code{background:var(--surface-2);} }
+  .code::before{
+    content:attr(data-file);
+    position:absolute;left:18px;top:12px;
+    font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    background:var(--test);color:#fff;padding:3px 10px;border-radius:8px;
+  }
+  .code::after{
+    content:"";position:absolute;right:18px;top:18px;width:9px;height:9px;border-radius:50%;
+    background:#FF5A5F;box-shadow:-16px 0 0 #FDE047,-32px 0 0 #4ADE80;
+  }
+  .code .t{color:#86EFAC;}
+  .code .a{color:#FDE047;}
+  .code .v{color:#FDBA74;}
+  .code .c{color:#9CC7AE;font-style:italic;}
+  code.inl{
+    font-family:'JetBrains Mono',monospace;font-size:.9em;
+    background:var(--accent-tint);color:var(--accent-ink);
+    padding:1px 6px;border-radius:6px;white-space:nowrap;
+  }
+  .data-table code.inl{font-size:.88em;}
+  .topic .prompt-demo .anatomy-hint{min-height:2.6em;color:rgba(255,255,255,.88);font-size:14.5px;margin:12px 0 0;}
+  .topic .prompt-demo .anatomy-hint b{color:#FDE047;}
+
+  .sandbox{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:2px solid var(--accent);border-radius:var(--radius);overflow:hidden;
+    margin:12px 0 10px;background:var(--surface);box-shadow:var(--shadow);
+  }
+  .sandbox-pane{display:flex;flex-direction:column;min-height:320px;}
+  .sandbox-label{
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.06em;
+    padding:8px 14px;color:#fff;background:var(--accent);
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+  }
+  .sandbox-pane:last-child .sandbox-label{background:var(--test);}
+  .sandbox textarea{
+    flex:1;resize:vertical;border:0;outline:0;
+    background:var(--navy);color:#EEF2FF;
+    font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.6;
+    padding:14px 16px;min-height:290px;tab-size:2;
+  }
+  .sandbox iframe{flex:1;border:0;background:#fff;width:100%;min-height:290px;}
+  .sandbox-btn{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
+    background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);
+    border-radius:8px;padding:2px 10px;cursor:pointer;
+  }
+  .sandbox-btn:hover{background:#fff;color:var(--accent);}
+  .sandbox-note{font-size:14px;color:var(--ink-muted);margin:0 0 26px;}
+  @media (max-width:760px){ .sandbox{grid-template-columns:1fr;} }
+
+  /* ---------- emerald & lemon: dark text on lemon ---------- */
+  .eyebrow,.box.test .box-tag,.prompt-demo .box-tag,.example .box-tag,.code::before,.quiz-link,
+  .sandbox-pane:last-child .sandbox-label,details.more summary::before,.lit li::before,
+  .topic ul.rules li:nth-child(even)::before,.steps6 li:nth-child(even)::before,
+  .box.test.done .box-progress{color:#052E16;}
+  .eyebrow::before{background:#052E16;}
+  .seg-ctx.on,.seg-ctx:hover,.legend button.seg-ctx.on{color:#052E16;}
+  ::selection{color:#052E16;}
+  .sandbox-pane:last-child .sandbox-label .sandbox-btn{color:#052E16;border-color:#052E16;}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <svg class="hero-net" viewBox="0 0 570 420" aria-hidden="true">
+    <rect x="230" y="60" width="310" height="270" rx="16" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+    <path d="M230 96 H540" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+    <circle cx="252" cy="78" r="6" fill="#FF5A5F"/><circle cx="272" cy="78" r="6" fill="#FDE047"/><circle cx="292" cy="78" r="6" fill="#fff" fill-opacity=".8"/>
+    <g font-family="JetBrains Mono, monospace" font-size="15" font-weight="700">
+      <text x="250" y="128" fill="#FDE047">const</text><text x="304" y="128" fill="#fff">total = 0;</text>
+      <text x="250" y="156" fill="#FDE047">for</text><text x="286" y="156" fill="#fff">(const p of prices) {</text>
+      <text x="270" y="184" fill="#86EFAC">total += p;</text>
+      <text x="250" y="212" fill="#fff">}</text>
+      <text x="250" y="240" fill="#FDE047">if</text><text x="274" y="240" fill="#fff">(total &gt; 1500) {</text>
+      <text x="270" y="268" fill="#86EFAC">discount = 0.1;</text>
+      <text x="250" y="296" fill="#fff">}</text>
+    </g>
+    <circle cx="125" cy="140" r="62" fill="#fff" fill-opacity=".12" stroke="#FDE047" stroke-width="7"/>
+    <path d="M95 194 L85 254 L125 232 L165 254 L155 194" fill="#FDE047" fill-opacity=".85"/>
+    <text x="125" y="156" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="46" font-weight="800" fill="#fff">JS</text>
+    <g stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="6 6" fill="none">
+      <path d="M187 130 C210 128 225 125 245 124"/>
+      <path d="M175 185 C200 240 220 262 245 264"/>
+    </g>
+    <g fill="#fff"><circle cx="70" cy="320" r="10"/><circle cx="125" cy="355" r="7"/><circle cx="180" cy="320" r="9"/><circle cx="125" cy="290" r="8"/></g>
+    <g stroke="#fff" stroke-opacity=".6" stroke-width="3"><path d="M125 290 L70 320 M125 290 L180 320 M70 320 L125 355"/></g>
+  </svg>
+  <div class="hero-inner">
+    <a href="index.html" style="display:inline-block;margin:0 10px 10px 0;color:#fff;font-weight:700;font-size:13px;text-decoration:none;border:2px solid rgba(255,255,255,.65);padding:6px 12px;border-radius:999px">← Зміст посібника</a><span class="eyebrow">Лекція 7 · Тема 7</span>
+    <h1>Основи <span class="hl">JavaScript</span></h1>
+    <p class="theme">HTML збудував стіни, CSS їх оздобив, а JavaScript проводить «електрику»: рахує, перевіряє, вирішує й реагує. Знайомимося з мовою, якою говорить кожен браузер.</p>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#js" data-toc="js">1. Що таке JavaScript</a>
+    <a href="#connect" data-toc="connect">2. Підключення й консоль</a>
+    <a href="#vars" data-toc="vars">3. Змінні й типи даних</a>
+    <a href="#flow" data-toc="flow">4. Умови й цикли</a>
+    <a href="#func" data-toc="func">5. Функції, масиви, об’єкти</a>
+    <a href="#debug" data-toc="debug">6. Налагодження й стиль коду</a>
+    <a href="#summary" data-toc="summary">Підсумок</a>
+    <a href="#literature" data-toc="literature">Література</a>
+    <span class="toc-progress" id="tocProgress">прогрес: <b>0%</b></span>
+  </div>
+  <div class="progress-track"><div class="fill" id="progressFill"></div></div>
+</nav>
+
+<main>
+
+  <div class="goal">
+    <h2>Мета лекції</h2>
+    <p>Сформувати уявлення про JavaScript як мову програмування вебсторінок та її стандарт ECMAScript; ознайомити зі способами підключення скриптів, змінними, типами даних, операторами, умовами, циклами, функціями, масивами й об’єктами; навчити розв’язувати прості прикладні задачі мовою JavaScript, налагоджувати код у консолі браузера й дотримуватися правил якісного коду.</p>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <section class="topic" id="js">
+    <div class="topic-head"><span class="topic-num">01</span><h2>JavaScript — мова поведінки вебсторінки</h2></div>
+
+    <p><b>JavaScript</b> — мова програмування, яку виконує кожен сучасний браузер. Якщо HTML описує структуру сторінки, а CSS — її вигляд, то JavaScript відповідає за <b>поведінку</b>: обчислює, перевіряє дані форми, показує й ховає блоки, завантажує нові дані без перезавантаження сторінки. На відміну від HTML і CSS, тут є змінні, умови, цикли й функції.</p>
+
+    <div class="cards">
+      <div class="card"><div class="ic">🌐</div><h3>Де працює</h3><p>У браузері — на кожній сторінці; на сервері — у середовищі Node.js; у мобільних і настільних застосунках.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Що вміє на сторінці</h3><p>Реагує на дії користувача, перевіряє форми, рахує, змінює вміст і стилі, обмінюється даними із сервером.</p></div>
+      <div class="card"><div class="ic">☕</div><h3>Чим не є</h3><p>Java і JavaScript — як «кіт» і «кит»: схожі назви, зовсім різні мови. Назву 1995 року обрали з маркетингових міркувань.</p></div>
+    </div>
+
+    <div class="callout"><b>Стандарт мови — ECMAScript.</b> Специфікацію ECMA-262 розвиває технічний комітет TC39, а організація Ecma International щороку затверджує нову редакцію. 30.06.2026 затверджено ECMAScript 2026 — сімнадцяту редакцію стандарту; браузери поступово додають її можливості.</div>
+
+    <p class="table-cap"><b>Таблиця 1.</b> Етапи розвитку JavaScript</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Рік</th><th>Подія</th><th>Що змінилося</th></tr></thead>
+        <tbody>
+          <tr><td class="yr">1995</td><td><b>Б. Айк створив мову за 10 днів</b></td><td>Назви Mocha → LiveScript → JavaScript; перша підтримка в Netscape Navigator 2.0</td></tr>
+          <tr><td class="yr">1997</td><td><b>ECMAScript 1</b></td><td>Перший стандарт мови в Ecma International</td></tr>
+          <tr><td class="yr">2009</td><td><b>ECMAScript 5 і Node.js</b></td><td>Строгий режим, JSON; JavaScript виходить за межі браузера</td></tr>
+          <tr><td class="yr">2015</td><td><b>ECMAScript 2015 (ES6)</b></td><td><code class="inl">let</code>, <code class="inl">const</code>, стрілкові функції, класи, модулі; відтоді нова редакція щороку</td></tr>
+          <tr><td class="yr">2017</td><td><b>async / await</b></td><td>Зручна робота з асинхронними діями: запитами, таймерами</td></tr>
+          <tr><td class="yr">2026</td><td><b>ECMAScript 2026</b></td><td>17-та редакція: нові методи для чисел, масивів, ітераторів, JSON</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="topic" id="connect">
+    <div class="topic-head"><span class="topic-num">02</span><h2>Підключення скриптів і консоль</h2></div>
+
+    <p>Код JavaScript підключають елементом <code class="inl">&lt;script&gt;</code>. Як і для CSS, найкраще тримати код в окремому файлі, наприклад <code class="inl">app.js</code>. Атрибут <code class="inl">defer</code> просить браузер спершу дочитати HTML, а вже потім виконати скрипт — так сторінка з’являється швидше, а скрипт гарантовано «бачить» усі елементи.</p>
+
+<pre class="code" data-file="index.html"><span class="t">&lt;head&gt;</span>
+  <span class="t">&lt;meta</span> <span class="a">charset</span>=<span class="v">"UTF-8"</span><span class="t">&gt;</span>
+  <span class="t">&lt;title&gt;</span>Калькулятор вартості<span class="t">&lt;/title&gt;</span>
+  <span class="t">&lt;script</span> <span class="a">src</span>=<span class="v">"app.js"</span> <span class="a">defer</span><span class="t">&gt;&lt;/script&gt;</span>
+<span class="t">&lt;/head&gt;</span>
+
+<span class="c">// app.js</span>
+<span class="t">console</span>.<span class="a">log</span>(<span class="v">"Скрипт підключено!"</span>);</pre>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 250" role="img" aria-label="Порівняння: звичайний script у head зупиняє розбір HTML на час завантаження й виконання; script з defer завантажується паралельно й виконується після розбору HTML">
+        <g font-family="Manrope, sans-serif" font-weight="700">
+          <text x="20" y="62" font-size="16" style="fill:var(--ink)">&lt;script&gt;</text>
+          <text x="20" y="82" font-size="13" style="fill:var(--ink-muted)">у head</text>
+          <rect x="170" y="45" width="180" height="34" rx="8" style="fill:var(--accent)"/>
+          <rect x="350" y="45" width="140" height="34" rx="8" style="fill:var(--test)"/>
+          <rect x="490" y="45" width="80" height="34" rx="8" style="fill:var(--bad)"/>
+          <rect x="570" y="45" width="300" height="34" rx="8" style="fill:var(--accent)"/>
+          <text x="20" y="162" font-size="16" style="fill:var(--ink)">&lt;script defer&gt;</text>
+          <text x="20" y="182" font-size="13" style="fill:var(--ink-muted)">рекомендовано</text>
+          <rect x="170" y="145" width="480" height="34" rx="8" style="fill:var(--accent)"/>
+          <rect x="300" y="190" width="140" height="20" rx="6" style="fill:var(--test)"/>
+          <rect x="650" y="145" width="80" height="34" rx="8" style="fill:var(--bad)"/>
+          <g font-size="13" fill="#fff"><text x="190" y="67">розбір HTML</text><text x="590" y="67">розбір HTML</text><text x="190" y="167">розбір HTML триває без зупинки</text></g>
+          <g font-size="12" style="fill:var(--ink)"><text x="358" y="67">завантаження</text><text x="308" y="205">завантаження</text></g>
+          <g font-size="12" fill="#fff"><text x="497" y="67">виконання</text><text x="657" y="167">виконання</text></g>
+          <text x="450" y="240" text-anchor="middle" font-size="13" style="fill:var(--ink-muted)">з defer сторінка показується раніше, а скрипт виконується, коли всі елементи вже на місці</text>
+        </g>
+      </svg>
+      <figcaption>Звичайний скрипт зупиняє розбір сторінки, скрипт із defer — ні.</figcaption>
+    </figure>
+
+    <p class="table-cap"><b>Таблиця 2.</b> Способи підключення JavaScript</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Спосіб</th><th>Запис</th><th>Коли використовувати</th></tr></thead>
+        <tbody>
+          <tr><td><b>Зовнішній файл із defer</b></td><td><code class="inl">&lt;script src="app.js" defer&gt;</code></td><td>Рекомендований спосіб для більшості сторінок</td></tr>
+          <tr><td><b>Модуль</b></td><td><code class="inl">&lt;script type="module" src="main.js"&gt;</code></td><td>Код поділено на файли з <code class="inl">import</code> і <code class="inl">export</code>; виконується як defer</td></tr>
+          <tr><td><b>Внутрішній скрипт</b></td><td><code class="inl">&lt;script&gt; … &lt;/script&gt;</code></td><td>Короткі навчальні приклади</td></tr>
+          <tr><td><b>Скрипт у кінці body</b></td><td><code class="inl">&lt;script src="app.js"&gt;</code> перед <code class="inl">&lt;/body&gt;</code></td><td>Старіший спосіб; defer зручніший</td></tr>
+          <tr><td><b>Атрибут-обробник</b></td><td><code class="inl">&lt;button onclick="…"&gt;</code></td><td>Застарілий спосіб: змішує HTML і код; у темі 8 — краща альтернатива</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><b>Консоль</b> — головний інструмент початківця. Відкрийте DevTools (F12) → вкладка Console: тут видно повідомлення <code class="inl">console.log()</code>, помилки червоним кольором із номером рядка, а ще можна виконати будь-який вираз, наприклад <code class="inl">2 + 2</code>.</p>
+
+    <div class="stats">
+      <div class="stat"><b>62%</b><span>розробників використовують JavaScript — перше місце дванадцятий рік поспіль (Stack Overflow, 2026)</span></div>
+      <div class="stat"><b>697 КБ</b><span>JavaScript завантажує медіанна мобільна сторінка (Web Almanac, 2025)</span></div>
+      <div class="stat"><b>F12</b><span>відкриває консоль, де видно результати й помилки скриптів</span></div>
+    </div>
+
+    <div class="box test" id="test-1">
+      <div class="box-title"><span class="box-tag">ТЕСТ 1</span> Підключення скрипту<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Який атрибут відкладає виконання скрипту до завершення розбору HTML-сторінки?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button">src</button>
+        <button class="test-opt" type="button">type</button>
+        <button class="test-opt" type="button">defer</button>
+        <button class="test-opt" type="button">later</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="topic" id="vars">
+    <div class="topic-head"><span class="topic-num">03</span><h2>Змінні, типи даних і оператори</h2></div>
+
+    <p><b>Змінна</b> — іменоване «сховище» для значення. Оголошують її ключовим словом <code class="inl">const</code> (значення не змінюватиметься) або <code class="inl">let</code> (значення можна змінити). Застаріле <code class="inl">var</code> у новому коді не використовують. Кожне значення має <b>тип</b>: число, рядок, логічне значення тощо.</p>
+
+    <div class="prompt-demo" id="anatomy">
+      <div class="box-title"><span class="box-tag">АНАТОМІЯ</span> Розберіть оголошення змінної на частини</div>
+      <div class="prompt-text"><span class="seg seg-role" data-part="role">const</span> <span class="seg seg-task" data-part="task">servicePrice</span> <span class="seg seg-fmt" data-part="fmt">=</span> <span class="seg seg-ctx" data-part="ctx">450</span><span class="seg seg-lim" data-part="lim">;</span></div>
+      <div class="legend">
+        <button type="button" class="seg-role" data-part="role">ключове слово</button>
+        <button type="button" class="seg-task" data-part="task">ім’я змінної</button>
+        <button type="button" class="seg-fmt" data-part="fmt">присвоєння</button>
+        <button type="button" class="seg-ctx" data-part="ctx">значення</button>
+        <button type="button" class="seg-lim" data-part="lim">кінець інструкції</button>
+      </div>
+      <p class="legend-hint anatomy-hint" id="anatomyHint">Натисніть кнопку або наведіть на частину коду — побачите, що вона означає.</p>
+    </div>
+
+    <h3 class="sub-h">Правила запису</h3>
+    <ul>
+      <li><b>Спершу const.</b> Оголошуйте змінні через <code class="inl">const</code>, а <code class="inl">let</code> — лише тоді, коли значення справді змінюватиметься (лічильник, сума).</li>
+      <li><b>Імена в стилі camelCase.</b> <code class="inl">servicePrice</code>, <code class="inl">totalSum</code>: зрозуміло, латиницею, без пробілів; не можна починати з цифри.</li>
+      <li><b>Регістр має значення.</b> <code class="inl">price</code> і <code class="inl">Price</code> — дві різні змінні.</li>
+      <li><b>Порівнюйте через ===.</b> Строге порівняння перевіряє і значення, і тип: <code class="inl">5 === "5"</code> дає <code class="inl">false</code>.</li>
+      <li><b>Коментуйте «чому», а не «що».</b> Однорядковий коментар — <code class="inl">// …</code>, багаторядковий — <code class="inl">/* … */</code>.</li>
+    </ul>
+
+    <p class="table-cap"><b>Таблиця 3.</b> Основні типи даних JavaScript</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Тип</th><th>Приклад</th><th>Особливість</th></tr></thead>
+        <tbody>
+          <tr><td><b>Число</b> (number)</td><td><code class="inl">450</code>, <code class="inl">0.1</code>, <code class="inl">-3</code></td><td>Цілі й дробові числа — один тип; дробова частина через крапку</td></tr>
+          <tr><td><b>Рядок</b> (string)</td><td><code class="inl">"Діагностика"</code>, <code class="inl">`Сума: ${total}`</code></td><td>Текст у лапках; у зворотних лапках можна вставляти значення</td></tr>
+          <tr><td><b>Логічний</b> (boolean)</td><td><code class="inl">true</code>, <code class="inl">false</code></td><td>Результат порівнянь і перевірок</td></tr>
+          <tr><td><b>undefined</b></td><td><code class="inl">let x;</code></td><td>Змінна оголошена, але значення ще немає</td></tr>
+          <tr><td><b>null</b></td><td><code class="inl">let client = null;</code></td><td>«Свідомо порожнє» значення</td></tr>
+          <tr><td><b>Об’єкт</b> (object)</td><td><code class="inl">{ name: "Ольга" }</code>, <code class="inl">[1, 2, 3]</code></td><td>Набір властивостей; масив — особливий вид об’єкта</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box test" id="test-2">
+      <div class="box-title"><span class="box-tag">ТЕСТ 2</span> Оголошення змінної<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Яке ключове слово варто обрати для змінної, значення якої не змінюватиметься?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button">var</button>
+        <button class="test-opt" type="button">let</button>
+        <button class="test-opt" type="button">const</button>
+        <button class="test-opt" type="button">function</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="topic" id="flow">
+    <div class="topic-head"><span class="topic-num">04</span><h2>Умови й цикли</h2></div>
+
+    <p>Програма рідко виконується «по прямій». <b>Умови</b> дають змогу вибирати дію залежно від даних (є знижка чи ні), а <b>цикли</b> — повторювати дію багато разів (підсумувати ціни всіх послуг). Саме тут починається алгоритмічне мислення, знайоме з курсу інформатики.</p>
+
+    <p class="table-cap"><b>Таблиця 4.</b> Конструкції керування</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Конструкція</th><th>Запис</th><th>Призначення</th></tr></thead>
+        <tbody>
+          <tr><td><b>Умова</b></td><td><code class="inl">if (…) { … } else { … }</code></td><td>Виконати одну з двох (чи кількох) гілок</td></tr>
+          <tr><td><b>Тернарний оператор</b></td><td><code class="inl">умова ? a : b</code></td><td>Коротко обрати одне з двох значень</td></tr>
+          <tr><td><b>Вибір</b></td><td><code class="inl">switch (status) { case "new": … }</code></td><td>Багато варіантів одного значення</td></tr>
+          <tr><td><b>Цикл із лічильником</b></td><td><code class="inl">for (let i = 0; i &lt; 5; i++)</code></td><td>Повторити відому кількість разів</td></tr>
+          <tr><td><b>Цикл з умовою</b></td><td><code class="inl">while (…) { … }</code></td><td>Повторювати, доки умова істинна</td></tr>
+          <tr><td><b>Перебір масиву</b></td><td><code class="inl">for (const item of items)</code></td><td>Пройти всі елементи масиву по черзі</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<pre class="code" data-file="discount.js"><span class="t">const</span> prices = [<span class="v">300</span>, <span class="v">450</span>, <span class="v">1200</span>];  <span class="c">// ціни обраних послуг</span>
+<span class="t">let</span> total = <span class="v">0</span>;
+
+<span class="t">for</span> (<span class="t">const</span> price <span class="t">of</span> prices) {
+  total += price;                    <span class="c">// total = total + price</span>
+}
+
+<span class="t">if</span> (total &gt;= <span class="v">1500</span>) {
+  total = total * <span class="v">0.9</span>;               <span class="c">// знижка 10 %</span>
+  <span class="a">console</span>.log(<span class="v">"Знижку застосовано"</span>);
+} <span class="t">else</span> {
+  <span class="a">console</span>.log(<span class="v">`До знижки бракує ${1500 - total} грн`</span>);
+}</pre>
+
+    <details class="more">
+      <summary>Оператори порівняння й логічні оператори</summary>
+      <table class="data-table">
+        <thead><tr><th>Оператор</th><th>Значення</th><th>Приклад → результат</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inl">===</code>, <code class="inl">!==</code></td><td>Строго дорівнює / не дорівнює</td><td><code class="inl">5 === "5"</code> → <code class="inl">false</code></td></tr>
+          <tr><td><code class="inl">&gt;</code>, <code class="inl">&lt;</code>, <code class="inl">&gt;=</code>, <code class="inl">&lt;=</code></td><td>Більше, менше, не менше, не більше</td><td><code class="inl">1500 &gt;= 1500</code> → <code class="inl">true</code></td></tr>
+          <tr><td><code class="inl">&amp;&amp;</code></td><td>Логічне «і»</td><td><code class="inl">age &gt;= 18 &amp;&amp; agree</code></td></tr>
+          <tr><td><code class="inl">||</code></td><td>Логічне «або»</td><td><code class="inl">isStudent || isPensioner</code></td></tr>
+          <tr><td><code class="inl">!</code></td><td>Заперечення</td><td><code class="inl">!isPaid</code></td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <div class="callout"><b>Класична пастка: «5» + «5» = «55».</b> Значення з полів форми завжди надходять рядками, і знак <code class="inl">+</code> їх склеює. Перед обчисленнями перетворюйте рядок на число: <code class="inl">Number(input)</code>. А в умовах замість <code class="inl">=</code> (присвоєння) пишіть <code class="inl">===</code> (порівняння).</div>
+
+    <div class="box test" id="test-3">
+      <div class="box-title"><span class="box-tag">ТЕСТ 3</span> Порівняння<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Який оператор порівнює і значення, і тип даних, тобто дає <code class="inl">false</code> для <code class="inl">5</code> і <code class="inl">"5"</code>?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button">=</button>
+        <button class="test-opt" type="button">===</button>
+        <button class="test-opt" type="button">==</button>
+        <button class="test-opt" type="button">=&gt;</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="topic" id="func">
+    <div class="topic-head"><span class="topic-num">05</span><h2>Функції, масиви й об’єкти</h2></div>
+
+    <p><b>Функція</b> — іменований фрагмент коду, який отримує вхідні дані (<b>параметри</b>), виконує дії й <b>повертає</b> результат через <code class="inl">return</code>. Функцію пишуть один раз, а викликають скільки завгодно. <b>Масив</b> — упорядкований список значень, <b>об’єкт</b> — набір пар «властивість: значення», що описує одну сутність: клієнта, послугу, замовлення.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 250" role="img" aria-label="Функція як чорна скринька: параметри total і percent надходять на вхід функції applyDiscount, яка через return повертає результат 1305">
+        <g font-family="JetBrains Mono, monospace" font-weight="700" text-anchor="middle">
+          <rect x="30" y="50" width="170" height="54" rx="12" style="fill:var(--accent-tint);stroke:var(--accent)" stroke-width="2"/>
+          <text x="115" y="84" font-size="17" style="fill:var(--accent-ink)">total = 1450</text>
+          <rect x="30" y="140" width="170" height="54" rx="12" style="fill:var(--accent-tint);stroke:var(--accent)" stroke-width="2"/>
+          <text x="115" y="174" font-size="17" style="fill:var(--accent-ink)">percent = 10</text>
+          <path d="M205 77 C250 77 260 115 300 118 M205 167 C250 167 260 128 300 125" fill="none" style="stroke:var(--test)" stroke-width="4"/>
+          <rect x="300" y="60" width="300" height="125" rx="18" style="fill:var(--navy)"/>
+          <text x="450" y="105" font-size="19" fill="#fff">applyDiscount()</text>
+          <text x="450" y="135" font-size="14" fill="#fff" font-family="Manrope, sans-serif">total − total × percent / 100</text>
+          <text x="450" y="160" font-size="14" fill="#FDE047">return …</text>
+          <path d="M600 122 H690" style="stroke:var(--test)" stroke-width="4" marker-end="url(#arr7)"/>
+          <rect x="700" y="92" width="170" height="60" rx="12" style="fill:var(--test)"/>
+          <text x="785" y="130" font-size="22" fill="#052E16">1305</text>
+          <g font-family="Manrope, sans-serif" font-size="14" style="fill:var(--ink-muted)"><text x="115" y="30">параметри</text><text x="450" y="215">тіло функції</text><text x="785" y="75">результат</text></g>
+        </g>
+        <defs><marker id="arr7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" style="fill:var(--test)"/></marker></defs>
+      </svg>
+      <figcaption>Функція як «чорна скринька»: параметри на вході, результат через return на виході.</figcaption>
+    </figure>
+
+<pre class="code" data-file="functions.js"><span class="t">function</span> <span class="a">applyDiscount</span>(total, percent) {
+  <span class="t">return</span> total - total * percent / <span class="v">100</span>;
+}
+<span class="t">const</span> toUAH = (sum) =&gt; <span class="v">`${sum.toFixed(2)} грн`</span>;   <span class="c">// стрілкова функція</span>
+
+<span class="t">const</span> client = { name: <span class="v">"Ольга"</span>, isRegular: <span class="v">true</span> };  <span class="c">// об’єкт</span>
+<span class="t">const</span> services = [<span class="v">"Діагностика"</span>, <span class="v">"Чистка"</span>];          <span class="c">// масив</span>
+services.<span class="a">push</span>(<span class="v">"Заміна SSD"</span>);
+
+<span class="a">console</span>.log(client.name, services.length);        <span class="c">// Ольга 3</span>
+<span class="a">console</span>.log(toUAH(<span class="a">applyDiscount</span>(<span class="v">1450</span>, <span class="v">10</span>)));    <span class="c">// 1305.00 грн</span></pre>
+
+    <p class="table-cap"><b>Таблиця 5.</b> Найуживаніші можливості масивів і об’єктів</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Запис</th><th>Що робить</th><th>Приклад</th></tr></thead>
+        <tbody>
+          <tr><td><code class="inl">arr.length</code></td><td>Кількість елементів</td><td><code class="inl">services.length</code> → 3</td></tr>
+          <tr><td><code class="inl">arr[0]</code></td><td>Елемент за індексом (нумерація з нуля)</td><td><code class="inl">services[0]</code> → «Діагностика»</td></tr>
+          <tr><td><code class="inl">push()</code>, <code class="inl">pop()</code></td><td>Додати в кінець, вилучити з кінця</td><td><code class="inl">services.push("Чистка")</code></td></tr>
+          <tr><td><code class="inl">includes()</code></td><td>Чи є значення в масиві</td><td><code class="inl">docs.includes("паспорт")</code></td></tr>
+          <tr><td><code class="inl">filter()</code>, <code class="inl">map()</code></td><td>Відібрати елементи за умовою; перетворити кожен елемент</td><td><code class="inl">prices.filter(p =&gt; p &gt; 500)</code></td></tr>
+          <tr><td><code class="inl">obj.property</code></td><td>Значення властивості об’єкта</td><td><code class="inl">client.name</code> → «Ольга»</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="ic">🧩</div><h3>Оголошення функції</h3><p><code class="inl">function name(a, b) { … }</code> — класичний запис, функцію можна викликати й до оголошення.</p></div>
+      <div class="card"><div class="ic">➡️</div><h3>Стрілкова функція</h3><p><code class="inl">const f = (a) =&gt; a * 2;</code> — короткий запис, зручний для <code class="inl">map</code> і <code class="inl">filter</code>.</p></div>
+      <div class="card"><div class="ic">🗂️</div><h3>Масив об’єктів</h3><p><code class="inl">[{ name: "Чистка", price: 450 }, …]</code> — типова форма даних: список послуг, замовлень, клієнтів.</p></div>
+    </div>
+
+    <div class="box test" id="test-4">
+      <div class="box-title"><span class="box-tag">ТЕСТ 4</span> Функції<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Що поверне функція, у якій немає інструкції <code class="inl">return</code>?</div>
+      <div class="quiz" data-correct="3">
+        <button class="test-opt" type="button">0</button>
+        <button class="test-opt" type="button">null</button>
+        <button class="test-opt" type="button">порожній рядок ""</button>
+        <button class="test-opt" type="button">undefined</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="topic" id="debug">
+    <div class="topic-head"><span class="topic-num">06</span><h2>Налагодження й хороший стиль коду</h2></div>
+
+    <p>Помилки в коді — нормальна частина роботи програміста. Важливо вміти їх швидко знаходити: читати повідомлення в консолі, ставити точки зупинки й перевіряти проміжні значення. А хороший стиль — зрозумілі імена, короткі функції, однакове форматування — допомагає не робити помилок узагалі.</p>
+
+    <div class="stats">
+      <div class="stat"><b>17</b><span>редакцій має стандарт ECMAScript: остання, ECMAScript 2026, затверджена 30.06.2026</span></div>
+      <div class="stat"><b>43,8%</b><span>розробників використовують TypeScript — JavaScript із перевіркою типів (Stack Overflow, 2026)</span></div>
+      <div class="stat"><b>48%</b><span>мобільних сайтів мають добрі показники Core Web Vitals; важкий JavaScript їх погіршує (Web Almanac, 2025)</span></div>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="ic">🖥️</div><h3>Консоль</h3><p>Повідомлення про помилку містить її тип, текст і номер рядка: <code class="inl">ReferenceError: totl is not defined (app.js:12)</code>.</p></div>
+      <div class="card"><div class="ic">⏸️</div><h3>Точки зупинки</h3><p>У вкладці Sources клацніть номер рядка або напишіть <code class="inl">debugger;</code> — виконання зупиниться, і можна переглянути значення змінних.</p></div>
+      <div class="card"><div class="ic">🧹</div><h3>Лінтер і форматування</h3><p>ESLint підказує ймовірні помилки, а Prettier однаково форматує код усієї команди.</p></div>
+    </div>
+
+    <h3 class="sub-h">Спробуйте самі: JavaScript у пісочниці</h3>
+    <div class="sandbox">
+      <div class="sandbox-pane">
+        <div class="sandbox-label"><span>КОД</span><button class="sandbox-btn" id="sandboxReset" type="button">↺ початковий код</button></div>
+        <textarea id="sandboxCode" spellcheck="false" aria-label="Код JavaScript для редагування"></textarea>
+      </div>
+      <div class="sandbox-pane">
+        <div class="sandbox-label"><span>КОНСОЛЬ</span></div>
+        <iframe id="sandboxView" title="Результат виконання коду" sandbox="allow-scripts"></iframe>
+      </div>
+    </div>
+    <p class="sandbox-note">Змініть ціни чи поріг знижки, додайте послугу або навмисно зробіть помилку в імені змінної — результат і повідомлення про помилки з’являться праворуч. Код виконується в ізольованому вікні й ніде не зберігається.</p>
+
+    <p class="table-cap"><b>Таблиця 6.</b> Алгоритм розв’язування задачі кодом: шаблон</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Крок</th><th>Що зробити</th><th>Результат</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Умова</b></td><td>Визначити вхідні дані, результат і обмеження задачі</td><td>Зрозуміле формулювання</td></tr>
+          <tr><td><b>2. Алгоритм</b></td><td>Записати кроки словами чи блок-схемою (псевдокод)</td><td>План розв’язання</td></tr>
+          <tr><td><b>3. Код</b></td><td>Перекласти кроки на JavaScript: змінні, умови, цикли, функції</td><td>Робоча програма</td></tr>
+          <tr><td><b>4. Перевірка</b></td><td>Запустити на 3–4 прикладах, зокрема граничних (0, порожній масив, рядок замість числа)</td><td>Правильні результати в консолі</td></tr>
+          <tr><td><b>5. Поліпшення</b></td><td>Дати зрозумілі імена, винести повтори у функції, додати коментарі «чому»</td><td>Код, який легко читати</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="case">
+      <div class="box-title"><span class="box-tag">КЕЙС</span> «Код, що працює… іноді»</div>
+      <div class="case-cols">
+        <div class="case-side minus">
+          <h4>🎲 Студент А</h4>
+          <p>Скопіював калькулятор знижки з форуму: змінні <code class="inl">var a, b, c</code>, порівняння через <code class="inl">==</code>, без перевірок. На демонстрації замовник увів дві послуги по 500 грн — і отримав суму «500500», бо значення з полів склеїлися як рядки. Пояснити, що робить код, студент не зміг.</p>
+        </div>
+        <div class="case-side plus">
+          <h4>🧭 Студентка Б</h4>
+          <p>Спочатку записала алгоритм, а потім код: <code class="inl">const</code> і <code class="inl">let</code>, зрозумілі імена, <code class="inl">Number()</code> для введених значень, строге <code class="inl">===</code>. Перевірила програму на прикладах «0», «порожній кошик» і «текст замість числа» та виправила дві помилки ще до показу.</p>
+        </div>
+      </div>
+      <div class="box-close"><i>Висновок для розробника:</i> код, який «якось працює», ще не готовий; алгоритм, зрозумілі імена й перевірка граничних випадків роблять програму надійною, а розробника — впевненим.</div>
+    </div>
+
+    <h3 class="sub-h">Принципи якісного коду</h3>
+    <ul class="rules">
+      <li>Спершу алгоритм, потім код.</li>
+      <li><code class="inl">const</code> за замовчуванням, <code class="inl">let</code> — коли значення змінюється.</li>
+      <li>Строге порівняння <code class="inl">===</code> і явне перетворення типів.</li>
+      <li>Зрозумілі імена й короткі функції з однією задачею.</li>
+      <li>Перевіряй граничні випадки й читай повідомлення консолі.</li>
+    </ul>
+
+    <div class="box test" id="test-5">
+      <div class="box-title"><span class="box-tag">ТЕСТ 5</span> Налагодження<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Що робить інструкція debugger; у коді, коли відкрито інструменти розробника?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button">видаляє помилки з коду</button>
+        <button class="test-opt" type="button">зупиняє виконання скрипту на цьому рядку</button>
+        <button class="test-opt" type="button">виводить усі змінні на сторінку</button>
+        <button class="test-opt" type="button">перезавантажує сторінку</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section class="topic" id="summary">
+    <div class="topic-head"><span class="topic-num">✓</span><h2>Ключові поняття та самоперевірка</h2></div>
+    <h3 class="sub-h" style="margin-top:0">Ключові поняття</h3>
+    <dl class="glossary">
+      <div class="term"><dt>JavaScript</dt><dd>мова програмування, що задає поведінку вебсторінок і виконується в браузері.</dd></div>
+      <div class="term"><dt>ECMAScript</dt><dd>стандарт мови JavaScript (ECMA-262), нова редакція якого виходить щороку.</dd></div>
+      <div class="term"><dt>Змінна</dt><dd>іменоване сховище значення, що оголошується через const або let.</dd></div>
+      <div class="term"><dt>Тип даних</dt><dd>вид значення: число, рядок, логічний, undefined, null, об’єкт.</dd></div>
+      <div class="term"><dt>Оператор</dt><dd>символ дії над значеннями: арифметичної, порівняння, логічної, присвоєння.</dd></div>
+      <div class="term"><dt>Умова</dt><dd>конструкція if…else, що виконує різні дії залежно від істинності виразу.</dd></div>
+      <div class="term"><dt>Цикл</dt><dd>конструкція для повторення дій: for, while, for…of.</dd></div>
+      <div class="term"><dt>Функція</dt><dd>іменований фрагмент коду з параметрами, що повертає результат через return.</dd></div>
+      <div class="term"><dt>Масив</dt><dd>упорядкований список значень із нумерацією від нуля.</dd></div>
+      <div class="term"><dt>Об’єкт</dt><dd>набір пар «властивість: значення», що описує одну сутність.</dd></div>
+    </dl>
+    <h3 class="sub-h">Питання для самоперевірки</h3>
+    <ol class="questions">
+      <li>Яку роль відіграє JavaScript поряд з HTML і CSS?</li>
+      <li>Що таке ECMAScript і як часто оновлюється стандарт?</li>
+      <li>Як підключити скрипт до сторінки і навіщо атрибут defer?</li>
+      <li>Чим відрізняються const, let і var?</li>
+      <li>Які типи даних є в JavaScript? Наведіть приклади.</li>
+      <li>Чим відрізняються оператори =, == і ===?</li>
+      <li>Які види циклів ви знаєте і коли який використовувати?</li>
+      <li>Що таке функція, параметр і значення, що повертається?</li>
+    </ol>
+  </section>
+
+  <section class="lit" id="literature">
+    <h2>Література <span>до теми</span></h2>
+    <ol>
+      <li>Debug JavaScript / Chrome for Developers. URL: <a href="https://developer.chrome.com/docs/devtools/javascript" target="_blank" rel="noopener">https://developer.chrome.com/docs/devtools/javascript</a> (дата звернення: 07.12.2026).</li>
+      <li>ECMA-262. ECMAScript® 2026 Language Specification. 17th edition. Geneva : Ecma International, 2026. URL: <a href="https://ecma-international.org/publications-and-standards/standards/ecma-262/" target="_blank" rel="noopener">https://ecma-international.org/publications-and-standards/standards/ecma-262/</a> (дата звернення: 07.12.2026).</li>
+      <li>ESLint — Find and fix problems in your JavaScript code. URL: <a href="https://eslint.org/" target="_blank" rel="noopener">https://eslint.org/</a> (дата звернення: 07.12.2026).</li>
+      <li>HTTP Archive. Web Almanac 2025: Page Weight. URL: <a href="https://almanac.httparchive.org/en/2025/page-weight" target="_blank" rel="noopener">https://almanac.httparchive.org/en/2025/page-weight</a> (дата звернення: 07.12.2026).</li>
+      <li>HTTP Archive. Web Almanac 2025: Performance. URL: <a href="https://almanac.httparchive.org/en/2025/performance" target="_blank" rel="noopener">https://almanac.httparchive.org/en/2025/performance</a> (дата звернення: 07.12.2026).</li>
+      <li>JavaScript Guide / MDN Web Docs. URL: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide" target="_blank" rel="noopener">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide</a> (дата звернення: 07.12.2026).</li>
+      <li>Learn JavaScript / web.dev. URL: <a href="https://web.dev/learn/javascript" target="_blank" rel="noopener">https://web.dev/learn/javascript</a> (дата звернення: 07.12.2026).</li>
+      <li>Node.js — Run JavaScript Everywhere. URL: <a href="https://nodejs.org/" target="_blank" rel="noopener">https://nodejs.org/</a> (дата звернення: 07.12.2026).</li>
+      <li>Severance C. JavaScript: Designing a Language in 10 Days // Computer. 2012. Vol. 45, No. 2. P. 7–8. DOI: 10.1109/MC.2012.57.</li>
+      <li>Stack Overflow Developer Survey 2026. URL: <a href="https://survey.stackoverflow.co/2026/" target="_blank" rel="noopener">https://survey.stackoverflow.co/2026/</a> (дата звернення: 07.12.2026).</li>
+      <li>The Modern JavaScript Tutorial. URL: <a href="https://javascript.info/" target="_blank" rel="noopener">https://javascript.info/</a> (дата звернення: 07.12.2026).</li>
+      <li>TC39 Finished Proposals. URL: <a href="https://github.com/tc39/proposals/blob/main/finished-proposals.md" target="_blank" rel="noopener">https://github.com/tc39/proposals/blob/main/finished-proposals.md</a> (дата звернення: 07.12.2026).</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <span>Лекція 7 · Тема 7 · Дисципліна «Вебтехнології і вебдизайн» · <a href="index.html" style="color:inherit">Зміст посібника</a></span>
+  <button class="reset-btn" id="resetBtn" type="button">↺ скинути прогрес</button>
+  <span class="mono">оновлено: 07.12.2026</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = 'lecture7-js-progress-v1';
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var state = loadState(); // { "task-1": [true,false,...], "test-1": 0 (chosen index) }
+
+  /* ---------- task checklists ---------- */
+  var taskBoxes = Array.prototype.slice.call(document.querySelectorAll('.box.task'));
+
+  function renderTaskBox(box){
+    var id = box.id;
+    var items = state[id] || [];
+    var lis = box.querySelectorAll('ol > li');
+    var doneCount = 0;
+    lis.forEach(function(li, i){
+      var checked = !!items[i];
+      if (checked) doneCount++;
+      var chk = li.querySelector('.chk');
+      if (chk){
+        chk.checked = checked;
+        li.querySelector('.step').classList.toggle('checked', checked);
+      }
+    });
+    var pill = box.querySelector('[data-progress]');
+    if (pill) pill.textContent = doneCount + ' / ' + lis.length + ' виконано';
+    box.classList.toggle('done', lis.length > 0 && doneCount === lis.length);
+    return { done: doneCount, total: lis.length };
+  }
+
+  taskBoxes.forEach(function(box){
+    var id = box.id;
+    var lis = Array.prototype.slice.call(box.querySelectorAll('ol > li'));
+    lis.forEach(function(li, i){
+      var step = document.createElement('label');
+      step.className = 'step';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (i + 1);
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'chk';
+      chk.setAttribute('aria-label', 'Крок ' + (i + 1) + ' виконано');
+      var textSpan = document.createElement('span');
+      textSpan.className = 'step-text';
+      while (li.firstChild) textSpan.appendChild(li.firstChild);
+      step.appendChild(chk);
+      step.appendChild(num);
+      step.appendChild(textSpan);
+      li.appendChild(step);
+      chk.addEventListener('change', function(){
+        if (!state[id]) state[id] = [];
+        state[id][i] = chk.checked;
+        saveState(state);
+        renderTaskBox(box);
+        updateOverall();
+      });
+    });
+    renderTaskBox(box);
+  });
+
+  /* ---------- quiz boxes ---------- */
+  var quizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz'));
+  quizzes.forEach(function(quiz){
+    var box = quiz.closest('.box');
+    var boxId = box.id;
+    var correct = parseInt(quiz.getAttribute('data-correct'), 10);
+    var buttons = Array.prototype.slice.call(quiz.querySelectorAll('.test-opt'));
+    var feedback = quiz.querySelector('.test-feedback');
+
+    function applyAnswer(chosenIdx, silent){
+      buttons.forEach(function(btn, i){
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('is-correct');
+        if (i === chosenIdx && chosenIdx !== correct) btn.classList.add('is-wrong');
+      });
+      feedback.classList.add('show');
+      if (chosenIdx === correct){
+        feedback.textContent = '✓ Правильно!';
+        feedback.classList.add('correct');
+      } else {
+        feedback.textContent = '✗ Неправильно. Правильна відповідь виділена зеленим.';
+        feedback.classList.add('wrong');
+      }
+      var pill = box.querySelector('[data-progress]');
+      if (pill) pill.textContent = 'пройдено';
+      box.classList.add('done');
+    }
+
+    buttons.forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        state[boxId] = i;
+        saveState(state);
+        applyAnswer(i);
+        updateOverall();
+      });
+    });
+
+    if (typeof state[boxId] === 'number'){
+      applyAnswer(state[boxId], true);
+    }
+  });
+
+  /* ---------- overall progress ---------- */
+  function updateOverall(){
+    var totalSteps = 0, doneSteps = 0;
+    taskBoxes.forEach(function(box){
+      var r = renderTaskBox(box);
+      totalSteps += r.total;
+      doneSteps += r.done;
+    });
+    quizzes.forEach(function(quiz){
+      totalSteps += 1;
+      var box = quiz.closest('.box');
+      if (box.classList.contains('done')) doneSteps += 1;
+    });
+    var pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    var fill = document.getElementById('progressFill');
+    var label = document.getElementById('tocProgress');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.innerHTML = 'прогрес: <b>' + pct + '%</b>';
+  }
+  updateOverall();
+
+  /* ---------- reset ---------- */
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn){
+    resetBtn.addEventListener('click', function(){
+      try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+      location.reload();
+    });
+  }
+
+
+  /* ---------- anatomy of an element ---------- */
+  var HINTS = {"role": "<b>const</b> — ключове слово: оголошує змінну, значення якої не змінюватиметься. Для змінних значень — <b>let</b>.", "task": "<b>Ім’я змінної</b> у стилі camelCase: латиницею, без пробілів, не починається з цифри. Регістр має значення.", "fmt": "<b>=</b> — оператор присвоєння: записує значення праворуч у змінну ліворуч. Для порівняння — <b>===</b>.", "ctx": "<b>Значення</b> — тут число 450 (тип number). Рядки беруть у лапки: <b>\"450\"</b> — уже текст.", "lim": "<b>Крапка з комою</b> завершує інструкцію. JavaScript часто «вгадує» її сам, але краще ставити явно."};
+  var anatomy = document.getElementById('anatomy');
+  if (anatomy){
+    var segs = Array.prototype.slice.call(anatomy.querySelectorAll('.seg'));
+    var legendBtns = Array.prototype.slice.call(anatomy.querySelectorAll('.legend button'));
+    var hint = document.getElementById('anatomyHint');
+    var current = null;
+    function show(part){
+      current = part;
+      segs.forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-part') === part); });
+      legendBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-part') === part); });
+      if (hint) hint.innerHTML = part ? HINTS[part] : "Натисніть кнопку або наведіть на частину коду — побачите, що вона означає.";
+    }
+    legendBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var p = b.getAttribute('data-part');
+        show(current === p ? null : p);
+      });
+    });
+    segs.forEach(function(s){
+      s.addEventListener('mouseenter', function(){ show(s.getAttribute('data-part')); });
+      s.addEventListener('click', function(){ show(s.getAttribute('data-part')); });
+    });
+  }
+
+  /* ---------- live sandbox ---------- */
+  var START_CODE = "<script>\n  // Калькулятор вартості ремонту\n  const services = [\n    { name: \"Діагностика\", price: 300 },\n    { name: \"Чистка\", price: 450 },\n    { name: \"Заміна SSD\", price: 1200 }\n  ];\n\n  function sumPrices(list) {\n    let total = 0;\n    for (const item of list) {\n      total += item.price;\n    }\n    return total;\n  }\n\n  const total = sumPrices(services);\n  const discount = total >= 1500 ? 10 : 0;\n\n  console.log(\"Послуг:\", services.length);\n  console.log(\"Сума:\", total, \"грн\");\n  console.log(\"Знижка:\", discount, \"%\");\n  console.log(\"До сплати:\", total - total * discount / 100, \"грн\");\n<\/script>";
+  var sbCode = document.getElementById('sandboxCode');
+  var sbView = document.getElementById('sandboxView');
+  var sbReset = document.getElementById('sandboxReset');
+  if (sbCode && sbView){
+    var timer = null;
+    var SB_PRELUDE = "<!DOCTYPE html><html lang=\"uk\"><head><meta charset=\"UTF-8\"><style>body{font-family:Arial,sans-serif;margin:0;padding:12px;color:#052E16}#log{font-family:Consolas,\"Courier New\",monospace;font-size:13px;background:#052E16;color:#BBF7D0;padding:10px 12px;border-radius:8px;white-space:pre-wrap;min-height:120px;margin:6px 0 0}#log .err{color:#FCA5A5}<\/style><\/head><body><b>Консоль<\/b><pre id=\"log\"><\/pre><script>(function(){var L=document.getElementById(\"log\");function w(t,c){var d=document.createElement(\"div\");if(c)d.className=c;d.textContent=t;L.appendChild(d);}function f(a){return typeof a===\"object\"&&a!==null?JSON.stringify(a):String(a);}console.log=function(){w([].map.call(arguments,f).join(\" \"));};console.error=function(){w([].map.call(arguments,f).join(\" \"),\"err\");};window.onerror=function(m,s,l){w(\"Помилка: \"+m+(l?\" (рядок \"+l+\")\":\"\"),\"err\");};})();<\/script>";
+    function render(){ sbView.srcdoc = SB_PRELUDE + sbCode.value; }
+    sbCode.value = START_CODE;
+    render();
+    sbCode.addEventListener('input', function(){
+      clearTimeout(timer);
+      timer = setTimeout(render, 250);
+    });
+    if (sbReset) sbReset.addEventListener('click', function(){ sbCode.value = START_CODE; render(); });
+  }
+
+  /* ---------- scrollspy ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic[id], section.lit[id]'));
+  var tocLinks = {};
+  Array.prototype.slice.call(document.querySelectorAll('.toc-inner a[data-toc]')).forEach(function(a){
+    tocLinks[a.getAttribute('data-toc')] = a;
+  });
+  if ('IntersectionObserver' in window && sections.length){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = tocLinks[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting){
+          Object.keys(tocLinks).forEach(function(k){ tocLinks[k].classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вебдизайн</title>
+<meta name="description" content="Лекція 2 з дисципліни «Вебтехнології і вебдизайн»: елементи й принципи вебдизайну, історія, помилки й тенденції, колір, типографіка, сітка, UX/UI, інструменти, Figma">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14532D;
+    --ink:#052E16;
+    --ink-soft:#1E3D2A;
+    --ink-muted:#557063;
+    --paper:#FFFFFF;
+    --surface:#FFFFFF;
+    --surface-2:#F0FDF4;
+    --line:#D3EADB;
+    --accent:#15803D;
+    --accent-ink:#166534;
+    --accent-tint:#DCFCE7;
+    --task:#0D9488;
+    --task-ink:#0F766E;
+    --task-tint:#CCFBF1;
+    --test:#EAB308;
+    --test-ink:#A16207;
+    --test-tint:#FEF9C3;
+    --bad:#C0262D;
+    --hero-a:#052E16;
+    --hero-b:#15803D;
+    --shadow:0 1px 2px rgba(5,46,22,.05), 0 14px 32px -18px rgba(5,46,22,.35);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#ECFDF5;
+      --ink-soft:#C7E9D4;
+      --ink-muted:#8FB8A0;
+      --paper:#03170B;
+      --surface:#0A2615;
+      --surface-2:#0E301B;
+      --line:#1B4A2D;
+      --accent:#4ADE80;
+      --accent-ink:#86EFAC;
+      --accent-tint:#123A22;
+      --task:#2DD4BF;
+      --task-ink:#5EEAD4;
+      --task-tint:#0B3B36;
+      --test:#FACC15;
+      --test-ink:#FDE047;
+      --test-tint:#3A3208;
+      --bad:#FF6B6B;
+      --hero-a:#021A0C;
+      --hero-b:#166534;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#ECFDF5;
+    --ink-soft:#C7E9D4;
+    --ink-muted:#8FB8A0;
+    --paper:#03170B;
+    --surface:#0A2615;
+    --surface-2:#0E301B;
+    --line:#1B4A2D;
+    --accent:#4ADE80;
+    --accent-ink:#86EFAC;
+    --accent-tint:#123A22;
+    --task:#2DD4BF;
+    --task-ink:#5EEAD4;
+    --task-tint:#0B3B36;
+    --test:#FACC15;
+    --test-ink:#FDE047;
+    --test-tint:#3A3208;
+    --bad:#FF6B6B;
+    --hero-a:#021A0C;
+    --hero-b:#166534;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.7);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope',system-ui,'Segoe UI',sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Unbounded',system-ui,sans-serif;margin:0;text-wrap:balance;}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;}
+  a{color:var(--accent);}
+  ::selection{background:var(--test);color:#fff;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    color:#fff;
+    background:
+      radial-gradient(circle at 88% 18%, rgba(234,179,8,.55) 0, rgba(234,179,8,0) 26%),
+      linear-gradient(135deg, var(--hero-a) 0%, var(--hero-b) 100%);
+    padding:72px 24px 120px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:-5%; right:-5%; bottom:-1px;
+    height:90px;
+    background:var(--paper);
+    clip-path:polygon(0 70%, 30% 35%, 62% 72%, 100% 20%, 100% 100%, 0 100%);
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    left:-5%; right:-5%; bottom:-1px;
+    height:110px;
+    background:var(--test);
+    clip-path:polygon(0 62%, 30% 27%, 62% 64%, 100% 12%, 100% 22%, 62% 74%, 30% 37%, 0 72%);
+    z-index:1;
+  }
+  .hero-net{
+    position:absolute;
+    right:-40px; top:10px;
+    width:min(560px,70vw);
+    height:auto;
+    opacity:.55;
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2;max-width:1000px;margin:0 auto;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;font-weight:700;
+    letter-spacing:.1em;text-transform:uppercase;
+    background:var(--test);
+    color:#fff;
+    padding:6px 14px;
+    border-radius:99px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;}
+  .hero h1{
+    font-size:clamp(32px,5.2vw,58px);
+    line-height:1.08;
+    font-weight:800;
+    max-width:14em;
+  }
+  .hero h1 .hl{
+    color:#FDE047;
+  }
+  .hero .theme{
+    margin:18px 0 0;
+    font-size:clamp(16px,2vw,19px);
+    color:rgba(255,255,255,.86);
+    max-width:36em;
+    font-weight:500;
+  }
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .meta-chip{
+    display:flex;align-items:center;gap:7px;
+    font-size:13.5px;
+    color:#fff;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.28);
+    border-radius:12px;
+    padding:7px 13px;
+    backdrop-filter:blur(4px);
+  }
+  .meta-chip b{color:#FDE047;font-family:'Unbounded',sans-serif;font-size:15px;}
+
+  /* ---------- sticky toc ---------- */
+  .toc-bar{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .toc-inner{
+    max-width:1000px;margin:0 auto;padding:0 24px;
+    display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;
+  }
+  .toc-inner::-webkit-scrollbar{display:none;}
+  .toc-inner a{
+    flex:none;
+    font-size:13px;font-weight:700;
+    color:var(--ink-muted);
+    text-decoration:none;
+    padding:14px 12px 12px;
+    border-bottom:3px solid transparent;
+    white-space:nowrap;
+  }
+  .toc-inner a:hover{color:var(--accent);}
+  .toc-inner a.active{color:var(--accent);border-bottom-color:var(--test);}
+  .toc-progress{
+    flex:none;margin-left:auto;
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--ink-muted);
+    padding:14px 0 12px 14px;white-space:nowrap;
+  }
+  .toc-progress b{color:var(--test);}
+  .progress-track{height:4px;background:var(--surface-2);}
+  .progress-track .fill{
+    height:100%;width:0%;
+    background:linear-gradient(90deg, var(--accent), var(--test));
+    border-radius:0 4px 4px 0;
+    transition:width .35s ease;
+  }
+
+  /* ---------- content ---------- */
+  main{max-width:1000px;margin:0 auto;padding:0 24px 40px;}
+
+  .goal{
+    position:relative;
+    margin:40px 0 0;
+    padding:26px 28px 24px 96px;
+    background:var(--accent-tint);
+    border-radius:var(--radius);
+  }
+  .goal::before{
+    content:"🎯";
+    position:absolute;left:24px;top:24px;
+    width:52px;height:52px;border-radius:16px;
+    background:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;
+    box-shadow:0 8px 18px -8px var(--accent);
+  }
+  .goal h2{font-size:15px;color:var(--accent-ink);margin-bottom:8px;letter-spacing:.02em;}
+  .goal p{margin:0;color:var(--ink-soft);font-size:16px;}
+
+  section.topic{margin-top:80px;scroll-margin-top:70px;}
+  .topic-head{
+    display:flex;align-items:center;gap:18px;
+    margin-bottom:26px;
+  }
+  .topic-num{
+    flex:none;
+    font-family:'Unbounded',sans-serif;
+    font-weight:800;
+    font-size:54px;
+    line-height:1;
+    color:transparent;
+    -webkit-text-stroke:2px #CA8A04;
+    letter-spacing:-.02em;
+  }
+  .topic h2{
+    font-size:clamp(22px,2.8vw,30px);
+    font-weight:700;
+    color:var(--ink);
+    position:relative;
+    padding-bottom:10px;
+  }
+  .topic h2::after{
+    content:"";position:absolute;left:0;bottom:0;
+    width:64px;height:5px;border-radius:5px;
+    background:linear-gradient(90deg, var(--test), var(--accent));
+  }
+  .topic p{color:var(--ink-soft);font-size:16.5px;margin:0 0 16px;}
+  .topic p b,.topic li b{color:var(--ink);font-weight:800;}
+  .topic ul{margin:0 0 20px;padding-left:0;list-style:none;color:var(--ink-soft);font-size:16px;}
+  .topic ul li{position:relative;padding-left:26px;margin-bottom:10px;}
+  .topic ul li::before{
+    content:"";position:absolute;left:4px;top:.62em;
+    width:9px;height:9px;border-radius:3px;
+    background:var(--test);
+    transform:rotate(45deg);
+  }
+
+  .callout{
+    position:relative;
+    background:var(--surface-2);
+    border-radius:14px;
+    padding:16px 20px 16px 22px;
+    margin:0 0 20px;
+    font-size:15px;
+    color:var(--ink-soft);
+    border-left:5px solid var(--test);
+  }
+  .callout b{color:var(--accent-ink);}
+
+  .sub-h{font-size:19px;font-weight:700;color:var(--ink);margin:34px 0 14px;display:flex;align-items:center;gap:10px;}
+  .sub-h::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:5px 0 0 var(--test);margin-right:6px;}
+
+  /* ---------- diagrams ---------- */
+  figure.diagram{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 20px 16px;
+    margin:28px 0 30px;
+    box-shadow:var(--shadow);
+    position:relative;
+  }
+  figure.diagram::before{
+    content:"";position:absolute;left:24px;top:-1px;width:80px;height:4px;border-radius:0 0 4px 4px;
+    background:var(--test);
+  }
+  figure.diagram svg{display:block;width:100%;height:auto;}
+  figure.diagram figcaption{margin-top:14px;font-size:13.5px;color:var(--ink-muted);text-align:center;}
+  .svg-ink{fill:var(--ink);}
+  .svg-muted{fill:var(--ink-muted);}
+
+  /* ---------- tables ---------- */
+  .table-wrap{overflow-x:auto;}
+  .table-cap{font-size:14.5px;color:var(--ink-muted);margin:0 0 8px;}
+  .table-cap b{color:var(--test-ink);}
+  .data-table{
+    width:100%;border-collapse:separate;border-spacing:0;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;
+    font-size:14.5px;margin:6px 0 24px;
+  }
+  .data-table th{
+    text-align:left;
+    font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    color:#fff;background:var(--accent);
+    padding:11px 14px;
+  }
+  .data-table td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-soft);vertical-align:top;}
+  .data-table tr:nth-child(even) td{background:var(--surface-2);}
+  .data-table tr:last-child td{border-bottom:none;}
+  .data-table td.yr{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--test-ink);white-space:nowrap;}
+  details.more{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 26px;overflow:hidden;}
+  details.more summary{
+    cursor:pointer;list-style:none;
+    padding:13px 18px;font-weight:800;font-size:15px;color:var(--accent-ink);
+    display:flex;align-items:center;gap:10px;
+  }
+  details.more summary::-webkit-details-marker{display:none;}
+  details.more summary::before{
+    content:"+";flex:none;
+    width:24px;height:24px;border-radius:8px;background:var(--test);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;
+  }
+  details.more[open] summary::before{content:"−";}
+  details.more .data-table{margin:0;border:none;border-radius:0;}
+  .risk{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);white-space:nowrap;}
+  .risk::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--dot);flex:none;}
+  .risk.r1{--dot:var(--bad);}
+  .risk.r2{--dot:var(--test);}
+  .risk.r3{--dot:var(--accent);}
+  .risk.r4{--dot:var(--task);}
+
+  /* ---------- boxes ---------- */
+  .box{
+    position:relative;
+    border-radius:var(--radius);
+    padding:26px 26px 22px;
+    margin:28px 0 32px;
+    box-shadow:var(--shadow);
+    background:var(--surface);
+    border:2px solid var(--line);
+  }
+  .box.test{border-color:var(--test);background:linear-gradient(180deg, var(--test-tint), var(--surface) 70%);}
+  .box.task{border-color:var(--accent);background:linear-gradient(180deg, var(--accent-tint), var(--surface) 80%);}
+  .box-title{
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:16px;
+    margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .box.test .box-title{color:var(--test-ink);}
+  .box.task .box-title{color:var(--accent-ink);}
+  .box-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    padding:4px 10px;border-radius:8px;color:#fff;
+  }
+  .box.test .box-tag{background:var(--test);}
+  .box.task .box-tag{background:var(--accent);}
+  .box-check{display:none;font-size:13px;}
+  .box.done .box-check{display:inline;}
+  .box-progress{
+    margin-left:auto;
+    font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;
+    padding:3px 10px;border-radius:99px;
+    background:var(--surface);color:var(--ink-muted);border:1px solid var(--line);
+    white-space:nowrap;
+  }
+  .box-progress:empty{display:none;}
+  .box.done .box-progress{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .box.test.done .box-progress{background:var(--test);border-color:var(--test);}
+  .box-close{
+    margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);
+    font-size:14.5px;color:var(--ink-soft);
+  }
+
+  .box ol{margin:0;padding:0;list-style:none;}
+  .box ol li{margin-bottom:12px;font-size:15.5px;color:var(--ink-soft);}
+  .box ol li:last-child{margin-bottom:0;}
+  .box ol li b{color:var(--ink);}
+  .step{display:flex;gap:12px;align-items:flex-start;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .step .num{
+    flex:none;width:28px;height:28px;border-radius:9px;
+    background:var(--surface);border:2px solid var(--accent);color:var(--accent);
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;
+    transition:background .15s,color .15s;
+  }
+  .chk{position:absolute;opacity:0;width:1px;height:1px;}
+  .step:has(.chk:checked) .num,.step.checked .num{background:var(--accent);color:#fff;}
+  .step:has(.chk:checked) .step-text,.step.checked .step-text{color:var(--ink-muted);text-decoration:line-through;text-decoration-color:var(--test);}
+  .chk:focus-visible ~ .num{outline:2px solid var(--test);outline-offset:2px;}
+  .step-text{flex:1;padding-top:2px;}
+
+  .test-q{font-weight:700;color:var(--ink);margin-bottom:14px;font-size:16px;}
+  .quiz{display:grid;gap:8px;}
+  .test-opt{
+    display:flex;width:100%;gap:12px;align-items:center;
+    font-size:15px;color:var(--ink-soft);
+    padding:11px 14px;margin:0;
+    border:2px solid var(--line);border-radius:12px;
+    background:var(--surface);
+    font-family:inherit;text-align:left;cursor:pointer;
+    transition:border-color .15s, transform .15s, background .15s;
+  }
+  .test-opt::before{
+    content:"";flex:none;width:18px;height:18px;border-radius:50%;
+    border:2px solid var(--test);background:var(--surface);
+  }
+  .test-opt:hover:not(:disabled){border-color:var(--test);transform:translateX(3px);}
+  .test-opt:disabled{cursor:default;}
+  .test-opt.is-correct{border-color:var(--accent);background:var(--accent-tint);color:var(--accent-ink);font-weight:800;}
+  .test-opt.is-correct::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 3px var(--surface);}
+  .test-opt.is-wrong{border-color:var(--bad);background:color-mix(in srgb, var(--bad) 10%, var(--surface));}
+  .test-opt.is-wrong::before{background:var(--bad);border-color:var(--bad);box-shadow:inset 0 0 0 3px var(--surface);}
+  .test-feedback{margin-top:6px;font-size:14px;font-weight:800;display:none;}
+  .test-feedback.show{display:block;}
+  .test-feedback.correct{color:var(--accent-ink);}
+  .test-feedback.wrong{color:var(--bad);}
+  .box.done{box-shadow:var(--shadow), 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);}
+  .box.test.done{box-shadow:var(--shadow), 0 0 0 4px color-mix(in srgb, var(--test) 25%, transparent);}
+
+  /* ---------- prompt anatomy ---------- */
+  .prompt-demo{
+    background:var(--navy);
+    color:#fff;
+    border-radius:var(--radius);
+    padding:24px 26px 20px;
+    margin:28px 0 32px;
+    box-shadow:var(--shadow);
+  }
+  :root[data-theme="dark"] .prompt-demo{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .prompt-demo{background:var(--surface-2);} }
+  .prompt-demo .box-title{color:#fff;}
+  .prompt-demo .box-tag{background:var(--test);}
+  .prompt-text{font-size:16px;line-height:2.05;color:rgba(255,255,255,.9);font-family:'JetBrains Mono',monospace;font-size:14.5px;}
+  .seg{border-radius:6px;padding:2px 4px;cursor:pointer;box-shadow:inset 0 -2px 0 var(--c);transition:background .15s;}
+  .seg:hover,.seg.on{background:var(--c);color:#fff;}
+  .seg-role{--c:#22C55E;}
+  .seg-task{--c:#2DD4BF;}
+  .seg-ctx{--c:#EAB308;}
+  .seg-fmt{--c:#FDE047;}
+  .seg-fmt.on,.seg-fmt:hover{color:var(--navy);}
+  .seg-lim{--c:#FF5A5F;}
+  .legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.25);}
+  .legend button{
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;
+    border:2px solid var(--c);color:#fff;background:transparent;
+    border-radius:99px;padding:5px 13px;cursor:pointer;
+  }
+  .legend button.on{background:var(--c);}
+  .legend button.seg-fmt.on{color:var(--navy);}
+  .legend-hint{font-size:13px;color:rgba(255,255,255,.65);margin:10px 0 0;}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:8px 0 30px;}
+  .card{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px 20px 18px;
+    box-shadow:var(--shadow);
+    transition:transform .2s, border-color .2s;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--test);}
+  .card:nth-child(odd) .ic{background:var(--accent);}
+  .card:nth-child(even) .ic{background:var(--test);}
+  .card .ic{
+    width:44px;height:44px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:21px;margin-bottom:12px;
+  }
+  .card h3{font-family:'Manrope',sans-serif;font-size:16.5px;font-weight:800;margin-bottom:8px;color:var(--ink);}
+  .card p{font-size:14.5px;margin:0;color:var(--ink-soft);}
+
+  /* ---------- case ---------- */
+  .case{
+    background:var(--surface);
+    border:2px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 26px 20px;margin:28px 0 32px;box-shadow:var(--shadow);
+  }
+  .case .box-title{color:var(--ink);}
+  .case .box-tag{background:var(--navy);}
+  :root[data-theme="dark"] .case .box-tag{background:var(--accent);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .case .box-tag{background:var(--accent);} }
+  .case-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .case-side{border-radius:14px;padding:16px 18px;font-size:15px;color:var(--ink-soft);}
+  .case-side h4{margin:0 0 8px;font-size:14px;font-family:'Unbounded',sans-serif;}
+  .case-side.plus{background:var(--accent-tint);border-top:4px solid var(--accent);}
+  .case-side.plus h4{color:var(--accent-ink);}
+  .case-side.minus{background:var(--test-tint);border-top:4px solid var(--test);}
+  .case-side.minus h4{color:var(--test-ink);}
+  .case-side p{margin:0;}
+  .case .box-close i{color:var(--test-ink);font-weight:800;font-style:normal;}
+
+  /* ---------- rules ---------- */
+  .topic ul.rules{counter-reset:r;display:grid;gap:10px;margin-bottom:26px;}
+  .topic ul.rules li{
+    counter-increment:r;
+    margin:0;padding:14px 16px 14px 62px;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);
+  }
+  .topic ul.rules li::before{
+    content:counter(r);
+    transform:none;
+    left:14px;top:50%;margin-top:-17px;
+    width:34px;height:34px;border-radius:11px;
+    background:var(--accent);
+    color:#fff;font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  .topic ul.rules li:nth-child(even)::before{background:var(--test);}
+
+  /* ---------- glossary & questions ---------- */
+  .glossary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 28px;}
+  .term{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:14px 16px;}
+  .term:nth-child(4n+2),.term:nth-child(4n+3){border-left-color:var(--test);}
+  .term dt{font-weight:800;color:var(--ink);font-size:15.5px;margin-bottom:4px;}
+  .term dd{margin:0;font-size:14.5px;color:var(--ink-soft);}
+  .questions{counter-reset:q;list-style:none;padding:0;margin:0 0 10px;}
+  .questions li{
+    counter-increment:q;
+    display:flex;gap:14px;align-items:flex-start;
+    padding:12px 0;border-bottom:1px solid var(--line);
+    color:var(--ink-soft);font-size:16px;
+  }
+  .questions li:last-child{border-bottom:none;}
+  .questions li::before{
+    content:counter(q, decimal-leading-zero);
+    flex:none;font-family:'Unbounded',sans-serif;font-weight:800;font-size:15px;
+    color:var(--test);min-width:30px;
+  }
+
+  /* ---------- literature (end) ---------- */
+  .lit{
+    margin:80px 0 0;
+    background:var(--navy);
+    color:#fff;
+    border-radius:24px;
+    padding:34px 34px 30px;
+    position:relative;overflow:hidden;
+    scroll-margin-top:70px;
+  }
+  :root[data-theme="dark"] .lit{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .lit{background:var(--surface-2);} }
+  .lit::after{
+    content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;
+    background:radial-gradient(circle, rgba(234,179,8,.55), rgba(234,179,8,0) 70%);
+  }
+  .lit h2{font-size:22px;margin-bottom:20px;position:relative;z-index:1;}
+  .lit h2 span{color:#FDE047;}
+  .lit ol{counter-reset:l;list-style:none;margin:0;padding:0;position:relative;z-index:1;}
+  .lit li{
+    counter-increment:l;
+    position:relative;
+    padding:0 0 12px 46px;margin-bottom:12px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+    font-size:14.5px;color:rgba(255,255,255,.85);
+  }
+  .lit li:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .lit li::before{
+    content:counter(l);
+    position:absolute;left:0;top:0;
+    width:30px;height:30px;border-radius:9px;
+    background:var(--test);color:#fff;
+    font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12.5px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .lit a{color:#BBF7D0;word-break:break-all;}
+  .lit i{color:#fff;}
+
+  footer{
+    max-width:1000px;margin:0 auto;padding:30px 24px 56px;
+    color:var(--ink-muted);font-size:13.5px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  }
+  .reset-btn{
+    font-family:'JetBrains Mono',monospace;font-size:12px;
+    color:var(--accent);background:var(--surface);
+    border:2px solid var(--accent);border-radius:10px;
+    padding:7px 14px;cursor:pointer;font-weight:700;
+  }
+  .reset-btn:hover{background:var(--accent);color:#fff;}
+
+  @media (max-width:860px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
+  @media (max-width:640px){
+    .hero{padding:52px 16px 100px;}
+    .toc-inner,main,footer{padding-left:16px;padding-right:16px;}
+    .goal{padding:84px 20px 20px;}
+    .goal::before{top:18px;left:20px;}
+    .topic-num{font-size:40px;}
+    .box,.prompt-demo,.case{padding:20px 16px 16px;}
+    .cards,.glossary,.case-cols{grid-template-columns:1fr;}
+    .lit{padding:26px 20px 22px;}
+  }
+
+  /* ---------- lecture 9 additions ---------- */
+  .example{
+    background:var(--navy);color:#fff;border-radius:var(--radius);
+    padding:24px 26px 20px;margin:28px 0 32px;box-shadow:var(--shadow);
+  }
+  :root[data-theme="dark"] .example{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .example{background:var(--surface-2);} }
+  .example .box-title{color:#fff;}
+  .example .box-tag{background:var(--test);}
+  .levels{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 18px;}
+  .levels span{
+    position:relative;flex:1 1 120px;text-align:center;
+    font-family:'Unbounded',sans-serif;font-weight:700;font-size:13px;
+    padding:10px 14px;border-radius:10px;
+    background:rgba(255,255,255,.12);color:#fff;
+  }
+  .levels span:nth-child(2){background:rgba(255,255,255,.2);}
+  .levels span:nth-child(3){background:rgba(234,179,8,.55);}
+  .levels span:nth-child(4){background:var(--test);}
+  .topic ul.ex-list{color:rgba(255,255,255,.9);font-size:15.5px;margin:0;}
+  .topic ul.ex-list li b{color:#FDE047;}
+  .steps6{list-style:none;padding:0;margin:8px 0 26px;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+  .steps6 li{
+    counter-increment:s;position:relative;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:52px 18px 16px;box-shadow:var(--shadow);
+  }
+  .steps6 li::before{
+    content:counter(s);position:absolute;left:18px;top:14px;
+    width:30px;height:30px;border-radius:10px;
+    background:var(--accent);color:#fff;
+    font-family:'Unbounded',sans-serif;font-weight:800;font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps6 li:nth-child(even)::before{background:var(--test);}
+  .steps6 li b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;}
+  .steps6 li span{display:block;color:var(--ink-soft);font-size:14.5px;}
+  .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 26px;}
+  .stat{background:var(--accent-tint);border-radius:var(--radius);padding:18px 20px;}
+  .stat:nth-child(2){background:var(--test-tint);}
+  .stat b{display:block;font-family:'Unbounded',sans-serif;font-size:36px;line-height:1.1;color:var(--accent);}
+  .stat:nth-child(2) b{color:var(--test-ink);}
+  .stat span{display:block;margin-top:6px;font-size:14.5px;color:var(--ink-soft);}
+  .card .ic{color:#fff;}
+  .quiz-link{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 18px;border-radius:12px;
+    background:var(--test);color:#fff;font-weight:800;text-decoration:none;font-size:15px;box-shadow:0 8px 18px -10px var(--test);}
+  .quiz-link:hover{background:var(--accent);}
+  @media (max-width:860px){ .steps6{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:640px){ .hero-net{display:none;} .steps6,.stats{grid-template-columns:1fr;} .example{padding:20px 16px 16px;} }
+
+  .levels span:nth-child(5){background:#C2500C;}
+  .cards.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  @media (max-width:640px){ .cards.two{grid-template-columns:1fr;} }
+
+  /* ---------- lecture 4 additions: code, anatomy, sandbox ---------- */
+  .code{
+    position:relative;
+    background:var(--navy);color:#EEF2FF;
+    border-radius:var(--radius);
+    padding:46px 22px 20px;margin:22px 0 30px;
+    font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;line-height:1.75;
+    overflow-x:auto;box-shadow:var(--shadow);white-space:pre;
+  }
+  :root[data-theme="dark"] .code{background:var(--surface-2);}
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .code{background:var(--surface-2);} }
+  .code::before{
+    content:attr(data-file);
+    position:absolute;left:18px;top:12px;
+    font-size:11.5px;font-weight:700;letter-spacing:.06em;
+    background:var(--test);color:#fff;padding:3px 10px;border-radius:8px;
+  }
+  .code::after{
+    content:"";position:absolute;right:18px;top:18px;width:9px;height:9px;border-radius:50%;
+    background:#FF5A5F;box-shadow:-16px 0 0 #FDE047,-32px 0 0 #4ADE80;
+  }
+  .code .t{color:#86EFAC;}
+  .code .a{color:#FDE047;}
+  .code .v{color:#FDBA74;}
+  .code .c{color:#9CC7AE;font-style:italic;}
+  code.inl{
+    font-family:'JetBrains Mono',monospace;font-size:.9em;
+    background:var(--accent-tint);color:var(--accent-ink);
+    padding:1px 6px;border-radius:6px;white-space:nowrap;
+  }
+  .data-table code.inl{font-size:.88em;}
+  .topic .prompt-demo .anatomy-hint{min-height:2.6em;color:rgba(255,255,255,.88);font-size:14.5px;margin:12px 0 0;}
+  .topic .prompt-demo .anatomy-hint b{color:#FDE047;}
+
+  .sandbox{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:2px solid var(--accent);border-radius:var(--radius);overflow:hidden;
+    margin:12px 0 10px;background:var(--surface);box-shadow:var(--shadow);
+  }
+  .sandbox-pane{display:flex;flex-direction:column;min-height:320px;}
+  .sandbox-label{
+    font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.06em;
+    padding:8px 14px;color:#fff;background:var(--accent);
+    display:flex;justify-content:space-between;align-items:center;gap:8px;
+  }
+  .sandbox-pane:last-child .sandbox-label{background:var(--test);}
+  .sandbox textarea{
+    flex:1;resize:vertical;border:0;outline:0;
+    background:var(--navy);color:#EEF2FF;
+    font-family:'JetBrains Mono',monospace;font-size:13.5px;line-height:1.6;
+    padding:14px 16px;min-height:290px;tab-size:2;
+  }
+  .sandbox iframe{flex:1;border:0;background:#fff;width:100%;min-height:290px;}
+  .sandbox-btn{
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;
+    background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5);
+    border-radius:8px;padding:2px 10px;cursor:pointer;
+  }
+  .sandbox-btn:hover{background:#fff;color:var(--accent);}
+  .sandbox-note{font-size:14px;color:var(--ink-muted);margin:0 0 26px;}
+  @media (max-width:760px){ .sandbox{grid-template-columns:1fr;} }
+
+  /* ---------- emerald & lemon: dark text on lemon ---------- */
+  .eyebrow,.box.test .box-tag,.prompt-demo .box-tag,.example .box-tag,.code::before,.quiz-link,
+  .sandbox-pane:last-child .sandbox-label,details.more summary::before,.lit li::before,
+  .topic ul.rules li:nth-child(even)::before,.steps6 li:nth-child(even)::before,
+  .box.test.done .box-progress{color:#052E16;}
+  .eyebrow::before{background:#052E16;}
+  .seg-ctx.on,.seg-ctx:hover,.legend button.seg-ctx.on{color:#052E16;}
+  ::selection{color:#052E16;}
+  .sandbox-pane:last-child .sandbox-label .sandbox-btn{color:#052E16;border-color:#052E16;}
+</style>
+
+</head>
+<body>
+<header class="hero">
+  <svg class="hero-net" viewBox="0 0 570 420" aria-hidden="true">
+    <g stroke="#fff" stroke-opacity=".35" stroke-width="2">
+      <path d="M190 40 V300 M240 40 V300 M290 40 V300 M340 40 V300 M390 40 V300 M440 40 V300 M490 40 V300 M540 40 V300"/>
+    </g>
+    <circle cx="300" cy="130" r="80" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3"/>
+    <g>
+      <circle cx="300" cy="72" r="22" fill="#FDE047"/><circle cx="350" cy="102" r="22" fill="#EAB308"/><circle cx="350" cy="160" r="22" fill="#fff" fill-opacity=".85"/>
+      <circle cx="300" cy="188" r="22" fill="#4ADE80"/><circle cx="250" cy="160" r="22" fill="#0D9488"/><circle cx="250" cy="102" r="22" fill="#14532D" stroke="#fff" stroke-width="2"/>
+    </g>
+    <text x="455" y="150" text-anchor="middle" font-family="Georgia, serif" font-size="80" font-weight="700" fill="#fff">Aa</text>
+    <rect x="400" y="190" width="140" height="8" rx="4" fill="#FDE047"/>
+    <rect x="400" y="208" width="110" height="8" rx="4" fill="#fff" fill-opacity=".6"/>
+    <g font-family="JetBrains Mono, monospace" font-weight="800" font-size="14" text-anchor="middle">
+      <rect x="190" y="300" width="96" height="30" rx="8" fill="#EAB308"/><text x="238" y="320" fill="#052E16">#15803D</text>
+      <rect x="300" y="300" width="96" height="30" rx="8" fill="#fff" fill-opacity=".2" stroke="#fff"/><text x="348" y="320" fill="#fff">UX</text>
+      <rect x="410" y="300" width="96" height="30" rx="8" fill="#fff" fill-opacity=".2" stroke="#fff"/><text x="458" y="320" fill="#fff">UI</text>
+    </g>
+  </svg>
+  <div class="hero-inner">
+    <a href="index.html" style="display:inline-block;margin:0 10px 10px 0;color:#fff;font-weight:700;font-size:13px;text-decoration:none;border:2px solid rgba(255,255,255,.65);padding:6px 12px;border-radius:999px">← Зміст посібника</a><span class="eyebrow">Лекція 2 · Тема 2</span>
+    <h1>Вебдизайн: <span class="hl">від принципу до макета</span></h1>
+    <p class="theme">З яких елементів складається дизайн сторінки, за якими правилами їх поєднують, чого навчила історія вебу, як працюють колір, шрифт і сітка, чим UX відрізняється від UI і як зробити перший макет у Figma.</p>
+  </div>
+</header>
+
+<nav class="toc-bar">
+  <div class="toc-inner">
+    <a href="#elements" data-toc="elements">1. Елементи</a>
+    <a href="#principles" data-toc="principles">2. Принципи</a>
+    <a href="#history" data-toc="history">3. Історія</a>
+    <a href="#mistakes" data-toc="mistakes">4. Помилки й тенденції</a>
+    <a href="#theory" data-toc="theory">5. Колір, шрифт, сітка</a>
+    <a href="#uxui" data-toc="uxui">6. UX/UI і Figma</a>
+    <a href="#summary" data-toc="summary">Підсумок</a>
+    <a href="#literature" data-toc="literature">Література</a>
+    <span class="toc-progress" id="tocProgress">прогрес: <b>0%</b></span>
+  </div>
+  <div class="progress-track"><div class="fill" id="progressFill"></div></div>
+</nav>
+
+<main>
+
+  <div class="goal">
+    <h2>Мета лекції</h2>
+    <p>Сформувати уявлення про елементи й принципи вебдизайну, етапи його історичного розвитку та сучасні тенденції; навчити розпізнавати типові помилки дизайнерів-початківців через призму принципів дизайну; ознайомити з основами теорії кольору, типографіки й модульних сіток, поняттями UX/UI-дизайну, інструментами створення інтерфейсів і базовими можливостями графічного редактора Figma.</p>
+  </div>
+
+  <!-- ============ 1 ============ -->
+  <section class="topic" id="elements">
+    <div class="topic-head"><span class="topic-num">01</span><h2>Елементи вебдизайну</h2></div>
+
+    <p>Вебдизайн оперує обмеженим набором базових елементів, комбінація яких формує вигляд і функціональність сторінки. Опанування цих елементів — перший крок до свідомого проєктування інтерфейсу, а не випадкового добору «красивих» деталей.</p>
+
+    <p class="table-cap"><b>Таблиця 1.</b> Сім базових елементів вебдизайну</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Елемент</th><th>Що це</th><th>На що впливає</th></tr></thead>
+        <tbody>
+          <tr><td><b>Колір</b> (colour)</td><td>Палітра, побудована за законами колірного кола</td><td>Настрій, впізнаваність бренду, контраст</td></tr>
+          <tr><td><b>Типографіка</b> (typography)</td><td>Вибір, поєднання й ієрархія шрифтів</td><td>Читабельність, характер сторінки</td></tr>
+          <tr><td><b>Зображення</b> (imagery)</td><td>Фотографії, ілюстрації, іконки</td><td>Емоції, підсилення змісту</td></tr>
+          <tr><td><b>Макет і сітка</b> (layout, grid)</td><td>Розташування блоків за колонковою сіткою</td><td>Порядок, логіка перегляду</td></tr>
+          <tr><td><b>Простір</b> (white space)</td><td>Порожнє місце навколо елементів</td><td>Легкість сприйняття, акцент на головному</td></tr>
+          <tr><td><b>Навігація</b> (navigation)</td><td>Меню, посилання, «хлібні крихти»</td><td>Орієнтування на сайті</td></tr>
+          <tr><td><b>Інтерактивні елементи</b></td><td>Кнопки, форми, поля введення</td><td>Взаємодія, досягнення мети користувачем</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><b>Елементи не працюють поодинці.</b> Колір без типографіки не створить ієрархії, а бездоганна сітка без вільного простору виглядатиме перевантаженою. Тому дизайнер розглядає елементи в сукупності — за принципами, про які йдеться далі.</div>
+
+    <div class="stats">
+      <div class="stat"><b>50 мс</b><span>достатньо, щоб у користувача склалося перше враження від вигляду сторінки (Lindgaard et al., 2006)</span></div>
+      <div class="stat"><b>83,9%</b><span>головних сторінок мають текст із недостатнім контрастом (WebAIM, 2026)</span></div>
+      <div class="stat"><b>&gt; 50%</b><span>переглядів сторінок у світі — зі смартфонів (StatCounter, 2026)</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 2 ============ -->
+  <section class="topic" id="principles">
+    <div class="topic-head"><span class="topic-num">02</span><h2>Принципи вебдизайну</h2></div>
+
+    <p>Якщо елементи — «будівельний матеріал» сторінки, то принципи — правила, за якими цей матеріал складають у цілісну композицію. Найвідомішу компактну формулу запропонувала Робін Вільямс (Robin Williams) у книзі «The Non-Designer's Design Book» — чотири принципи, які за першими літерами англійських назв називають <b>CRAP</b>: Contrast, Repetition, Alignment, Proximity. Назва запам’ятовується легко, а от порушення цих принципів — ще легше.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 290" role="img" aria-label="Чотири принципи CRAP: контраст — одна жовта кнопка серед сірих; повторення — однакові картки; вирівнювання — блоки по одній лінії; близькість — групи споріднених елементів">
+        <g font-family="Manrope, sans-serif" font-weight="800" text-anchor="middle">
+          <g>
+            <rect x="20" y="20" width="200" height="200" rx="16" style="fill:var(--surface-2);stroke:var(--line)" stroke-width="2"/>
+            <rect x="50" y="60" width="140" height="26" rx="8" style="fill:var(--line)"/><rect x="50" y="100" width="140" height="26" rx="8" style="fill:var(--line)"/>
+            <rect x="50" y="140" width="140" height="40" rx="10" style="fill:var(--test)"/><text x="120" y="166" font-size="14" fill="#052E16">Подати заявку</text>
+          </g>
+          <g>
+            <rect x="240" y="20" width="200" height="200" rx="16" style="fill:var(--surface-2);stroke:var(--line)" stroke-width="2"/>
+            <g style="fill:var(--accent)"><rect x="262" y="50" width="70" height="70" rx="10"/><rect x="348" y="50" width="70" height="70" rx="10"/><rect x="262" y="132" width="70" height="70" rx="10"/><rect x="348" y="132" width="70" height="70" rx="10"/></g>
+            <g fill="#FDE047"><rect x="272" y="60" width="30" height="8" rx="4"/><rect x="358" y="60" width="30" height="8" rx="4"/><rect x="272" y="142" width="30" height="8" rx="4"/><rect x="358" y="142" width="30" height="8" rx="4"/></g>
+          </g>
+          <g>
+            <rect x="460" y="20" width="200" height="200" rx="16" style="fill:var(--surface-2);stroke:var(--line)" stroke-width="2"/>
+            <path d="M490 40 V205" style="stroke:var(--bad)" stroke-width="2" stroke-dasharray="6 5"/>
+            <g style="fill:var(--navy)"><rect x="490" y="55" width="140" height="20" rx="6"/><rect x="490" y="90" width="100" height="14" rx="6"/><rect x="490" y="115" width="120" height="14" rx="6"/><rect x="490" y="150" width="90" height="34" rx="8"/></g>
+          </g>
+          <g>
+            <rect x="680" y="20" width="200" height="200" rx="16" style="fill:var(--surface-2);stroke:var(--line)" stroke-width="2"/>
+            <g style="fill:var(--accent)"><rect x="705" y="45" width="150" height="16" rx="6"/><rect x="705" y="66" width="110" height="10" rx="5"/><rect x="705" y="81" width="130" height="10" rx="5"/></g>
+            <g style="fill:var(--test-ink, #A16207)"><rect x="705" y="135" width="150" height="16" rx="6"/><rect x="705" y="156" width="110" height="10" rx="5"/><rect x="705" y="171" width="130" height="10" rx="5"/></g>
+          </g>
+          <g font-size="17" style="fill:var(--ink)">
+            <text x="120" y="252">Contrast</text><text x="340" y="252">Repetition</text><text x="560" y="252">Alignment</text><text x="780" y="252">Proximity</text>
+          </g>
+          <g font-size="13" font-weight="600" style="fill:var(--ink-muted)">
+            <text x="120" y="275">контраст</text><text x="340" y="275">повторення</text><text x="560" y="275">вирівнювання</text><text x="780" y="275">близькість</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Чотири принципи Робін Вільямс: CRAP.</figcaption>
+    </figure>
+
+    <p class="table-cap"><b>Таблиця 2.</b> Принципи вебдизайну</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Принцип</th><th>Суть</th><th>Приклад на сайті</th></tr></thead>
+        <tbody>
+          <tr><td><b>Контраст</b> (contrast)</td><td>Виділення важливого кольором, розміром чи формою</td><td>Яскрава кнопка «Подати заявку» серед спокійного тексту</td></tr>
+          <tr><td><b>Повторення</b> (repetition)</td><td>Послідовні стилі на всіх сторінках</td><td>Однаковий колір кнопок і накреслення заголовків</td></tr>
+          <tr><td><b>Вирівнювання</b> (alignment)</td><td>Елементи пов’язані спільними лініями</td><td>Текст, фото й кнопки вирівняні по лівому краю колонки</td></tr>
+          <tr><td><b>Близькість</b> (proximity)</td><td>Споріднене — поруч, непов’язане — окремо</td><td>Підпис поля стоїть впритул до поля, а не до сусіднього</td></tr>
+          <tr><td><b>Баланс</b> (balance)</td><td>Рівномірний розподіл візуальної ваги</td><td>Великому фото праворуч відповідає блок тексту ліворуч</td></tr>
+          <tr><td><b>Ієрархія</b> (hierarchy)</td><td>Розмір, колір і місце показують важливість</td><td>H1 більший за H2, а той — за основний текст</td></tr>
+          <tr><td><b>Єдність</b> (unity)</td><td>Усі елементи створюють цілісний образ</td><td>Палітра, шрифти й іконки одного стилю</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box test" id="test-1">
+      <div class="box-title"><span class="box-tag">ТЕСТ 1</span> Принципи CRAP<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Який принцип описує використання однакового кольору кнопок на всіх сторінках сайту?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button">Contrast (контраст)</button>
+        <button class="test-opt" type="button">Repetition (повторення)</button>
+        <button class="test-opt" type="button">Alignment (вирівнювання)</button>
+        <button class="test-opt" type="button">Proximity (близькість)</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 ============ -->
+  <section class="topic" id="history">
+    <div class="topic-head"><span class="topic-num">03</span><h2>Історія вебдизайну</h2></div>
+
+    <p>Перший у світі сайт, опублікований Тімом Бернерсом-Лі 6 серпня 1991 року, був суто текстовим — жодних зображень, кольору чи макета. Відтоді вебдизайн пройшов кілька виразних етапів, і кожен залишив прийоми, які або стали стандартом, або перетворилися на антиприклад.</p>
+
+    <p class="table-cap"><b>Таблиця 3.</b> Етапи розвитку вебдизайну</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Період</th><th>Подія</th><th>Що змінилося</th></tr></thead>
+        <tbody>
+          <tr><td class="yr">1991</td><td><b>Текстовий веб</b></td><td>Сторінки без зображень і кольору</td></tr>
+          <tr><td class="yr">1995–1996</td><td><b>JavaScript і CSS</b></td><td>Інтерактивність; відокремлення вмісту від оформлення (але макети ще роками верстали таблицями)</td></tr>
+          <tr><td class="yr">2000-ті</td><td><b>Flash</b></td><td>Анімація й звук; повільне завантаження, проблеми з доступністю</td></tr>
+          <tr><td class="yr">2004–2006</td><td><b>Веб 2.0</b></td><td>Блоги, соцмережі, AJAX, системи керування контентом</td></tr>
+          <tr><td class="yr">2007</td><td><b>iPhone</b></td><td>Масовий перегляд сайтів на малих екранах</td></tr>
+          <tr><td class="yr">2010</td><td><b>Адаптивний дизайн</b></td><td>Е. Маркотт запроваджує термін responsive web design</td></tr>
+          <tr><td class="yr">2010-ті</td><td><b>Плаский дизайн і дизайн-системи</b></td><td>Material Design (2014), Human Interface Guidelines</td></tr>
+          <tr><td class="yr">2020-ті</td><td><b>ШІ, етика й доступність</b></td><td>Генерація макетів, персоналізація; доступність — обов’язкова вимога</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout"><b>Навіщо знати історію?</b> Вона пояснює, чому верстку таблицями й Flash-анімацію сьогодні вважають застарілими й навіть шкідливими для доступності, а адаптивність, семантична розмітка й увага до продуктивності стали професійним стандартом. Хто не знає історії вебу, ризикує знову зверстати сайт таблицею.</div>
+
+    <div class="box test" id="test-2">
+      <div class="box-title"><span class="box-tag">ТЕСТ 2</span> Історія вебдизайну<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Хто запровадив термін «адаптивний дизайн» (responsive web design) у 2010 році?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button">Тім Бернерс-Лі</button>
+        <button class="test-opt" type="button">Ітан Маркотт</button>
+        <button class="test-opt" type="button">Робін Вільямс</button>
+        <button class="test-opt" type="button">Якоб Нільсен</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 ============ -->
+  <section class="topic" id="mistakes">
+    <div class="topic-head"><span class="topic-num">04</span><h2>Помилки початківців і сучасні тенденції</h2></div>
+
+    <p>Більшість типових помилок початківців пов’язані не з відсутністю смаку, а з незнанням чи ігноруванням принципів. Уміння «діагностувати» помилку через призму конкретного принципу — ознака зрілого, а не інтуїтивного підходу до дизайну.</p>
+
+    <p class="table-cap"><b>Таблиця 4.</b> Типові помилки дизайнерів-початківців</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Помилка</th><th>Що порушує</th><th>Як виправити</th></tr></thead>
+        <tbody>
+          <tr><td><b>Забагато шрифтів</b></td><td>Повторення, єдність</td><td>1–2 гарнітури з кількома накресленнями</td></tr>
+          <tr><td><b>Низький контраст тексту</b></td><td>Контраст, доступність</td><td>Співвідношення від 4,5 : 1 (перевірка в WebAIM Contrast Checker)</td></tr>
+          <tr><td><b>Перевантажений макет</b></td><td>Простір, ієрархія</td><td>Залишити «повітря», прибрати другорядне</td></tr>
+          <tr><td><b>Непослідовні відступи</b></td><td>Вирівнювання</td><td>Сітка й відступи, кратні 8 px</td></tr>
+          <tr><td><b>Ігнорування смартфонів</b></td><td>Адаптивність</td><td>Перевіряти макет на вузькому екрані</td></tr>
+          <tr><td><b>Надмірні ефекти</b></td><td>Єдність, ієрархія</td><td>Анімація лише там, де вона пояснює</td></tr>
+          <tr><td><b>Стокові фото «не в тему»</b></td><td>Єдність, довіра</td><td>Власні або доречні зображення з alt-текстом</td></tr>
+          <tr><td><b>Нечіткий заклик до дії</b></td><td>Ієрархія, зрозумілість</td><td>«Подати заявку» замість «Детальніше»</td></tr>
+          <tr><td><b>Відсутня ієрархія</b></td><td>Контраст, ієрархія</td><td>Різні розміри й вага заголовків і тексту</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>На відміну від принципів, які лишаються сталими десятиліттями, <b>тенденції</b> змінюються щороку під впливом технологій і культурних настроїв. Досвідчений дизайнер застосовує модні прийоми як «приправу» поверх міцного фундаменту з принципів, а не замість нього.</p>
+
+    <div class="cards">
+      <div class="card"><div class="ic">🧊</div><h3>3D та імерсивність</h3><p>Об’єкти на WebGL: «покрутити» товар чи пройтися віртуальним простором.</p></div>
+      <div class="card"><div class="ic">🎨</div><h3>Насичені палітри й смілива типографіка</h3><p>Естетика Y2K, великі змінні (variable) шрифти як головний елемент.</p></div>
+      <div class="card"><div class="ic">🌙</div><h3>Темна тема</h3><p>Перемикання світлої й темної теми — для очей і батареї.</p></div>
+      <div class="card"><div class="ic">✨</div><h3>Мікровзаємодії</h3><p>Анімація під час прокручування, що спрямовує увагу без шкоди швидкодії.</p></div>
+      <div class="card"><div class="ic">🏆</div><h3>Гейміфікація</h3><p>Бали, рівні, значки й шкали прогресу.</p></div>
+      <div class="card"><div class="ic">🌱</div><h3>Стійкий вебдизайн</h3><p>Легкий код, оптимізовані зображення — менше енергії на кожен перегляд.</p></div>
+    </div>
+    <p>До тенденцій також належать <b>неоморфізм</b> (м’які тіні, «видавлені» елементи) і <b>максималізм</b> — щільні колажі з перекриттям елементів, протилежні мінімалізму попередніх років.</p>
+
+    <div class="box test" id="test-3">
+      <div class="box-title"><span class="box-tag">ТЕСТ 3</span> Принцип чи тенденція<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Що з переліченого є принципом дизайну, а не тенденцією, яка може вийти з моди?</div>
+      <div class="quiz" data-correct="2">
+        <button class="test-opt" type="button">неоморфізм</button>
+        <button class="test-opt" type="button">максималізм і колаж</button>
+        <button class="test-opt" type="button">ієрархія</button>
+        <button class="test-opt" type="button">палітри в стилі Y2K</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5 ============ -->
+  <section class="topic" id="theory">
+    <div class="topic-head"><span class="topic-num">05</span><h2>Колір, шрифт і сітка</h2></div>
+
+    <p><b>Колірна теорія</b> спирається на колірне коло, де розрізняють основні (червоний, жовтий, синій), похідні й третинні кольори. На екрані кольори задають у моделі <b>RGB</b> — поєднанні червоного, зеленого й синього каналів від 0 до 255 — або шістнадцятковим кодом <b>HEX</b>: <code class="inl">#15803D</code>, де пари цифр — це ті самі три канали.</p>
+
+    <p class="table-cap"><b>Таблиця 5.</b> Колірні схеми</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Схема</th><th>Як побудувати</th><th>Ефект</th></tr></thead>
+        <tbody>
+          <tr><td><b>Монохромна</b></td><td>Відтінки одного кольору</td><td>Стримано, цілісно</td></tr>
+          <tr><td><b>Аналогова</b></td><td>Сусідні кольори на колі</td><td>Спокійно, гармонійно</td></tr>
+          <tr><td><b>Комплементарна</b></td><td>Протилежні кольори</td><td>Максимальний контраст, акцент</td></tr>
+          <tr><td><b>Тріадна</b></td><td>Три кольори через рівні проміжки</td><td>Яскраво, але збалансовано</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>У <b>типографіці</b> розрізняють шрифти із засічками (serif) — «книжкові», як Times New Roman, — і рублені без засічок (sans-serif), як Arial чи Roboto, що краще читаються на екрані в дрібному розмірі. На сторінці поєднують не більш ніж дві гарнітури: для заголовків і для тексту. Зручність читання дають міжрядковий інтервал 1,4–1,6 і довжина рядка приблизно 50–75 символів.</p>
+
+    <div class="prompt-demo" id="anatomy">
+      <div class="box-title"><span class="box-tag">АНАТОМІЯ</span> Розберіть типографічне правило</div>
+      <div class="prompt-text">font: <span class="seg seg-role" data-part="role">700</span> <span class="seg seg-task" data-part="task">18px</span><span class="seg seg-fmt" data-part="fmt">/1.5</span> <span class="seg seg-ctx" data-part="ctx">"Roboto"</span>, <span class="seg seg-lim" data-part="lim">sans-serif</span>;</div>
+      <div class="legend">
+        <button type="button" class="seg-role" data-part="role">накреслення</button>
+        <button type="button" class="seg-task" data-part="task">кегль</button>
+        <button type="button" class="seg-fmt" data-part="fmt">міжрядковий інтервал</button>
+        <button type="button" class="seg-ctx" data-part="ctx">гарнітура</button>
+        <button type="button" class="seg-lim" data-part="lim">запасний шрифт</button>
+      </div>
+      <p class="legend-hint anatomy-hint" id="anatomyHint">Натисніть кнопку або наведіть на частину правила — побачите, що вона означає.</p>
+    </div>
+
+    <p>Макет традиційно будують на <b>сітці</b>: найпоширеніша — 12-колонкова, бо 12 ділиться на 1, 2, 3, 4 і 6 однакових блоків. Для відступів і розмірів застосовують <b>8-піксельну сітку</b> (8-point grid): усі значення кратні восьми — 8, 16, 24, 32. Так інтерфейс виглядає впорядкованим, а дизайнер і розробник говорять однією мовою чисел.</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 900 250" role="img" aria-label="12-колонкова сітка: ряд із 12 колонок, нижче поділ на 6+6, 4+4+4 і 3+3+3+3 колонки">
+        <g font-family="JetBrains Mono, monospace" font-weight="700" font-size="13" text-anchor="middle">
+          <g style="fill:var(--accent-tint)">
+            <rect x="40" y="20" width="56" height="210"/><rect x="108" y="20" width="56" height="210"/><rect x="176" y="20" width="56" height="210"/><rect x="244" y="20" width="56" height="210"/><rect x="312" y="20" width="56" height="210"/><rect x="380" y="20" width="56" height="210"/>
+            <rect x="448" y="20" width="56" height="210"/><rect x="516" y="20" width="56" height="210"/><rect x="584" y="20" width="56" height="210"/><rect x="652" y="20" width="56" height="210"/><rect x="720" y="20" width="56" height="210"/><rect x="788" y="20" width="56" height="210"/>
+          </g>
+          <rect x="40" y="40" width="804" height="36" rx="8" style="fill:var(--navy)"/><text x="442" y="63" fill="#fff">12 колонок — шапка</text>
+          <rect x="40" y="88" width="396" height="36" rx="8" style="fill:var(--accent)"/><text x="238" y="111" fill="#fff">6</text>
+          <rect x="448" y="88" width="396" height="36" rx="8" style="fill:var(--accent)"/><text x="646" y="111" fill="#fff">6</text>
+          <rect x="40" y="136" width="260" height="36" rx="8" style="fill:var(--test)"/><text x="170" y="159" fill="#052E16">4</text>
+          <rect x="312" y="136" width="260" height="36" rx="8" style="fill:var(--test)"/><text x="442" y="159" fill="#052E16">4</text>
+          <rect x="584" y="136" width="260" height="36" rx="8" style="fill:var(--test)"/><text x="714" y="159" fill="#052E16">4</text>
+          <rect x="40" y="184" width="192" height="36" rx="8" style="fill:var(--accent)"/><text x="136" y="207" fill="#fff">3</text>
+          <rect x="244" y="184" width="192" height="36" rx="8" style="fill:var(--accent)"/><text x="340" y="207" fill="#fff">3</text>
+          <rect x="448" y="184" width="192" height="36" rx="8" style="fill:var(--accent)"/><text x="544" y="207" fill="#fff">3</text>
+          <rect x="652" y="184" width="192" height="36" rx="8" style="fill:var(--accent)"/><text x="748" y="207" fill="#fff">3</text>
+        </g>
+      </svg>
+      <figcaption>Одна 12-колонкова сітка — багато макетів: 6+6, 4+4+4, 3+3+3+3.</figcaption>
+    </figure>
+
+    <h3 class="sub-h">Спробуйте самі: картка послуги</h3>
+    <div class="sandbox">
+      <div class="sandbox-pane">
+        <div class="sandbox-label"><span>HTML + CSS</span><button class="sandbox-btn" id="sandboxReset" type="button">↺ початковий код</button></div>
+        <textarea id="sandboxCode" spellcheck="false" aria-label="HTML і CSS-код для редагування"></textarea>
+      </div>
+      <div class="sandbox-pane">
+        <div class="sandbox-label"><span>РЕЗУЛЬТАТ У БРАУЗЕРІ</span></div>
+        <iframe id="sandboxView" title="Результат відображення коду" sandbox></iframe>
+      </div>
+    </div>
+    <p class="sandbox-note">Змініть кольори у змінних <code class="inl">--main</code> і <code class="inl">--accent</code>, гарнітуру чи відступи — і подивіться, як змінюється настрій картки. Спробуйте порушити контраст і поверніть його. Код ніде не зберігається.</p>
+
+    <div class="box test" id="test-4">
+      <div class="box-title"><span class="box-tag">ТЕСТ 4</span> Модульна сітка<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Чому для макетів найчастіше обирають 12-колонкову сітку?</div>
+      <div class="quiz" data-correct="1">
+        <button class="test-opt" type="button">так вимагає стандарт HTML</button>
+        <button class="test-opt" type="button">12 ділиться на 1, 2, 3, 4 і 6 рівних частин</button>
+        <button class="test-opt" type="button">це ширина екрана смартфона</button>
+        <button class="test-opt" type="button">так потрібно менше коду CSS</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 ============ -->
+  <section class="topic" id="uxui">
+    <div class="topic-head"><span class="topic-num">06</span><h2>UX/UI-дизайн, інструменти й Figma</h2></div>
+
+    <p><b>UI</b> (user interface, інтерфейс користувача) — візуальна оболонка продукту: кнопки, шрифти, кольори, іконки, макет. <b>UX</b> (user experience, досвід користувача) — ширше поняття: наскільки легко досягти мети, чи немає роздратування, чи хочеться повернутися. Образно: UI — те, як продукт виглядає, UX — як він працює й відчувається. Евристики Якоба Нільсена та юзабіліті-аудит з практичної роботи № 2 стосуються саме UX.</p>
+
+    <p class="table-cap"><b>Таблиця 6.</b> Етапи роботи над UX/UI</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Етап</th><th>Що роблять</th><th>Результат</th></tr></thead>
+        <tbody>
+          <tr><td><b>1. Дослідження</b> (research)</td><td>Вивчають потреби користувачів і конкурентів</td><td>Портрет користувача, вимоги</td></tr>
+          <tr><td><b>2. Вайрфрейм</b> (wireframing)</td><td>Чорно-білий каркас: лише розташування блоків</td><td>Схема сторінки</td></tr>
+          <tr><td><b>3. Макет</b> (mockup)</td><td>Додають колір, шрифти, зображення</td><td>Візуальний дизайн</td></tr>
+          <tr><td><b>4. Прототип</b> (prototyping)</td><td>З’єднують екрани переходами</td><td>Клікабельна модель сайту</td></tr>
+          <tr><td><b>5. Тестування</b> (usability testing)</td><td>Перевіряють на реальних користувачах</td><td>Виправлення перед розробкою</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="table-cap"><b>Таблиця 7.</b> Інструменти для створення UI</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Інструмент</th><th>Особливість</th><th>Коли обирати</th></tr></thead>
+        <tbody>
+          <tr><td><b>Figma</b></td><td>Браузерний векторний редактор зі спільною роботою в реальному часі; галузевий стандарт</td><td>Макети, прототипи, командна робота</td></tr>
+          <tr><td><b>Adobe XD</b></td><td>Перебуває в режимі підтримки: виправлення помилок без нових функцій</td><td>Лише для підтримки старих проєктів</td></tr>
+          <tr><td><b>Sketch</b></td><td>Векторний редактор для macOS, один із перших UI-інструментів</td><td>Команди на Mac</td></tr>
+          <tr><td><b>Canva</b></td><td>Онлайн-конструктор із шаблонами</td><td>Банери, презентації, дописи для соцмереж</td></tr>
+          <tr><td><b>Photoshop, Illustrator</b></td><td>Растровий і векторний редактори загального призначення</td><td>Фото й ілюстрації для макета</td></tr>
+          <tr><td><b>Webflow</b></td><td>Візуальний дизайн з автоматичною генерацією HTML/CSS</td><td>Сайт без ручного програмування</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><b>Figma</b> заснували у 2012 році Ділан Філд і Еван Воллес, публічно сервіс став доступним у 2016 році. У 2022 році Adobe оголосила про намір придбати Figma за 20 млрд доларів, але через заперечення регуляторів США, Великої Британії та ЄС угоду в грудні 2023 року скасували. Figma лишилася незалежною і 31 липня 2025 року вийшла на біржу (IPO). Редактор працює в браузері (є застосунки для Windows і macOS), зберігає файли в хмарі, а над одним макетом можна працювати разом, бачачи курсори одне одного, — як у Google Docs. Для навчальних закладів Figma безкоштовна.</p>
+
+    <div class="cards">
+      <div class="card"><div class="ic">🖼️</div><h3>Фрейм і компонент</h3><p>Фрейм (F) імітує екран пристрою; компонент — багаторазовий елемент, зміни в якому оновлюють усі копії.</p></div>
+      <div class="card"><div class="ic">📐</div><h3>Auto layout</h3><p>Автоматичне розташування й вирівнювання елементів із заданими відступами — як Flexbox у CSS.</p></div>
+      <div class="card"><div class="ic">🔗</div><h3>Прототип і Dev Mode</h3><p>Клікабельні переходи між фреймами; режим розробника з розмірами й CSS-кодом елементів.</p></div>
+    </div>
+    <p>Інтерфейс Figma: ліворуч — панель <b>Layers</b> (шари), у центрі — полотно <b>Canvas</b> із фреймами, праворуч — панель <b>Design</b> з властивостями виділеного об’єкта, згори — панель інструментів. Можливості розширюють <b>плагіни</b> спільноти, а вбудовані функції штучного інтелекту, про які йтиметься в темі 3, допомагають швидко отримати чернетку макета.</p>
+
+    <div class="box test" id="test-5">
+      <div class="box-title"><span class="box-tag">ТЕСТ 5</span> UX чи UI<span class="box-check">✓</span><span class="box-progress" data-progress></span></div>
+      <div class="test-q">Користувач тричі не зміг знайти кнопку оплати й покинув сайт. Яку складову дизайну насамперед потрібно поліпшити?</div>
+      <div class="quiz" data-correct="0">
+        <button class="test-opt" type="button">UX — досвід і логіку взаємодії</button>
+        <button class="test-opt" type="button">лише колір кнопки в UI</button>
+        <button class="test-opt" type="button">кількість анімацій</button>
+        <button class="test-opt" type="button">шрифт у підвалі сторінки</button>
+        <div class="test-feedback"></div>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="box-title"><span class="box-tag">КЕЙС</span> «Сайт-ялинка»</div>
+      <div class="case-cols">
+        <div class="case-side minus">
+          <h4>🎄 Студент А</h4>
+          <p>Хотів, щоб сайт рекламної акції «запам’ятався»: п’ять шрифтів, сім яскравих кольорів, анімація на кожному блоці й кнопка «Детальніше». Замовник сказав, що сайт схожий на ялинку, а на тестуванні троє з п’яти користувачів не знайшли, де записатися на акцію.</p>
+        </div>
+        <div class="case-side plus">
+          <h4>🧭 Студентка Б</h4>
+          <p>Почала з вайрфрейму, обрала дві гарнітури й палітру з трьох кольорів, перевірила контраст, вирівняла блоки за 12-колонковою сіткою й зробила одну контрастну кнопку «Записатися на акцію». Усі п’ятеро тестувальників виконали завдання менш ніж за хвилину.</p>
+        </div>
+      </div>
+      <div class="box-close"><i>Висновок для дизайнера:</i> яскравість не замінює принципів. Контраст, повторення, вирівнювання й близькість роблять сторінку не лише красивою, а й зрозумілою — а це користувач цінує найбільше.</div>
+    </div>
+
+    <h3 class="sub-h">Принципи якісного дизайну</h3>
+    <ul class="rules">
+      <li>Спершу структура й вайрфрейм, потім кольори.</li>
+      <li>Дві гарнітури й 3–5 кольорів — досить.</li>
+      <li>Контраст тексту від 4,5 : 1.</li>
+      <li>Сітка й відступи, кратні 8 px.</li>
+      <li>Перевіряй макет на користувачах і смартфоні.</li>
+    </ul>
+  </section>
+
+  <!-- ============ SUMMARY ============ -->
+  <section class="topic" id="summary">
+    <div class="topic-head"><span class="topic-num">✓</span><h2>Ключові поняття та самоперевірка</h2></div>
+    <h3 class="sub-h" style="margin-top:0">Ключові поняття</h3>
+    <dl class="glossary">
+      <div class="term"><dt>Вебдизайн</dt><dd>проєктування вигляду й логіки взаємодії вебсторінок.</dd></div>
+      <div class="term"><dt>CRAP</dt><dd>чотири принципи Р. Вільямс: контраст, повторення, вирівнювання, близькість.</dd></div>
+      <div class="term"><dt>Ієрархія</dt><dd>показ важливості елементів розміром, кольором і розташуванням.</dd></div>
+      <div class="term"><dt>Білий простір</dt><dd>вільне місце навколо елементів, що полегшує сприйняття.</dd></div>
+      <div class="term"><dt>HEX</dt><dd>шістнадцятковий запис кольору: #RRGGBB.</dd></div>
+      <div class="term"><dt>Гарнітура</dt><dd>сімейство шрифтів одного малюнка: Roboto, Times New Roman.</dd></div>
+      <div class="term"><dt>Модульна сітка</dt><dd>система колонок і відступів, за якою розташовують елементи макета.</dd></div>
+      <div class="term"><dt>UI</dt><dd>інтерфейс користувача — візуальна оболонка продукту.</dd></div>
+      <div class="term"><dt>UX</dt><dd>досвід користувача — враження від взаємодії з продуктом.</dd></div>
+      <div class="term"><dt>Вайрфрейм</dt><dd>схематичний каркас сторінки без кольору й графіки.</dd></div>
+    </dl>
+    <h3 class="sub-h">Питання для самоперевірки</h3>
+    <ol class="questions">
+      <li>Які сім базових елементів вебдизайну ви знаєте?</li>
+      <li>Що означає абревіатура CRAP? Наведіть приклади.</li>
+      <li>Які етапи пройшов вебдизайн від 1991 року до сьогодні?</li>
+      <li>Які помилки початківців порушують принцип контрасту?</li>
+      <li>Чим тенденція відрізняється від принципу дизайну?</li>
+      <li>Які є колірні схеми і як записують колір у HEX?</li>
+      <li>Чим відрізняються UX і UI? Назвіть етапи роботи над ними.</li>
+      <li>Що таке фрейм, компонент і Auto layout у Figma?</li>
+    </ol>
+  </section>
+
+  <section class="lit" id="literature">
+    <h2>Література <span>до теми</span></h2>
+    <ol>
+      <li>Вебдоступність : онлайн-курс / Дія.Освіта. URL: <a href="https://osvita.diia.gov.ua/courses/vebdostupnist" target="_blank" rel="noopener">https://osvita.diia.gov.ua/courses/vebdostupnist</a> (дата звернення: 07.12.2026).</li>
+      <li>Трофименко О. Г., Козін О. Б., Задерейко О. В., Плачінда О. Є. Веб-технології та веб-дизайн : навч. посібник. Одеса : Фенікс, 2019. 284 с.</li>
+      <li>Figma Learn — Help Center. URL: <a href="https://help.figma.com/" target="_blank" rel="noopener">https://help.figma.com/</a> (дата звернення: 07.12.2026).</li>
+      <li>Figma. Resource Library: Web design trends. URL: <a href="https://www.figma.com/resource-library/web-design-trends/" target="_blank" rel="noopener">https://www.figma.com/resource-library/web-design-trends/</a> (дата звернення: 15.09.2026).</li>
+      <li>Lindgaard G., Fernandes G., Dudek C., Brown J. Attention web designers: You have 50 milliseconds to make a good first impression! // Behaviour &amp; Information Technology. 2006. Vol. 25, No. 2. P. 115–126.</li>
+      <li>Marcotte E. Responsive Web Design // A List Apart. 2010. URL: <a href="https://alistapart.com/article/responsive-web-design/" target="_blank" rel="noopener">https://alistapart.com/article/responsive-web-design/</a> (дата звернення: 07.12.2026).</li>
+      <li>Material Design 3 / Google. URL: <a href="https://m3.material.io/" target="_blank" rel="noopener">https://m3.material.io/</a> (дата звернення: 07.12.2026).</li>
+      <li>Nielsen J. 10 Usability Heuristics for User Interface Design / Nielsen Norman Group. URL: <a href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">https://www.nngroup.com/articles/ten-usability-heuristics/</a> (дата звернення: 07.12.2026).</li>
+      <li>StatCounter Global Stats. Desktop vs Mobile Market Share Worldwide. URL: <a href="https://gs.statcounter.com/platform-market-share/desktop-mobile/worldwide" target="_blank" rel="noopener">https://gs.statcounter.com/platform-market-share/desktop-mobile/worldwide</a> (дата звернення: 07.12.2026).</li>
+      <li>WebAIM. Contrast Checker. URL: <a href="https://webaim.org/resources/contrastchecker/" target="_blank" rel="noopener">https://webaim.org/resources/contrastchecker/</a> (дата звернення: 07.12.2026).</li>
+      <li>WebAIM. The WebAIM Million: The 2026 report on the accessibility of the top 1,000,000 home pages. URL: <a href="https://webaim.org/projects/million/" target="_blank" rel="noopener">https://webaim.org/projects/million/</a> (дата звернення: 07.12.2026).</li>
+      <li>Williams R. The Non-Designer's Design Book: Design and Typographic Principles for the Visual Novice. 4th ed. Berkeley : Peachpit Press, 2014. 217 p.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer>
+  <span>Лекція 2 · Тема 2 · Дисципліна «Вебтехнології і вебдизайн» · <a href="index.html" style="color:inherit">Зміст посібника</a></span>
+  <button class="reset-btn" id="resetBtn" type="button">↺ скинути прогрес</button>
+  <span class="mono">оновлено: 07.12.2026</span>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STORE_KEY = 'lecture2-design-progress-v1';
+
+  function loadState(){
+    try{
+      var raw = localStorage.getItem(STORE_KEY);
+      return raw ? JSON.parse(raw) : {};
+    }catch(e){ return {}; }
+  }
+  function saveState(state){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var state = loadState(); // { "task-1": [true,false,...], "test-1": 0 (chosen index) }
+
+  /* ---------- task checklists ---------- */
+  var taskBoxes = Array.prototype.slice.call(document.querySelectorAll('.box.task'));
+
+  function renderTaskBox(box){
+    var id = box.id;
+    var items = state[id] || [];
+    var lis = box.querySelectorAll('ol > li');
+    var doneCount = 0;
+    lis.forEach(function(li, i){
+      var checked = !!items[i];
+      if (checked) doneCount++;
+      var chk = li.querySelector('.chk');
+      if (chk){
+        chk.checked = checked;
+        li.querySelector('.step').classList.toggle('checked', checked);
+      }
+    });
+    var pill = box.querySelector('[data-progress]');
+    if (pill) pill.textContent = doneCount + ' / ' + lis.length + ' виконано';
+    box.classList.toggle('done', lis.length > 0 && doneCount === lis.length);
+    return { done: doneCount, total: lis.length };
+  }
+
+  taskBoxes.forEach(function(box){
+    var id = box.id;
+    var lis = Array.prototype.slice.call(box.querySelectorAll('ol > li'));
+    lis.forEach(function(li, i){
+      var step = document.createElement('label');
+      step.className = 'step';
+      var num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = (i + 1);
+      var chk = document.createElement('input');
+      chk.type = 'checkbox';
+      chk.className = 'chk';
+      chk.setAttribute('aria-label', 'Крок ' + (i + 1) + ' виконано');
+      var textSpan = document.createElement('span');
+      textSpan.className = 'step-text';
+      while (li.firstChild) textSpan.appendChild(li.firstChild);
+      step.appendChild(chk);
+      step.appendChild(num);
+      step.appendChild(textSpan);
+      li.appendChild(step);
+      chk.addEventListener('change', function(){
+        if (!state[id]) state[id] = [];
+        state[id][i] = chk.checked;
+        saveState(state);
+        renderTaskBox(box);
+        updateOverall();
+      });
+    });
+    renderTaskBox(box);
+  });
+
+  /* ---------- quiz boxes ---------- */
+  var quizzes = Array.prototype.slice.call(document.querySelectorAll('.quiz'));
+  quizzes.forEach(function(quiz){
+    var box = quiz.closest('.box');
+    var boxId = box.id;
+    var correct = parseInt(quiz.getAttribute('data-correct'), 10);
+    var buttons = Array.prototype.slice.call(quiz.querySelectorAll('.test-opt'));
+    var feedback = quiz.querySelector('.test-feedback');
+
+    function applyAnswer(chosenIdx, silent){
+      buttons.forEach(function(btn, i){
+        btn.disabled = true;
+        if (i === correct) btn.classList.add('is-correct');
+        if (i === chosenIdx && chosenIdx !== correct) btn.classList.add('is-wrong');
+      });
+      feedback.classList.add('show');
+      if (chosenIdx === correct){
+        feedback.textContent = '✓ Правильно!';
+        feedback.classList.add('correct');
+      } else {
+        feedback.textContent = '✗ Неправильно. Правильна відповідь виділена зеленим.';
+        feedback.classList.add('wrong');
+      }
+      var pill = box.querySelector('[data-progress]');
+      if (pill) pill.textContent = 'пройдено';
+      box.classList.add('done');
+    }
+
+    buttons.forEach(function(btn, i){
+      btn.addEventListener('click', function(){
+        state[boxId] = i;
+        saveState(state);
+        applyAnswer(i);
+        updateOverall();
+      });
+    });
+
+    if (typeof state[boxId] === 'number'){
+      applyAnswer(state[boxId], true);
+    }
+  });
+
+  /* ---------- overall progress ---------- */
+  function updateOverall(){
+    var totalSteps = 0, doneSteps = 0;
+    taskBoxes.forEach(function(box){
+      var r = renderTaskBox(box);
+      totalSteps += r.total;
+      doneSteps += r.done;
+    });
+    quizzes.forEach(function(quiz){
+      totalSteps += 1;
+      var box = quiz.closest('.box');
+      if (box.classList.contains('done')) doneSteps += 1;
+    });
+    var pct = totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0;
+    var fill = document.getElementById('progressFill');
+    var label = document.getElementById('tocProgress');
+    if (fill) fill.style.width = pct + '%';
+    if (label) label.innerHTML = 'прогрес: <b>' + pct + '%</b>';
+  }
+  updateOverall();
+
+  /* ---------- reset ---------- */
+  var resetBtn = document.getElementById('resetBtn');
+  if (resetBtn){
+    resetBtn.addEventListener('click', function(){
+      try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+      location.reload();
+    });
+  }
+
+
+  /* ---------- anatomy of an element ---------- */
+  var HINTS = {"role": "<b>Накреслення</b> (вага) шрифту: 400 — звичайне, 700 — жирне. Жирним виділяють заголовки й акценти, а не цілі абзаци.", "task": "<b>Кегль</b> — розмір шрифту. Для основного тексту на екрані — 16–18 px; заголовки — помітно більші, щоб утворити ієрархію.", "fmt": "<b>Міжрядковий інтервал</b> — 1,5 висоти шрифту. Для тексту радять 1,4–1,6: рядки не злипаються й не «розсипаються».", "ctx": "<b>Гарнітура</b> — сімейство шрифтів одного малюнка. Roboto — рублений шрифт без засічок, добре читається на екрані.", "lim": "<b>Запасний шрифт</b>: якщо Roboto не завантажиться, браузер візьме будь-який шрифт без засічок. Завжди закінчуйте список загальним сімейством."};
+  var anatomy = document.getElementById('anatomy');
+  if (anatomy){
+    var segs = Array.prototype.slice.call(anatomy.querySelectorAll('.seg'));
+    var legendBtns = Array.prototype.slice.call(anatomy.querySelectorAll('.legend button'));
+    var hint = document.getElementById('anatomyHint');
+    var current = null;
+    function show(part){
+      current = part;
+      segs.forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-part') === part); });
+      legendBtns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-part') === part); });
+      if (hint) hint.innerHTML = part ? HINTS[part] : "Натисніть кнопку або наведіть на частину правила — побачите, що вона означає.";
+    }
+    legendBtns.forEach(function(b){
+      b.addEventListener('click', function(){
+        var p = b.getAttribute('data-part');
+        show(current === p ? null : p);
+      });
+    });
+    segs.forEach(function(s){
+      s.addEventListener('mouseenter', function(){ show(s.getAttribute('data-part')); });
+      s.addEventListener('click', function(){ show(s.getAttribute('data-part')); });
+    });
+  }
+
+  /* ---------- live sandbox ---------- */
+  var START_CODE = "<style>\n  :root {\n    --main: #14532D;     /* основний колір */\n    --accent: #EAB308;   /* акцент для кнопки */\n    --bg: #F0FDF4;       /* тло */\n  }\n  body { font: 400 16px/1.5 Arial, sans-serif; background: var(--bg); color: var(--main); padding: 24px; }\n  .card { max-width: 320px; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }\n  h2 { font: 700 24px/1.2 Georgia, serif; margin: 0 0 8px; }\n  .price { font-size: 32px; font-weight: 700; margin: 16px 0; }\n  .btn { display: inline-block; background: var(--accent); color: #052E16; padding: 12px 24px; border-radius: 8px; font-weight: 700; text-decoration: none; }\n<\/style>\n\n<div class=\"card\">\n  <h2>Діагностика ноутбука<\/h2>\n  <p>Знайдемо причину несправності за один день.<\/p>\n  <p class=\"price\">300 грн<\/p>\n  <a class=\"btn\" href=\"#\">Записатися на ремонт<\/a>\n<\/div>";
+  var sbCode = document.getElementById('sandboxCode');
+  var sbView = document.getElementById('sandboxView');
+  var sbReset = document.getElementById('sandboxReset');
+  if (sbCode && sbView){
+    var timer = null;
+    function render(){ sbView.srcdoc = sbCode.value; }
+    sbCode.value = START_CODE;
+    render();
+    sbCode.addEventListener('input', function(){
+      clearTimeout(timer);
+      timer = setTimeout(render, 250);
+    });
+    if (sbReset) sbReset.addEventListener('click', function(){ sbCode.value = START_CODE; render(); });
+  }
+
+  /* ---------- scrollspy ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section.topic[id], section.lit[id]'));
+  var tocLinks = {};
+  Array.prototype.slice.call(document.querySelectorAll('.toc-inner a[data-toc]')).forEach(function(a){
+    tocLinks[a.getAttribute('data-toc')] = a;
+  });
+  if ('IntersectionObserver' in window && sections.length){
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = tocLinks[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting){
+          Object.keys(tocLinks).forEach(function(k){ tocLinks[k].classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    sections.forEach(function(s){ observer.observe(s); });
+  }
+})();
+</script>
+
+</body>
+</html>
